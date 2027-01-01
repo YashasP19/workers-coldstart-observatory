@@ -27,6 +27,7 @@ p{margin:0 0 12px}.lead{font-size:18px;color:var(--dim);max-width:660px}.sub{col
 button{font:inherit;font-size:13px;background:var(--card);color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
 button[aria-pressed=true]{color:var(--ink);border-color:var(--a);box-shadow:inset 0 -2px 0 var(--a)}
 .verdict{font-size:18px;font-weight:600;margin-bottom:16px}
+.startup{max-width:520px}.visit{border-top:1px solid var(--line);margin:18px 0 12px;padding-top:6px;max-width:520px}
 .bar{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;margin:7px 0;font-size:13px;color:var(--dim)}
 .bar div{display:flex;align-items:center;gap:8px}.bar i{height:14px;border-radius:0 4px 4px 0;min-width:1px}.bar b{color:var(--ink);font-weight:500;white-space:nowrap}
 .note{font-size:13px;color:var(--dim);margin:8px 0 0}
@@ -53,10 +54,11 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:24px 0 40px;colo
 <h2>What is measured</h2>
 <p class="sub">A first visit uses a new connection and is timed from the end of the DNS lookup to the first byte of the response.</p>
 <div class="phases"><div>DNS lookup<br>left out</div><div>TCP connect<br>counted</div><div>TLS handshake<br>counted</div><div>Wait for first byte<br>counted</div></div>
-<p class="note">TLS is counted because Cloudflare documents that it can start loading a Worker during the handshake. DNS is left out because it depends on the local resolver and its cache. <b>Startup time</b> is a separate number: what Wrangler reports when a version is uploaded.</p>
+<p class="note">TLS is counted because Cloudflare documents that it can start loading a Worker during the handshake. DNS is left out because it depends on the local resolver and its cache.</p>
 
 <h2 id="compare">Baseline against optimised</h2>
 <p class="sub">Both sides of a comparison come from the same run. The range is a 95% bootstrap interval of the change in the median.</p>
+<p class="sub" id="explain"><b>Startup time</b> is how long Cloudflare reports your code takes to get ready, read when a version is uploaded. <b>First-visit time</b> is how long a first request to a freshly started copy of the Worker takes from our laptop, network included.</p>
 <div class="tabs" id="tabs"></div><div class="card" id="comparison"></div>
 
 <h2 id="latency">Cold against warm</h2>
@@ -104,14 +106,29 @@ const ms=v=>Math.round(v)+' ms';
 function table(head,rows){return '<table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>'}
 function bars(items){const top=Math.max(...items.map(i=>i[1]))||1;return items.map(([l,v,c,t])=>`<div class="bar" title="${esc(t||'')}"><span>${l}</span><div><i style="width:${75*v/top}%;background:var(${c})"></i><b>${ms(v)}</b></div></div>`).join('')}
 
-function panel(title,m,none){
- if(!m)return `<div><h3>${title}</h3><p class="note">${none}</p></div>`;
- const note=m.result==='insufficient'?`Too few samples for a verdict (${m.n_baseline} and ${m.n_optimised}).`
-  :`Change ${m.delta_ms>0?'+':''}${Math.round(m.delta_ms)} ms, likely between ${Math.round(m.low_ms)} and ${Math.round(m.high_ms)} ms. n = ${m.n_baseline} and ${m.n_optimised}.`;
- return `<div><h3>${title}</h3>${bars([['baseline',m.baseline.p50,'--a','p95 '+ms(m.baseline.p95)],['optimised',m.optimised.p50,'--b','p95 '+ms(m.optimised.p95)]])}<p class="note">${note}</p></div>`}
+const NEEDED=10;
+const pair=m=>bars([['baseline',m.baseline.p50,'--a','p95 '+ms(m.baseline.p95)],['optimised',m.optimised.p50,'--b','p95 '+ms(m.optimised.p95)]]);
+
+function startupPanel(m){
+ if(!m)return '<div class="verdict">Startup time: no data.</div>';
+ const change=`${Math.round(m.baseline.p50)}\u00a0→\u00a0${Math.round(m.optimised.p50)}\u00a0ms`;
+ const head={faster:'Startup got faster: '+change,slower:'Startup got slower: '+change,unclear:'No clear change in startup time: '+change}[m.result]||'Startup time: too few samples to say';
+ const note=m.result==='insufficient'?`${m.n_baseline} and ${m.n_optimised} samples; at least ${NEEDED} each needed.`
+  :`Change ${m.delta_ms>0?'+':''}${Math.round(m.delta_ms)} ms, likely between ${Math.round(m.low_ms)} and ${Math.round(m.high_ms)} ms.${m.result==='unclear'&&m.low_ms<0&&m.high_ms>0?' That range allows for faster or slower.':''} n\u00a0=\u00a0${m.n_baseline} and ${m.n_optimised}.`;
+ return `<div class="verdict">${head}</div><div class="startup"><h3>Startup time (p50)</h3>${pair(m)}<p class="note">${note}</p></div>`}
+
+function visitPanel(m){
+ if(!m)return '<div class="visit"><p class="note">Visitor impact: not measured.</p></div>';
+ const n=`${m.n_baseline} and ${m.n_optimised} samples`;
+ const label={faster:`the first visit got faster (${n})`,slower:`the first visit got slower (${n})`,unclear:`no clear change either way (${n})`}[m.result]
+  ||`not measured well enough to say (${n}; at least ${NEEDED} each needed)`;
+ return `<div class="visit"><p class="note">Visitor impact: ${label}.</p><details><summary>Show the first-visit numbers</summary><h3>First visit (p50)</h3>${pair(m)}${m.result==='insufficient'?'<p class="note">Too few samples to compare these two medians.</p>':''}</details></div>`}
+
 function showComparison(i){const c=D.comparisons[i];
  [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- $('comparison').innerHTML=`<div class="verdict">${esc(c.verdict)}</div><div class="grid">${panel('Startup time (p50)',c.startup,'No startup data.')}${panel('First visit (p50)',c.visit,'Not yet measured with the current method.')}</div><p class="note mono">${esc(c.baseline)} → ${esc(c.optimised)}</p>`}
+ $('comparison').innerHTML=startupPanel(c.startup)+visitPanel(c.visit)+`<p class="note mono">${esc(c.baseline)} → ${esc(c.optimised)}</p>`}
+if(D.comparisons.every(c=>c.startup&&c.startup.result!=='insufficient'&&(!c.visit||c.visit.result==='insufficient')))
+ $('explain').append(' We only draw conclusions about startup time: it has enough samples, while too few of our first visits reached a freshly started copy.');
 D.comparisons.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.title;b.onclick=()=>showComparison(i);$('tabs').appendChild(b)});
 showComparison(0);
 
