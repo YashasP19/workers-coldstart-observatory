@@ -1,0 +1,15 @@
+{"name": "cspilot-0101-before-1", "at": "2027-01-01T13:06:36+00:00", "startup_ms": 37.0}
+{"name": "cspilot-0101-before-2", "at": "2027-01-01T13:06:46+00:00", "startup_ms": 54.0}
+{"name": "cspilot-0101-before-3", "at": "2027-01-01T13:06:56+00:00", "startup_ms": 41.0}
+{"name": "cspilot-0101-before-4", "at": "2027-01-01T13:07:12+00:00", "startup_ms": 55.0}
+{"name": "cspilot-0101-before-5", "at": "2027-01-01T13:07:27+00:00", "startup_ms": 43.0}
+{"name": "cspilot-0101-lazy-1", "at": "2027-01-01T13:07:38+00:00", "startup_ms": 24.0}
+{"name": "cspilot-0101-lazy-2", "at": "2027-01-01T13:07:48+00:00", "startup_ms": 21.0}
+{"name": "cspilot-0101-lazy-3", "at": "2027-01-01T13:07:58+00:00", "startup_ms": 27.0}
+{"name": "cspilot-0101-lazy-4", "at": "2027-01-01T13:08:09+00:00", "startup_ms": 27.0}
+{"name": "cspilot-0101-lazy-5", "at": "2027-01-01T13:08:18+00:00", "startup_ms": 24.0}
+{"name": "cspilot-0101-heavy-1", "at": "2027-01-01T13:08:28+00:00", "startup_ms": 295.0}
+{"name": "cspilot-0101-heavy-2", "at": "2027-01-01T13:08:38+00:00", "startup_ms": 227.0}
+{"name": "cspilot-0101-heavy-3", "at": "2027-01-01T13:08:53+00:00", "startup_ms": 253.0}
+{"name": "cspilot-0101-heavy-4", "at": "2027-01-01T13:09:04+00:00", "startup_ms": 210.0}
+{"name": "cspilot-0101-heavy-5", "at": "2027-01-01T13:09:17+00:00", "startup_ms": 254.0}
