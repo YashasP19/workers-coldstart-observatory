@@ -1,0 +1,2711 @@
+{
+ "started": "2027-01-01T08:36:44+00:00",
+ "samples": {
+  "js-baseline": [
+   {
+    "dns_ms": 90.61800000000001,
+    "tcp_ms": 71.24499999999999,
+    "tls_ms": 114.48599999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 555.3609999999999,
+    "warm_wait_ms": 369.7560000000001
+   },
+   {
+    "dns_ms": 91.548,
+    "tcp_ms": 104.67700000000002,
+    "tls_ms": 184.85199999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 852.242,
+    "warm_wait_ms": 582.289
+   },
+   {
+    "dns_ms": 85.325,
+    "tcp_ms": 81.891,
+    "tls_ms": 190.37800000000004,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 764.037,
+    "warm_wait_ms": 281.494
+   },
+   {
+    "dns_ms": 117.812,
+    "tcp_ms": 86.175,
+    "tls_ms": 94.92799999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 610.673,
+    "warm_wait_ms": 204.67100000000005
+   },
+   {
+    "dns_ms": 104.012,
+    "tcp_ms": 89.83599999999998,
+    "tls_ms": 100.338,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 739.9750000000001,
+    "warm_wait_ms": 235.59300000000005
+   },
+   {
+    "dns_ms": 155.085,
+    "tcp_ms": 180.893,
+    "tls_ms": 154.68199999999996,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 806.946,
+    "warm_wait_ms": 438.10599999999994
+   },
+   {
+    "dns_ms": 88.835,
+    "tcp_ms": 127.26400000000002,
+    "tls_ms": 186.43599999999995,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 708.4599999999999,
+    "warm_wait_ms": 118.80300000000003
+   },
+   {
+    "dns_ms": 84.31700000000001,
+    "tcp_ms": 92.969,
+    "tls_ms": 101.18100000000004,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 798.4219999999998,
+    "warm_wait_ms": 283.341
+   },
+   {
+    "dns_ms": 107.791,
+    "tcp_ms": 78.208,
+    "tls_ms": 92.24299999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 821.4849999999999,
+    "warm_wait_ms": 346.28200000000004
+   },
+   {
+    "dns_ms": 96.368,
+    "tcp_ms": 86.87199999999999,
+    "tls_ms": 87.72799999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 591.035,
+    "warm_wait_ms": 171.51299999999998
+   },
+   {
+    "dns_ms": 86.633,
+    "tcp_ms": 123.484,
+    "tls_ms": 101.08500000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 571.6189999999999,
+    "warm_wait_ms": 303.589
+   },
+   {
+    "dns_ms": 105.154,
+    "tcp_ms": 81.43,
+    "tls_ms": 174.904,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 786.694,
+    "warm_wait_ms": 249.13799999999998
+   },
+   {
+    "dns_ms": 115.417,
+    "tcp_ms": 99.62200000000001,
+    "tls_ms": 108.96799999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 683.2850000000001,
+    "warm_wait_ms": 236.46699999999998
+   },
+   {
+    "dns_ms": 89.27799999999999,
+    "tcp_ms": 85.445,
+    "tls_ms": 101.566,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 604.885,
+    "warm_wait_ms": 160.394
+   },
+   {
+    "dns_ms": 98.672,
+    "tcp_ms": 99.197,
+    "tls_ms": 185.42,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 745.925,
+    "warm_wait_ms": 328.058
+   },
+   {
+    "dns_ms": 84.929,
+    "tcp_ms": 87.10399999999998,
+    "tls_ms": 105.76500000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 660.497,
+    "warm_wait_ms": 221.76600000000002
+   },
+   {
+    "dns_ms": 103.198,
+    "tcp_ms": 124.45299999999999,
+    "tls_ms": 133.814,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 579.77,
+    "warm_wait_ms": 232.37499999999997
+   },
+   {
+    "dns_ms": 107.254,
+    "tcp_ms": 114.92899999999999,
+    "tls_ms": 101.32799999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 630.4870000000001,
+    "warm_wait_ms": 230.28699999999998
+   },
+   {
+    "dns_ms": 79.018,
+    "tcp_ms": 100.065,
+    "tls_ms": 212.847,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 691.3489999999999,
+    "warm_wait_ms": 198.58499999999998
+   },
+   {
+    "dns_ms": 69.271,
+    "tcp_ms": 129.15299999999996,
+    "tls_ms": 104.74300000000005,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 902.6129999999999,
+    "warm_wait_ms": 240.63600000000002
+   },
+   {
+    "dns_ms": 106.924,
+    "tcp_ms": 88.78199999999998,
+    "tls_ms": 103.71600000000004,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 882.3489999999999,
+    "warm_wait_ms": 240.964
+   },
+   {
+    "dns_ms": 150.19199999999998,
+    "tcp_ms": 120.27300000000005,
+    "tls_ms": 108.54899999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 607.762,
+    "warm_wait_ms": 229.115
+   },
+   {
+    "dns_ms": 93.084,
+    "tcp_ms": 124.43599999999998,
+    "tls_ms": 128.24600000000004,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 625.6119999999999,
+    "warm_wait_ms": 275.25800000000004
+   },
+   {
+    "dns_ms": 93.27199999999999,
+    "tcp_ms": 84.257,
+    "tls_ms": 99.10300000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 747.673,
+    "warm_wait_ms": 242.82
+   },
+   {
+    "dns_ms": 91.224,
+    "tcp_ms": 87.37500000000001,
+    "tls_ms": 122.90299999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 635.193,
+    "warm_wait_ms": 231.84
+   },
+   {
+    "dns_ms": 106.046,
+    "tcp_ms": 83.92,
+    "tls_ms": 102.774,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 561.346,
+    "warm_wait_ms": 228.54200000000003
+   },
+   {
+    "dns_ms": 68.548,
+    "tcp_ms": 113.37100000000001,
+    "tls_ms": 173.439,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 779.604,
+    "warm_wait_ms": 234.86399999999998
+   },
+   {
+    "dns_ms": 107.92,
+    "tcp_ms": 69.563,
+    "tls_ms": 91.52500000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 1341.365,
+    "warm_wait_ms": 280.40000000000003
+   },
+   {
+    "dns_ms": 81.606,
+    "tcp_ms": 88.78300000000002,
+    "tls_ms": 113.05499999999995,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 580.72,
+    "warm_wait_ms": 159.903
+   },
+   {
+    "dns_ms": 84.365,
+    "tcp_ms": 103.17300000000002,
+    "tls_ms": 103.62799999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 1026.71,
+    "warm_wait_ms": 154.66099999999997
+   },
+   {
+    "dns_ms": 100.652,
+    "tcp_ms": 78.77400000000002,
+    "tls_ms": 114.482,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 761.7520000000001,
+    "warm_wait_ms": 239.45600000000002
+   },
+   {
+    "dns_ms": 59.301,
+    "tcp_ms": 84.052,
+    "tls_ms": 119.02999999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 822.259,
+    "warm_wait_ms": 248.844
+   },
+   {
+    "dns_ms": 76.63000000000001,
+    "tcp_ms": 119.79,
+    "tls_ms": 100.99200000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 871.6299999999999,
+    "warm_wait_ms": 146.88799999999992
+   },
+   {
+    "dns_ms": 115.31,
+    "tcp_ms": 74.07300000000001,
+    "tls_ms": 169.50499999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 714.45,
+    "warm_wait_ms": 247.778
+   },
+   {
+    "dns_ms": 81.197,
+    "tcp_ms": 112.00200000000001,
+    "tls_ms": 109.16900000000004,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 647.102,
+    "warm_wait_ms": 282.0549999999999
+   },
+   {
+    "dns_ms": 96.903,
+    "tcp_ms": 90.83899999999998,
+    "tls_ms": 97.95200000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 1081.654,
+    "warm_wait_ms": 259.41900000000004
+   },
+   {
+    "dns_ms": 106.453,
+    "tcp_ms": 83.656,
+    "tls_ms": 182.518,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 762.4800000000002,
+    "warm_wait_ms": 311.17199999999997
+   },
+   {
+    "dns_ms": 105.744,
+    "tcp_ms": 90.18799999999999,
+    "tls_ms": 101.36499999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 653.6949999999999,
+    "warm_wait_ms": 239.84299999999996
+   },
+   {
+    "dns_ms": 95.187,
+    "tcp_ms": 118.16100000000002,
+    "tls_ms": 140.97799999999995,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 893.5799999999999,
+    "warm_wait_ms": 248.14099999999996
+   },
+   {
+    "dns_ms": 712.069,
+    "tcp_ms": 85.15100000000007,
+    "tls_ms": 122.52299999999991,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 759.6680000000001,
+    "warm_wait_ms": 260.449
+   },
+   {
+    "dns_ms": 80.543,
+    "tcp_ms": 70.304,
+    "tls_ms": 104.721,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 798.3720000000001,
+    "warm_wait_ms": 356.47099999999995
+   },
+   {
+    "dns_ms": 100.398,
+    "tcp_ms": 136.484,
+    "tls_ms": 109.243,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 878.3380000000002,
+    "warm_wait_ms": 328.65200000000004
+   },
+   {
+    "dns_ms": 403.358,
+    "tcp_ms": 9890.764,
+    "tls_ms": 151.8690000000006,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 747.5499999999993,
+    "warm_wait_ms": 246.36899999999997
+   },
+   {
+    "dns_ms": 83.02900000000001,
+    "tcp_ms": 79.80900000000001,
+    "tls_ms": 380.82099999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 865.055,
+    "warm_wait_ms": 271.3299999999999
+   },
+   {
+    "dns_ms": 69.90599999999999,
+    "tcp_ms": 80.724,
+    "tls_ms": 99.124,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 775.333,
+    "warm_wait_ms": 259.13200000000006
+   },
+   {
+    "dns_ms": 98.07499999999999,
+    "tcp_ms": 77.22800000000001,
+    "tls_ms": 103.59899999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 601.7280000000001,
+    "warm_wait_ms": 359.4960000000001
+   },
+   {
+    "dns_ms": 130.326,
+    "tcp_ms": 70.911,
+    "tls_ms": 96.458,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 736.961,
+    "warm_wait_ms": 241.916
+   },
+   {
+    "dns_ms": 92.45299999999999,
+    "tcp_ms": 70.766,
+    "tls_ms": 119.08400000000006,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 625.3699999999999,
+    "warm_wait_ms": 191.824
+   },
+   {
+    "dns_ms": 91.268,
+    "tcp_ms": 109.58700000000002,
+    "tls_ms": 109.95299999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 842.002,
+    "warm_wait_ms": 289.96199999999993
+   },
+   {
+    "dns_ms": 78.06,
+    "tcp_ms": 128.96599999999998,
+    "tls_ms": 96.76899999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 765.5779999999999,
+    "warm_wait_ms": 153.77599999999998
+   },
+   {
+    "dns_ms": 99.103,
+    "tcp_ms": 102.14500000000002,
+    "tls_ms": 124.52699999999996,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 577.242,
+    "warm_wait_ms": 410.64599999999996
+   },
+   {
+    "dns_ms": 92.34100000000001,
+    "tcp_ms": 79.08399999999997,
+    "tls_ms": 117.36300000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 671.477,
+    "warm_wait_ms": 180.70499999999996
+   },
+   {
+    "dns_ms": 83.18,
+    "tcp_ms": 68.78299999999999,
+    "tls_ms": 119.15,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 641.9269999999999,
+    "warm_wait_ms": 232.51500000000001
+   },
+   {
+    "dns_ms": 85.23,
+    "tcp_ms": 145.024,
+    "tls_ms": 253.59400000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 882.165,
+    "warm_wait_ms": 258.64699999999993
+   },
+   {
+    "dns_ms": 89.61099999999999,
+    "tcp_ms": 84.16400000000002,
+    "tls_ms": 95.87999999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 751.7570000000001,
+    "warm_wait_ms": 182.131
+   },
+   {
+    "dns_ms": 77.539,
+    "tcp_ms": 102.068,
+    "tls_ms": 101.14700000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 620.1479999999999,
+    "warm_wait_ms": 280.063
+   },
+   {
+    "dns_ms": 86.176,
+    "tcp_ms": 88.76799999999999,
+    "tls_ms": 110.304,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 928.9599999999998,
+    "warm_wait_ms": 257.885
+   },
+   {
+    "dns_ms": 87.129,
+    "tcp_ms": 105.96899999999998,
+    "tls_ms": 135.97400000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 754.024,
+    "warm_wait_ms": 198.82600000000002
+   },
+   {
+    "dns_ms": 77.119,
+    "tcp_ms": 93.726,
+    "tls_ms": 122.67100000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 1280.652,
+    "warm_wait_ms": 160.747
+   },
+   {
+    "dns_ms": 74.382,
+    "tcp_ms": 107.72099999999998,
+    "tls_ms": 114.06500000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 817.3939999999999,
+    "warm_wait_ms": 234.85099999999997
+   },
+   {
+    "dns_ms": 79.404,
+    "tcp_ms": 89.59,
+    "tls_ms": 120.14400000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 682.978,
+    "warm_wait_ms": 260.315
+   },
+   {
+    "dns_ms": 83.76599999999999,
+    "tcp_ms": 99.19500000000002,
+    "tls_ms": 133.39500000000004,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 719.6179999999999,
+    "warm_wait_ms": 229.88899999999998
+   },
+   {
+    "dns_ms": 85.491,
+    "tcp_ms": 80.325,
+    "tls_ms": 87.219,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 622.4480000000001,
+    "warm_wait_ms": 131.314
+   },
+   {
+    "dns_ms": 71.617,
+    "tcp_ms": 106.681,
+    "tls_ms": 118.41000000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 880.3409999999999,
+    "warm_wait_ms": 221.087
+   },
+   {
+    "dns_ms": 80.828,
+    "tcp_ms": 99.41499999999999,
+    "tls_ms": 122.805,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 775.2069999999999,
+    "warm_wait_ms": 136.86899999999997
+   },
+   {
+    "dns_ms": 72.47099999999999,
+    "tcp_ms": 87.29199999999999,
+    "tls_ms": 98.947,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 601.0360000000001,
+    "warm_wait_ms": 235.06500000000003
+   },
+   {
+    "dns_ms": 71.232,
+    "tcp_ms": 90.083,
+    "tls_ms": 107.868,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 800.9730000000002,
+    "warm_wait_ms": 150.435
+   },
+   {
+    "dns_ms": 76.839,
+    "tcp_ms": 103.89000000000001,
+    "tls_ms": 107.35900000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 787.155,
+    "warm_wait_ms": 233.599
+   },
+   {
+    "dns_ms": 78.47800000000001,
+    "tcp_ms": 176.70899999999997,
+    "tls_ms": 101.338,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 704.045,
+    "warm_wait_ms": 192.06099999999998
+   },
+   {
+    "dns_ms": 69.006,
+    "tcp_ms": 85.11600000000001,
+    "tls_ms": 101.83000000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 613.005,
+    "warm_wait_ms": 131.76999999999998
+   },
+   {
+    "dns_ms": 86.623,
+    "tcp_ms": 75.83099999999997,
+    "tls_ms": 112.80600000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 695.378,
+    "warm_wait_ms": 191.81799999999998
+   },
+   {
+    "dns_ms": 65.41,
+    "tcp_ms": 69.51499999999999,
+    "tls_ms": 93.17800000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 644.5,
+    "warm_wait_ms": 304.44100000000003
+   },
+   {
+    "dns_ms": 80.426,
+    "tcp_ms": 106.32700000000001,
+    "tls_ms": 108.489,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 642.9960000000001,
+    "warm_wait_ms": 174.92299999999997
+   },
+   {
+    "dns_ms": 73.495,
+    "tcp_ms": 84.43599999999998,
+    "tls_ms": 103.12400000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 597.422,
+    "warm_wait_ms": 253.53300000000004
+   },
+   {
+    "dns_ms": 61.777,
+    "tcp_ms": 78.425,
+    "tls_ms": 107.709,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 750.615,
+    "warm_wait_ms": 234.124
+   },
+   {
+    "dns_ms": 74.434,
+    "tcp_ms": 81.674,
+    "tls_ms": 123.39799999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 778.764,
+    "warm_wait_ms": 270.055
+   },
+   {
+    "dns_ms": 76.78599999999999,
+    "tcp_ms": 90.308,
+    "tls_ms": 91.18099999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 669.274,
+    "warm_wait_ms": 229.70999999999998
+   },
+   {
+    "dns_ms": 76.32300000000001,
+    "tcp_ms": 73.906,
+    "tls_ms": 125.576,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 558.7090000000001,
+    "warm_wait_ms": 321.0
+   },
+   {
+    "dns_ms": 88.752,
+    "tcp_ms": 87.67,
+    "tls_ms": 126.275,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 547.2289999999999,
+    "warm_wait_ms": 163.72500000000005
+   },
+   {
+    "dns_ms": 58.687000000000005,
+    "tcp_ms": 82.50200000000001,
+    "tls_ms": 95.37999999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 847.2240000000002,
+    "warm_wait_ms": 226.036
+   },
+   {
+    "dns_ms": 69.044,
+    "tcp_ms": 100.92900000000002,
+    "tls_ms": 134.252,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 1057.7130000000002,
+    "warm_wait_ms": 196.661
+   },
+   {
+    "dns_ms": 66.863,
+    "tcp_ms": 93.006,
+    "tls_ms": 111.977,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 936.634,
+    "warm_wait_ms": 157.97199999999998
+   },
+   {
+    "dns_ms": 73.025,
+    "tcp_ms": 81.43299999999999,
+    "tls_ms": 118.32700000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 596.6220000000001,
+    "warm_wait_ms": 249.70500000000004
+   },
+   {
+    "dns_ms": 65.90899999999999,
+    "tcp_ms": 77.38,
+    "tls_ms": 104.43100000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 599.575,
+    "warm_wait_ms": 224.44400000000005
+   },
+   {
+    "dns_ms": 66.916,
+    "tcp_ms": 125.602,
+    "tls_ms": 253.323,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 750.9440000000001,
+    "warm_wait_ms": 132.33500000000004
+   },
+   {
+    "dns_ms": 69.97399999999999,
+    "tcp_ms": 113.51599999999999,
+    "tls_ms": 121.37999999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 717.001,
+    "warm_wait_ms": 131.31900000000005
+   },
+   {
+    "dns_ms": 194.213,
+    "tcp_ms": 97.63500000000002,
+    "tls_ms": 118.79199999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 657.33,
+    "warm_wait_ms": 279.557
+   },
+   {
+    "dns_ms": 64.778,
+    "tcp_ms": 91.48899999999999,
+    "tls_ms": 89.548,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 575.748,
+    "warm_wait_ms": 208.971
+   },
+   {
+    "dns_ms": 82.173,
+    "tcp_ms": 99.99600000000001,
+    "tls_ms": 131.80499999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 657.4110000000001,
+    "warm_wait_ms": 199.87
+   },
+   {
+    "dns_ms": 75.896,
+    "tcp_ms": 84.08300000000001,
+    "tls_ms": 94.23499999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 705.2239999999999,
+    "warm_wait_ms": 326.833
+   },
+   {
+    "dns_ms": 63.919000000000004,
+    "tcp_ms": 96.59399999999997,
+    "tls_ms": 79.62000000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 575.9649999999999,
+    "warm_wait_ms": 179.223
+   },
+   {
+    "dns_ms": 58.397999999999996,
+    "tcp_ms": 72.24300000000002,
+    "tls_ms": 118.20599999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 546.567,
+    "warm_wait_ms": 119.19600000000003
+   },
+   {
+    "dns_ms": 83.411,
+    "tcp_ms": 93.26499999999999,
+    "tls_ms": 87.632,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 576.824,
+    "warm_wait_ms": 203.776
+   },
+   {
+    "dns_ms": 63.357,
+    "tcp_ms": 320.951,
+    "tls_ms": 100.52900000000005,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 626.085,
+    "warm_wait_ms": 223.10000000000002
+   },
+   {
+    "dns_ms": 71.81,
+    "tcp_ms": 80.838,
+    "tls_ms": 88.98400000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 628.079,
+    "warm_wait_ms": 228.15599999999998
+   },
+   {
+    "dns_ms": 69.4,
+    "tcp_ms": 80.42899999999997,
+    "tls_ms": 119.42100000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 808.6969999999999,
+    "warm_wait_ms": 258.16999999999996
+   },
+   {
+    "dns_ms": 77.692,
+    "tcp_ms": 80.639,
+    "tls_ms": 97.756,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 630.051,
+    "warm_wait_ms": 234.39899999999997
+   },
+   {
+    "dns_ms": 61.848,
+    "tcp_ms": 82.28500000000001,
+    "tls_ms": 92.15599999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 679.839,
+    "warm_wait_ms": 247.227
+   },
+   {
+    "dns_ms": 68.577,
+    "tcp_ms": 99.53899999999999,
+    "tls_ms": 100.86200000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 654.914,
+    "warm_wait_ms": 305.39000000000004
+   },
+   {
+    "dns_ms": 68.643,
+    "tcp_ms": 110.709,
+    "tls_ms": 129.28099999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 676.721,
+    "warm_wait_ms": 275.55999999999995
+   }
+  ],
+  "rust-eager": [
+   {
+    "dns_ms": 148.261,
+    "tcp_ms": 83.31,
+    "tls_ms": 112.55099999999996,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 678.75,
+    "warm_wait_ms": 271.88
+   },
+   {
+    "dns_ms": 114.142,
+    "tcp_ms": 65.26999999999998,
+    "tls_ms": 107.60700000000003,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 983.0359999999998,
+    "warm_wait_ms": 277.713
+   },
+   {
+    "dns_ms": 83.668,
+    "tcp_ms": 81.26599999999999,
+    "tls_ms": 163.35600000000002,
+    "startup_ms": 15.0,
+    "cold": true,
+    "cold_wait_ms": 680.9380000000001,
+    "warm_wait_ms": 345.29200000000003
+   },
+   {
+    "dns_ms": 94.457,
+    "tcp_ms": 74.57399999999998,
+    "tls_ms": 98.55000000000004,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 631.409,
+    "warm_wait_ms": 244.29900000000004
+   },
+   {
+    "dns_ms": 122.372,
+    "tcp_ms": 116.61399999999999,
+    "tls_ms": 211.57000000000005,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 773.5409999999999,
+    "warm_wait_ms": 240.65499999999997
+   },
+   {
+    "dns_ms": 95.874,
+    "tcp_ms": 85.31299999999999,
+    "tls_ms": 145.18500000000003,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 724.5139999999999,
+    "warm_wait_ms": 289.4390000000001
+   },
+   {
+    "dns_ms": 125.79199999999999,
+    "tcp_ms": 84.17000000000003,
+    "tls_ms": 458.101,
+    "startup_ms": 5.0,
+    "cold": true,
+    "cold_wait_ms": 559.6080000000001,
+    "warm_wait_ms": 234.62800000000004
+   },
+   {
+    "dns_ms": 92.393,
+    "tcp_ms": 171.55999999999997,
+    "tls_ms": 179.892,
+    "startup_ms": 11.0,
+    "cold": true,
+    "cold_wait_ms": 626.8909999999998,
+    "warm_wait_ms": 198.49999999999997
+   },
+   {
+    "dns_ms": 134.852,
+    "tcp_ms": 140.33900000000003,
+    "tls_ms": 112.24799999999993,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 639.0790000000001,
+    "warm_wait_ms": 264.142
+   },
+   {
+    "dns_ms": 120.186,
+    "tcp_ms": 149.88199999999998,
+    "tls_ms": 195.473,
+    "startup_ms": 12.0,
+    "cold": true,
+    "cold_wait_ms": 851.203,
+    "warm_wait_ms": 223.27499999999995
+   },
+   {
+    "dns_ms": 88.583,
+    "tcp_ms": 331.51800000000003,
+    "tls_ms": 108.50400000000002,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 1116.883,
+    "warm_wait_ms": 212.021
+   },
+   {
+    "dns_ms": 110.916,
+    "tcp_ms": 161.43399999999997,
+    "tls_ms": 174.32500000000005,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 721.0890000000002,
+    "warm_wait_ms": 125.22500000000002
+   },
+   {
+    "dns_ms": 107.854,
+    "tcp_ms": 82.897,
+    "tls_ms": 118.35400000000001,
+    "startup_ms": 11.0,
+    "cold": true,
+    "cold_wait_ms": 764.969,
+    "warm_wait_ms": 340.46100000000007
+   },
+   {
+    "dns_ms": 88.264,
+    "tcp_ms": 89.926,
+    "tls_ms": 101.79699999999997,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 521.466,
+    "warm_wait_ms": 254.00599999999997
+   },
+   {
+    "dns_ms": 99.62400000000001,
+    "tcp_ms": 107.65499999999999,
+    "tls_ms": 104.71699999999998,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 866.5580000000001,
+    "warm_wait_ms": 293.034
+   },
+   {
+    "dns_ms": 67.73400000000001,
+    "tcp_ms": 118.245,
+    "tls_ms": 125.70399999999998,
+    "startup_ms": 12.0,
+    "cold": true,
+    "cold_wait_ms": 802.4200000000001,
+    "warm_wait_ms": 344.95899999999995
+   },
+   {
+    "dns_ms": 259.121,
+    "tcp_ms": 111.05000000000001,
+    "tls_ms": 123.976,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 601.6499999999999,
+    "warm_wait_ms": 196.878
+   },
+   {
+    "dns_ms": 91.934,
+    "tcp_ms": 87.24000000000001,
+    "tls_ms": 102.83099999999999,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 583.446,
+    "warm_wait_ms": 304.1240000000001
+   },
+   {
+    "dns_ms": 101.596,
+    "tcp_ms": 91.38999999999999,
+    "tls_ms": 89.293,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 720.782,
+    "warm_wait_ms": 338.3589999999999
+   },
+   {
+    "dns_ms": 129.43699999999998,
+    "tcp_ms": 106.82300000000001,
+    "tls_ms": 200.68600000000004,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 820.9789999999999,
+    "warm_wait_ms": 329.32900000000006
+   },
+   {
+    "dns_ms": 88.063,
+    "tcp_ms": 71.615,
+    "tls_ms": 143.627,
+    "startup_ms": 10.0,
+    "cold": true,
+    "cold_wait_ms": 880.0529999999999,
+    "warm_wait_ms": 226.619
+   },
+   {
+    "dns_ms": 84.899,
+    "tcp_ms": 77.38400000000001,
+    "tls_ms": 124.96999999999997,
+    "startup_ms": 12.0,
+    "cold": true,
+    "cold_wait_ms": 615.952,
+    "warm_wait_ms": 199.90599999999998
+   },
+   {
+    "dns_ms": 105.16300000000001,
+    "tcp_ms": 91.273,
+    "tls_ms": 110.60799999999998,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 766.4350000000001,
+    "warm_wait_ms": 220.839
+   },
+   {
+    "dns_ms": 92.939,
+    "tcp_ms": 68.31900000000002,
+    "tls_ms": 143.028,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 669.9649999999999,
+    "warm_wait_ms": 257.864
+   },
+   {
+    "dns_ms": 98.75200000000001,
+    "tcp_ms": 72.84899999999999,
+    "tls_ms": 185.536,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 680.9660000000001,
+    "warm_wait_ms": 252.17400000000004
+   },
+   {
+    "dns_ms": 97.214,
+    "tcp_ms": 76.24199999999999,
+    "tls_ms": 103.458,
+    "startup_ms": 14.0,
+    "cold": true,
+    "cold_wait_ms": 913.1280000000002,
+    "warm_wait_ms": 243.88399999999996
+   },
+   {
+    "dns_ms": 82.057,
+    "tcp_ms": 82.64399999999999,
+    "tls_ms": 92.08500000000001,
+    "startup_ms": 5.0,
+    "cold": true,
+    "cold_wait_ms": 564.155,
+    "warm_wait_ms": 393.271
+   },
+   {
+    "dns_ms": 85.167,
+    "tcp_ms": 153.104,
+    "tls_ms": 174.43099999999998,
+    "startup_ms": 12.0,
+    "cold": true,
+    "cold_wait_ms": 669.0319999999999,
+    "warm_wait_ms": 354.622
+   },
+   {
+    "dns_ms": 74.35,
+    "tcp_ms": 82.63100000000003,
+    "tls_ms": 114.22,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 607.845,
+    "warm_wait_ms": 220.86699999999996
+   },
+   {
+    "dns_ms": 78.576,
+    "tcp_ms": 89.95000000000002,
+    "tls_ms": 114.63999999999999,
+    "startup_ms": 10.0,
+    "cold": true,
+    "cold_wait_ms": 640.558,
+    "warm_wait_ms": 271.68299999999994
+   },
+   {
+    "dns_ms": 74.708,
+    "tcp_ms": 97.01000000000002,
+    "tls_ms": 183.277,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 676.2129999999999,
+    "warm_wait_ms": 3527.343
+   },
+   {
+    "dns_ms": 121.104,
+    "tcp_ms": 103.074,
+    "tls_ms": 127.89500000000004,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 710.855,
+    "warm_wait_ms": 214.30899999999997
+   },
+   {
+    "dns_ms": 93.283,
+    "tcp_ms": 156.42699999999996,
+    "tls_ms": 130.76500000000004,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 982.6259999999999,
+    "warm_wait_ms": 221.191
+   },
+   {
+    "dns_ms": 75.499,
+    "tcp_ms": 91.691,
+    "tls_ms": 131.54000000000002,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 785.761,
+    "warm_wait_ms": 175.46300000000002
+   },
+   {
+    "dns_ms": 73.711,
+    "tcp_ms": 167.618,
+    "tls_ms": 116.55600000000001,
+    "startup_ms": 10.0,
+    "cold": true,
+    "cold_wait_ms": 710.9680000000001,
+    "warm_wait_ms": 287.8180000000001
+   },
+   {
+    "dns_ms": 75.006,
+    "tcp_ms": 145.275,
+    "tls_ms": 100.447,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 676.354,
+    "warm_wait_ms": 295.539
+   },
+   {
+    "dns_ms": 84.101,
+    "tcp_ms": 125.162,
+    "tls_ms": 113.23100000000002,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 941.32,
+    "warm_wait_ms": 353.21299999999997
+   },
+   {
+    "dns_ms": 90.672,
+    "tcp_ms": 85.065,
+    "tls_ms": 184.55200000000005,
+    "startup_ms": 11.0,
+    "cold": true,
+    "cold_wait_ms": 706.616,
+    "warm_wait_ms": 296.5370000000001
+   },
+   {
+    "dns_ms": 88.584,
+    "tcp_ms": 174.97000000000003,
+    "tls_ms": 170.90299999999996,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 653.1529999999999,
+    "warm_wait_ms": 277.4459999999999
+   },
+   {
+    "dns_ms": 97.95700000000001,
+    "tcp_ms": 100.74299999999998,
+    "tls_ms": 92.27800000000002,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 655.3209999999999,
+    "warm_wait_ms": 311.993
+   },
+   {
+    "dns_ms": 80.391,
+    "tcp_ms": 87.585,
+    "tls_ms": 149.267,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 587.893,
+    "warm_wait_ms": 181.74600000000004
+   },
+   {
+    "dns_ms": 78.357,
+    "tcp_ms": 99.82400000000001,
+    "tls_ms": 190.297,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 684.183,
+    "warm_wait_ms": 316.44
+   },
+   {
+    "dns_ms": 71.915,
+    "tcp_ms": 101.80899999999998,
+    "tls_ms": 133.10399999999998,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 635.2379999999999,
+    "warm_wait_ms": 216.386
+   },
+   {
+    "dns_ms": 90.31599999999999,
+    "tcp_ms": 77.54800000000002,
+    "tls_ms": 147.833,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 774.3380000000001,
+    "warm_wait_ms": 286.893
+   },
+   {
+    "dns_ms": 90.652,
+    "tcp_ms": 102.44099999999999,
+    "tls_ms": 163.744,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 661.9119999999999,
+    "warm_wait_ms": 333.97499999999997
+   },
+   {
+    "dns_ms": 98.518,
+    "tcp_ms": 122.41099999999997,
+    "tls_ms": 114.42800000000005,
+    "startup_ms": 10.0,
+    "cold": true,
+    "cold_wait_ms": 701.28,
+    "warm_wait_ms": 250.21099999999996
+   },
+   {
+    "dns_ms": 90.614,
+    "tcp_ms": 85.26500000000001,
+    "tls_ms": 99.63,
+    "startup_ms": 5.0,
+    "cold": true,
+    "cold_wait_ms": 578.793,
+    "warm_wait_ms": 272.96500000000003
+   },
+   {
+    "dns_ms": 79.07300000000001,
+    "tcp_ms": 90.59300000000002,
+    "tls_ms": 114.804,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 604.028,
+    "warm_wait_ms": 259.394
+   },
+   {
+    "dns_ms": 89.167,
+    "tcp_ms": 91.976,
+    "tls_ms": 113.35800000000003,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 764.866,
+    "warm_wait_ms": 260.701
+   },
+   {
+    "dns_ms": 77.648,
+    "tcp_ms": 88.154,
+    "tls_ms": 108.65299999999999,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 687.3530000000001,
+    "warm_wait_ms": 298.2729999999999
+   },
+   {
+    "dns_ms": 76.792,
+    "tcp_ms": 133.031,
+    "tls_ms": 125.60399999999996,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 582.8700000000001,
+    "warm_wait_ms": 315.85299999999995
+   },
+   {
+    "dns_ms": 87.726,
+    "tcp_ms": 110.434,
+    "tls_ms": 114.66,
+    "startup_ms": 12.0,
+    "cold": true,
+    "cold_wait_ms": 582.549,
+    "warm_wait_ms": 245.66700000000003
+   },
+   {
+    "dns_ms": 114.463,
+    "tcp_ms": 95.94700000000003,
+    "tls_ms": 99.26899999999995,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 699.8309999999999,
+    "warm_wait_ms": 195.807
+   },
+   {
+    "dns_ms": 82.68599999999999,
+    "tcp_ms": 108.46900000000001,
+    "tls_ms": 98.26500000000001,
+    "startup_ms": 13.0,
+    "cold": true,
+    "cold_wait_ms": 559.691,
+    "warm_wait_ms": 207.87
+   },
+   {
+    "dns_ms": 58.882,
+    "tcp_ms": 74.947,
+    "tls_ms": 102.654,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 691.675,
+    "warm_wait_ms": 233.596
+   },
+   {
+    "dns_ms": 72.635,
+    "tcp_ms": 87.426,
+    "tls_ms": 87.60199999999998,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 686.1419999999999,
+    "warm_wait_ms": 211.47800000000004
+   },
+   {
+    "dns_ms": 56.956,
+    "tcp_ms": 100.194,
+    "tls_ms": 146.405,
+    "startup_ms": 11.0,
+    "cold": true,
+    "cold_wait_ms": 671.979,
+    "warm_wait_ms": 254.765
+   },
+   {
+    "dns_ms": 88.53,
+    "tcp_ms": 90.744,
+    "tls_ms": 108.10200000000003,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 639.7369999999999,
+    "warm_wait_ms": 273.709
+   },
+   {
+    "dns_ms": 65.828,
+    "tcp_ms": 105.36100000000002,
+    "tls_ms": 114.017,
+    "startup_ms": 11.0,
+    "cold": true,
+    "cold_wait_ms": 585.5659999999999,
+    "warm_wait_ms": 217.237
+   },
+   {
+    "dns_ms": 77.735,
+    "tcp_ms": 85.29300000000002,
+    "tls_ms": 120.96600000000001,
+    "startup_ms": 14.0,
+    "cold": true,
+    "cold_wait_ms": 902.1560000000001,
+    "warm_wait_ms": 181.265
+   },
+   {
+    "dns_ms": 72.1,
+    "tcp_ms": 80.83000000000001,
+    "tls_ms": 83.388,
+    "startup_ms": 5.0,
+    "cold": true,
+    "cold_wait_ms": 794.8610000000001,
+    "warm_wait_ms": 277.818
+   },
+   {
+    "dns_ms": 61.212,
+    "tcp_ms": 107.87000000000002,
+    "tls_ms": 124.489,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 814.458,
+    "warm_wait_ms": 197.90400000000005
+   },
+   {
+    "dns_ms": 76.60799999999999,
+    "tcp_ms": 82.45400000000002,
+    "tls_ms": 121.21299999999997,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 667.417,
+    "warm_wait_ms": 229.15999999999997
+   },
+   {
+    "dns_ms": 62.71,
+    "tcp_ms": 82.13499999999999,
+    "tls_ms": 120.518,
+    "startup_ms": 12.0,
+    "cold": true,
+    "cold_wait_ms": 648.094,
+    "warm_wait_ms": 271.43999999999994
+   },
+   {
+    "dns_ms": 94.5,
+    "tcp_ms": 82.624,
+    "tls_ms": 84.89500000000001,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 705.173,
+    "warm_wait_ms": 175.746
+   },
+   {
+    "dns_ms": 95.83999999999999,
+    "tcp_ms": 80.59600000000002,
+    "tls_ms": 98.36699999999999,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 985.2310000000001,
+    "warm_wait_ms": 260.735
+   },
+   {
+    "dns_ms": 81.857,
+    "tcp_ms": 118.89200000000002,
+    "tls_ms": 120.99599999999998,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 699.105,
+    "warm_wait_ms": 139.17799999999997
+   },
+   {
+    "dns_ms": 68.191,
+    "tcp_ms": 81.231,
+    "tls_ms": 113.74800000000002,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 723.3979999999999,
+    "warm_wait_ms": 162.68399999999997
+   },
+   {
+    "dns_ms": 65.962,
+    "tcp_ms": 68.84600000000002,
+    "tls_ms": 86.69999999999999,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 694.878,
+    "warm_wait_ms": 212.83800000000002
+   },
+   {
+    "dns_ms": 58.075,
+    "tcp_ms": 68.59700000000001,
+    "tls_ms": 94.60199999999999,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 770.4960000000001,
+    "warm_wait_ms": 490.466
+   },
+   {
+    "dns_ms": 65.353,
+    "tcp_ms": 112.70299999999999,
+    "tls_ms": 105.88100000000003,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 566.98,
+    "warm_wait_ms": 412.769
+   },
+   {
+    "dns_ms": 86.02,
+    "tcp_ms": 86.52500000000002,
+    "tls_ms": 105.59499999999997,
+    "startup_ms": 16.0,
+    "cold": true,
+    "cold_wait_ms": 669.168,
+    "warm_wait_ms": 362.898
+   },
+   {
+    "dns_ms": 70.033,
+    "tcp_ms": 77.395,
+    "tls_ms": 109.161,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 818.392,
+    "warm_wait_ms": 242.09
+   },
+   {
+    "dns_ms": 77.92699999999999,
+    "tcp_ms": 101.53200000000001,
+    "tls_ms": 123.78199999999998,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 765.825,
+    "warm_wait_ms": 180.84500000000006
+   },
+   {
+    "dns_ms": 84.147,
+    "tcp_ms": 82.24699999999997,
+    "tls_ms": 115.22300000000004,
+    "startup_ms": 10.0,
+    "cold": true,
+    "cold_wait_ms": 570.373,
+    "warm_wait_ms": 230.04000000000002
+   },
+   {
+    "dns_ms": 64.679,
+    "tcp_ms": 84.84099999999998,
+    "tls_ms": 139.411,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 690.7570000000001,
+    "warm_wait_ms": 217.63599999999997
+   },
+   {
+    "dns_ms": 74.267,
+    "tcp_ms": 99.882,
+    "tls_ms": 105.601,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 743.715,
+    "warm_wait_ms": 219.91200000000006
+   },
+   {
+    "dns_ms": 73.53,
+    "tcp_ms": 91.138,
+    "tls_ms": 95.56299999999999,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 640.082,
+    "warm_wait_ms": 239.34800000000007
+   },
+   {
+    "dns_ms": 67.5,
+    "tcp_ms": 87.661,
+    "tls_ms": 102.01999999999998,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 646.895,
+    "warm_wait_ms": 141.50799999999998
+   },
+   {
+    "dns_ms": 75.504,
+    "tcp_ms": 86.068,
+    "tls_ms": 108.01300000000003,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 793.6110000000001,
+    "warm_wait_ms": 260.10499999999996
+   },
+   {
+    "dns_ms": 99.475,
+    "tcp_ms": 118.613,
+    "tls_ms": 118.31500000000003,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 944.596,
+    "warm_wait_ms": 260.27600000000007
+   },
+   {
+    "dns_ms": 64.139,
+    "tcp_ms": 101.01700000000001,
+    "tls_ms": 124.18700000000001,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 684.607,
+    "warm_wait_ms": 246.39000000000001
+   },
+   {
+    "dns_ms": 97.778,
+    "tcp_ms": 109.47599999999998,
+    "tls_ms": 137.26100000000005,
+    "startup_ms": 12.0,
+    "cold": true,
+    "cold_wait_ms": 731.694,
+    "warm_wait_ms": 196.65799999999996
+   },
+   {
+    "dns_ms": 62.827999999999996,
+    "tcp_ms": 78.43199999999999,
+    "tls_ms": 100.68100000000001,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 798.3359999999998,
+    "warm_wait_ms": 151.017
+   },
+   {
+    "dns_ms": 84.32000000000001,
+    "tcp_ms": 74.94399999999997,
+    "tls_ms": 120.99200000000005,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 819.3599999999999,
+    "warm_wait_ms": 169.49
+   },
+   {
+    "dns_ms": 70.924,
+    "tcp_ms": 74.69199999999998,
+    "tls_ms": 100.055,
+    "startup_ms": 10.0,
+    "cold": true,
+    "cold_wait_ms": 733.423,
+    "warm_wait_ms": 288.60800000000006
+   },
+   {
+    "dns_ms": 71.214,
+    "tcp_ms": 250.61499999999995,
+    "tls_ms": 97.49700000000001,
+    "startup_ms": 8.0,
+    "cold": true,
+    "cold_wait_ms": 547.7230000000002,
+    "warm_wait_ms": 221.94299999999998
+   },
+   {
+    "dns_ms": 66.73,
+    "tcp_ms": 89.682,
+    "tls_ms": 121.27099999999999,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 734.38,
+    "warm_wait_ms": 178.093
+   },
+   {
+    "dns_ms": 68.47,
+    "tcp_ms": 97.106,
+    "tls_ms": 122.90700000000001,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 606.306,
+    "warm_wait_ms": 275.884
+   },
+   {
+    "dns_ms": 79.071,
+    "tcp_ms": 83.702,
+    "tls_ms": 84.61699999999999,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 580.7520000000001,
+    "warm_wait_ms": 201.08999999999997
+   },
+   {
+    "dns_ms": 78.594,
+    "tcp_ms": 96.63900000000001,
+    "tls_ms": 112.214,
+    "startup_ms": 11.0,
+    "cold": true,
+    "cold_wait_ms": 755.9149999999998,
+    "warm_wait_ms": 248.79499999999996
+   },
+   {
+    "dns_ms": 95.82000000000001,
+    "tcp_ms": 119.91899999999997,
+    "tls_ms": 107.00600000000003,
+    "startup_ms": 9.0,
+    "cold": true,
+    "cold_wait_ms": 662.992,
+    "warm_wait_ms": 238.47000000000003
+   },
+   {
+    "dns_ms": 62.538,
+    "tcp_ms": 93.841,
+    "tls_ms": 126.95000000000002,
+    "startup_ms": 11.0,
+    "cold": true,
+    "cold_wait_ms": 600.9680000000001,
+    "warm_wait_ms": 244.298
+   },
+   {
+    "dns_ms": 89.694,
+    "tcp_ms": 92.97699999999999,
+    "tls_ms": 87.59100000000001,
+    "startup_ms": 10.0,
+    "cold": true,
+    "cold_wait_ms": 870.0030000000002,
+    "warm_wait_ms": 187.677
+   },
+   {
+    "dns_ms": 61.301,
+    "tcp_ms": 109.88700000000001,
+    "tls_ms": 108.64499999999995,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 663.9540000000001,
+    "warm_wait_ms": 283.351
+   },
+   {
+    "dns_ms": 70.37599999999999,
+    "tcp_ms": 77.051,
+    "tls_ms": 123.21900000000002,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 550.963,
+    "warm_wait_ms": 203.07200000000003
+   },
+   {
+    "dns_ms": 64.192,
+    "tcp_ms": 91.116,
+    "tls_ms": 114.37,
+    "startup_ms": 7.0,
+    "cold": true,
+    "cold_wait_ms": 626.402,
+    "warm_wait_ms": 149.06400000000002
+   },
+   {
+    "dns_ms": 73.351,
+    "tcp_ms": 83.43300000000002,
+    "tls_ms": 121.74199999999999,
+    "startup_ms": 5.0,
+    "cold": true,
+    "cold_wait_ms": 697.7739999999999,
+    "warm_wait_ms": 263.996
+   },
+   {
+    "dns_ms": 76.42599999999999,
+    "tcp_ms": 98.08700000000002,
+    "tls_ms": 85.612,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 720.223,
+    "warm_wait_ms": 168.63299999999998
+   },
+   {
+    "dns_ms": 71.015,
+    "tcp_ms": 97.997,
+    "tls_ms": 109.56,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 808.7810000000001,
+    "warm_wait_ms": 234.68299999999996
+   }
+  ],
+  "rust-lazy": [
+   {
+    "dns_ms": 116.287,
+    "tcp_ms": 188.487,
+    "tls_ms": 169.17700000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 815.9650000000001,
+    "warm_wait_ms": 167.09900000000005
+   },
+   {
+    "dns_ms": 100.282,
+    "tcp_ms": 76.992,
+    "tls_ms": 109.11599999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 724.8609999999999,
+    "warm_wait_ms": 281.71
+   },
+   {
+    "dns_ms": 84.40599999999999,
+    "tcp_ms": 79.05499999999999,
+    "tls_ms": 108.88200000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 794.3359999999998,
+    "warm_wait_ms": 187.608
+   },
+   {
+    "dns_ms": 95.73700000000001,
+    "tcp_ms": 94.76099999999998,
+    "tls_ms": 129.572,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 624.19,
+    "warm_wait_ms": 221.56999999999996
+   },
+   {
+    "dns_ms": 171.932,
+    "tcp_ms": 104.50899999999999,
+    "tls_ms": 132.911,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 785.074,
+    "warm_wait_ms": 217.45100000000002
+   },
+   {
+    "dns_ms": 105.061,
+    "tcp_ms": 82.52699999999999,
+    "tls_ms": 140.011,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 843.24,
+    "warm_wait_ms": 255.57800000000003
+   },
+   {
+    "dns_ms": 110.144,
+    "tcp_ms": 88.029,
+    "tls_ms": 111.33100000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 878.536,
+    "warm_wait_ms": 201.50199999999998
+   },
+   {
+    "dns_ms": 96.29899999999999,
+    "tcp_ms": 74.54299999999999,
+    "tls_ms": 133.567,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 889.1239999999999,
+    "warm_wait_ms": 255.445
+   },
+   {
+    "dns_ms": 633.7909999999999,
+    "tcp_ms": 79.01200000000006,
+    "tls_ms": 100.72799999999995,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 694.0420000000001,
+    "warm_wait_ms": 261.353
+   },
+   {
+    "dns_ms": 73.87,
+    "tcp_ms": 86.56099999999998,
+    "tls_ms": 173.04400000000004,
+    "startup_ms": 1.0,
+    "cold": true,
+    "cold_wait_ms": 711.091,
+    "warm_wait_ms": 243.039
+   },
+   {
+    "dns_ms": 84.79899999999999,
+    "tcp_ms": 158.567,
+    "tls_ms": 100.03900000000004,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 937.502,
+    "warm_wait_ms": 283.688
+   },
+   {
+    "dns_ms": 99.598,
+    "tcp_ms": 124.36399999999999,
+    "tls_ms": 129.512,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 800.5050000000001,
+    "warm_wait_ms": 278.427
+   },
+   {
+    "dns_ms": 90.33,
+    "tcp_ms": 102.639,
+    "tls_ms": 102.45400000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 678.077,
+    "warm_wait_ms": 263.48300000000006
+   },
+   {
+    "dns_ms": 112.364,
+    "tcp_ms": 89.34,
+    "tls_ms": 109.96499999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 625.7700000000001,
+    "warm_wait_ms": 222.874
+   },
+   {
+    "dns_ms": 89.516,
+    "tcp_ms": 68.29899999999999,
+    "tls_ms": 98.47300000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 587.65,
+    "warm_wait_ms": 207.44400000000002
+   },
+   {
+    "dns_ms": 87.244,
+    "tcp_ms": 99.083,
+    "tls_ms": 298.809,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 865.441,
+    "warm_wait_ms": 326.03599999999994
+   },
+   {
+    "dns_ms": 80.18599999999999,
+    "tcp_ms": 85.29,
+    "tls_ms": 94.79299999999995,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 644.1310000000001,
+    "warm_wait_ms": 216.48900000000003
+   },
+   {
+    "dns_ms": 85.652,
+    "tcp_ms": 76.55000000000003,
+    "tls_ms": 173.37199999999993,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 618.176,
+    "warm_wait_ms": 252.715
+   },
+   {
+    "dns_ms": 165.55,
+    "tcp_ms": 116.19900000000001,
+    "tls_ms": 166.97699999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 654.8089999999999,
+    "warm_wait_ms": 617.476
+   },
+   {
+    "dns_ms": 200.652,
+    "tcp_ms": 246.253,
+    "tls_ms": 149.55500000000006,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 743.4949999999999,
+    "warm_wait_ms": 289.81399999999996
+   },
+   {
+    "dns_ms": 86.865,
+    "tcp_ms": 105.74500000000002,
+    "tls_ms": 108.01499999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 631.587,
+    "warm_wait_ms": 219.938
+   },
+   {
+    "dns_ms": 89.2,
+    "tcp_ms": 75.57000000000001,
+    "tls_ms": 161.62199999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 767.7539999999999,
+    "warm_wait_ms": 295.6069999999999
+   },
+   {
+    "dns_ms": 107.692,
+    "tcp_ms": 98.55000000000003,
+    "tls_ms": 93.15100000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 685.056,
+    "warm_wait_ms": 275.8570000000001
+   },
+   {
+    "dns_ms": 77.591,
+    "tcp_ms": 112.128,
+    "tls_ms": 175.10200000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 805.7509999999999,
+    "warm_wait_ms": 343.73
+   },
+   {
+    "dns_ms": 81.583,
+    "tcp_ms": 71.975,
+    "tls_ms": 131.437,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 794.714,
+    "warm_wait_ms": 216.83800000000002
+   },
+   {
+    "dns_ms": 77.583,
+    "tcp_ms": 159.78,
+    "tls_ms": 100.18,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 566.095,
+    "warm_wait_ms": 256.62300000000005
+   },
+   {
+    "dns_ms": 85.877,
+    "tcp_ms": 67.70199999999998,
+    "tls_ms": 93.81600000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 649.1120000000001,
+    "warm_wait_ms": 244.24399999999991
+   },
+   {
+    "dns_ms": 82.533,
+    "tcp_ms": 91.46,
+    "tls_ms": 181.065,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 671.982,
+    "warm_wait_ms": 256.5270000000001
+   },
+   {
+    "dns_ms": 92.183,
+    "tcp_ms": 133.209,
+    "tls_ms": 116.20400000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 680.939,
+    "warm_wait_ms": 190.27899999999994
+   },
+   {
+    "dns_ms": 111.156,
+    "tcp_ms": 87.179,
+    "tls_ms": 94.21799999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 733.8270000000001,
+    "warm_wait_ms": 258.112
+   },
+   {
+    "dns_ms": 84.441,
+    "tcp_ms": 138.68,
+    "tls_ms": 110.73800000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 719.4839999999998,
+    "warm_wait_ms": 245.38599999999997
+   },
+   {
+    "dns_ms": 100.17399999999999,
+    "tcp_ms": 76.176,
+    "tls_ms": 93.33500000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 826.825,
+    "warm_wait_ms": 296.497
+   },
+   {
+    "dns_ms": 129.766,
+    "tcp_ms": 88.56300000000002,
+    "tls_ms": 137.65500000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 721.6669999999998,
+    "warm_wait_ms": 177.75099999999998
+   },
+   {
+    "dns_ms": 105.046,
+    "tcp_ms": 84.51899999999999,
+    "tls_ms": 101.81400000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 1249.701,
+    "warm_wait_ms": 238.016
+   },
+   {
+    "dns_ms": 642.9280000000001,
+    "tcp_ms": 121.56399999999985,
+    "tls_ms": 131.64499999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 788.7040000000002,
+    "warm_wait_ms": 282.1479999999999
+   },
+   {
+    "dns_ms": 137.349,
+    "tcp_ms": 121.08400000000006,
+    "tls_ms": 109.22199999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 638.358,
+    "warm_wait_ms": 237.173
+   },
+   {
+    "dns_ms": 76.869,
+    "tcp_ms": 82.05600000000001,
+    "tls_ms": 127.65799999999996,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 741.4810000000001,
+    "warm_wait_ms": 254.24600000000004
+   },
+   {
+    "dns_ms": 68.64099999999999,
+    "tcp_ms": 107.368,
+    "tls_ms": 150.70000000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 665.8499999999999,
+    "warm_wait_ms": 290.378
+   },
+   {
+    "dns_ms": 82.577,
+    "tcp_ms": 149.071,
+    "tls_ms": 102.10600000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 689.2090000000001,
+    "warm_wait_ms": 249.372
+   },
+   {
+    "dns_ms": 79.63499999999999,
+    "tcp_ms": 87.23500000000001,
+    "tls_ms": 106.012,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 811.4200000000001,
+    "warm_wait_ms": 195.19199999999998
+   },
+   {
+    "dns_ms": 84.51,
+    "tcp_ms": 80.67799999999998,
+    "tls_ms": 105.36200000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 640.931,
+    "warm_wait_ms": 263.271
+   },
+   {
+    "dns_ms": 89.615,
+    "tcp_ms": 105.098,
+    "tls_ms": 116.62799999999996,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 652.624,
+    "warm_wait_ms": 253.63100000000003
+   },
+   {
+    "dns_ms": 78.041,
+    "tcp_ms": 82.46900000000002,
+    "tls_ms": 123.46699999999996,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 684.9200000000001,
+    "warm_wait_ms": 369.475
+   },
+   {
+    "dns_ms": 104.503,
+    "tcp_ms": 109.07100000000001,
+    "tls_ms": 105.00900000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 789.6980000000001,
+    "warm_wait_ms": 323.98199999999997
+   },
+   {
+    "dns_ms": 75.25999999999999,
+    "tcp_ms": 89.345,
+    "tls_ms": 190.09,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 755.2220000000002,
+    "warm_wait_ms": 319.74300000000005
+   },
+   {
+    "dns_ms": 68.55,
+    "tcp_ms": 175.803,
+    "tls_ms": 141.477,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 949.847,
+    "warm_wait_ms": 210.835
+   },
+   {
+    "dns_ms": 87.39800000000001,
+    "tcp_ms": 88.79200000000002,
+    "tls_ms": 94.56199999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 689.316,
+    "warm_wait_ms": 171.948
+   },
+   {
+    "dns_ms": 85.824,
+    "tcp_ms": 142.628,
+    "tls_ms": 100.64600000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 746.6640000000002,
+    "warm_wait_ms": 237.30999999999997
+   },
+   {
+    "dns_ms": 75.423,
+    "tcp_ms": 90.132,
+    "tls_ms": 160.906,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 733.3329999999999,
+    "warm_wait_ms": 289.10900000000004
+   },
+   {
+    "dns_ms": 197.105,
+    "tcp_ms": 89.95200000000003,
+    "tls_ms": 104.09599999999995,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 613.3529999999998,
+    "warm_wait_ms": 180.553
+   },
+   {
+    "dns_ms": 66.648,
+    "tcp_ms": 79.916,
+    "tls_ms": 104.625,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 822.409,
+    "warm_wait_ms": 126.82099999999997
+   },
+   {
+    "dns_ms": 95.566,
+    "tcp_ms": 91.279,
+    "tls_ms": 92.638,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 691.53,
+    "warm_wait_ms": 293.51599999999996
+   },
+   {
+    "dns_ms": 100.8,
+    "tcp_ms": 103.2,
+    "tls_ms": 126.80399999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 741.7479999999999,
+    "warm_wait_ms": 184.50800000000004
+   },
+   {
+    "dns_ms": 121.303,
+    "tcp_ms": 114.99800000000002,
+    "tls_ms": 466.121,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 861.5799999999999,
+    "warm_wait_ms": 205.278
+   },
+   {
+    "dns_ms": 77.584,
+    "tcp_ms": 93.018,
+    "tls_ms": 82.89599999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 684.376,
+    "warm_wait_ms": 208.977
+   },
+   {
+    "dns_ms": 78.63000000000001,
+    "tcp_ms": 97.38600000000001,
+    "tls_ms": 102.132,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 577.233,
+    "warm_wait_ms": 389.297
+   },
+   {
+    "dns_ms": 70.78,
+    "tcp_ms": 82.05199999999999,
+    "tls_ms": 145.137,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 779.6219999999998,
+    "warm_wait_ms": 169.04600000000002
+   },
+   {
+    "dns_ms": 70.608,
+    "tcp_ms": 100.107,
+    "tls_ms": 107.05799999999996,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 799.1100000000001,
+    "warm_wait_ms": 241.076
+   },
+   {
+    "dns_ms": 88.906,
+    "tcp_ms": 300.245,
+    "tls_ms": 118.88199999999995,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 593.5970000000002,
+    "warm_wait_ms": 244.86399999999998
+   },
+   {
+    "dns_ms": 77.456,
+    "tcp_ms": 90.431,
+    "tls_ms": 136.18599999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 597.792,
+    "warm_wait_ms": 198.54300000000006
+   },
+   {
+    "dns_ms": 75.044,
+    "tcp_ms": 89.09400000000001,
+    "tls_ms": 116.16499999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 737.3149999999999,
+    "warm_wait_ms": 201.37100000000004
+   },
+   {
+    "dns_ms": 67.851,
+    "tcp_ms": 113.68100000000001,
+    "tls_ms": 117.934,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 775.976,
+    "warm_wait_ms": 163.21800000000002
+   },
+   {
+    "dns_ms": 70.267,
+    "tcp_ms": 90.67099999999999,
+    "tls_ms": 85.76900000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 624.64,
+    "warm_wait_ms": 241.92900000000003
+   },
+   {
+    "dns_ms": 85.554,
+    "tcp_ms": 84.72899999999998,
+    "tls_ms": 109.23000000000005,
+    "startup_ms": 1.0,
+    "cold": true,
+    "cold_wait_ms": 733.092,
+    "warm_wait_ms": 225.341
+   },
+   {
+    "dns_ms": 95.236,
+    "tcp_ms": 93.53599999999999,
+    "tls_ms": 133.192,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 913.421,
+    "warm_wait_ms": 254.93900000000005
+   },
+   {
+    "dns_ms": 67.548,
+    "tcp_ms": 104.28,
+    "tls_ms": 130.47600000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 767.8989999999999,
+    "warm_wait_ms": 211.19799999999998
+   },
+   {
+    "dns_ms": 68.912,
+    "tcp_ms": 86.019,
+    "tls_ms": 86.725,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 729.519,
+    "warm_wait_ms": 237.41200000000003
+   },
+   {
+    "dns_ms": 76.211,
+    "tcp_ms": 73.573,
+    "tls_ms": 124.28500000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 1217.202,
+    "warm_wait_ms": 261.87199999999996
+   },
+   {
+    "dns_ms": 76.489,
+    "tcp_ms": 94.56200000000001,
+    "tls_ms": 128.76899999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 623.5730000000001,
+    "warm_wait_ms": 346.59299999999996
+   },
+   {
+    "dns_ms": 76.193,
+    "tcp_ms": 109.075,
+    "tls_ms": 108.75299999999996,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 764.239,
+    "warm_wait_ms": 232.003
+   },
+   {
+    "dns_ms": 65.088,
+    "tcp_ms": 75.77599999999998,
+    "tls_ms": 106.00700000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 625.252,
+    "warm_wait_ms": 238.27300000000002
+   },
+   {
+    "dns_ms": 77.544,
+    "tcp_ms": 92.03700000000002,
+    "tls_ms": 84.832,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 694.938,
+    "warm_wait_ms": 402.62500000000006
+   },
+   {
+    "dns_ms": 475.20099999999996,
+    "tcp_ms": 98.565,
+    "tls_ms": 144.80700000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 757.993,
+    "warm_wait_ms": 247.24899999999994
+   },
+   {
+    "dns_ms": 71.911,
+    "tcp_ms": 85.75999999999999,
+    "tls_ms": 111.74600000000004,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 762.15,
+    "warm_wait_ms": 248.17700000000002
+   },
+   {
+    "dns_ms": 76.684,
+    "tcp_ms": 83.203,
+    "tls_ms": 83.37299999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 588.457,
+    "warm_wait_ms": 243.16400000000002
+   },
+   {
+    "dns_ms": 65.426,
+    "tcp_ms": 73.127,
+    "tls_ms": 98.37100000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 710.3,
+    "warm_wait_ms": 221.28499999999997
+   },
+   {
+    "dns_ms": 62.943,
+    "tcp_ms": 82.879,
+    "tls_ms": 92.90799999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 832.262,
+    "warm_wait_ms": 216.798
+   },
+   {
+    "dns_ms": 78.16199999999999,
+    "tcp_ms": 105.51200000000001,
+    "tls_ms": 301.48799999999994,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 767.817,
+    "warm_wait_ms": 243.38100000000009
+   },
+   {
+    "dns_ms": 80.90700000000001,
+    "tcp_ms": 100.40299999999999,
+    "tls_ms": 128.23900000000003,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 733.3879999999999,
+    "warm_wait_ms": 242.923
+   },
+   {
+    "dns_ms": 79.928,
+    "tcp_ms": 72.75200000000001,
+    "tls_ms": 94.958,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 626.352,
+    "warm_wait_ms": 271.60900000000004
+   },
+   {
+    "dns_ms": 77.886,
+    "tcp_ms": 98.15200000000002,
+    "tls_ms": 131.872,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 768.0749999999998,
+    "warm_wait_ms": 207.377
+   },
+   {
+    "dns_ms": 73.37100000000001,
+    "tcp_ms": 126.34299999999999,
+    "tls_ms": 133.065,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 844.6320000000001,
+    "warm_wait_ms": 172.933
+   },
+   {
+    "dns_ms": 83.48700000000001,
+    "tcp_ms": 74.98799999999999,
+    "tls_ms": 101.65100000000004,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 612.7339999999999,
+    "warm_wait_ms": 259.063
+   },
+   {
+    "dns_ms": 82.866,
+    "tcp_ms": 82.802,
+    "tls_ms": 110.685,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 681.1019999999999,
+    "warm_wait_ms": 159.43500000000003
+   },
+   {
+    "dns_ms": 65.981,
+    "tcp_ms": 92.90200000000002,
+    "tls_ms": 118.58899999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 696.229,
+    "warm_wait_ms": 239.483
+   },
+   {
+    "dns_ms": 91.947,
+    "tcp_ms": 90.95400000000001,
+    "tls_ms": 131.70499999999998,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 627.7529999999999,
+    "warm_wait_ms": 257.36699999999996
+   },
+   {
+    "dns_ms": 75.84299999999999,
+    "tcp_ms": 91.828,
+    "tls_ms": 122.49799999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 783.302,
+    "warm_wait_ms": 321.97800000000007
+   },
+   {
+    "dns_ms": 79.53699999999999,
+    "tcp_ms": 85.42900000000002,
+    "tls_ms": 127.41399999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 710.9399999999999,
+    "warm_wait_ms": 308.72400000000005
+   },
+   {
+    "dns_ms": 74.82600000000001,
+    "tcp_ms": 79.98099999999998,
+    "tls_ms": 84.44,
+    "startup_ms": 1.0,
+    "cold": true,
+    "cold_wait_ms": 757.9340000000001,
+    "warm_wait_ms": 250.80499999999998
+   },
+   {
+    "dns_ms": 62.443,
+    "tcp_ms": 99.063,
+    "tls_ms": 114.44200000000004,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 794.767,
+    "warm_wait_ms": 251.374
+   },
+   {
+    "dns_ms": 59.486,
+    "tcp_ms": 86.9,
+    "tls_ms": 96.519,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 525.801,
+    "warm_wait_ms": 179.99299999999994
+   },
+   {
+    "dns_ms": 73.87,
+    "tcp_ms": 89.08699999999999,
+    "tls_ms": 124.88099999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 845.306,
+    "warm_wait_ms": 236.82400000000007
+   },
+   {
+    "dns_ms": 80.621,
+    "tcp_ms": 108.211,
+    "tls_ms": 118.99100000000004,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 668.605,
+    "warm_wait_ms": 381.989
+   },
+   {
+    "dns_ms": 72.764,
+    "tcp_ms": 81.16600000000001,
+    "tls_ms": 125.42199999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 647.611,
+    "warm_wait_ms": 265.347
+   },
+   {
+    "dns_ms": 77.273,
+    "tcp_ms": 81.174,
+    "tls_ms": 95.64299999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 797.6160000000002,
+    "warm_wait_ms": 255.208
+   },
+   {
+    "dns_ms": 83.73800000000001,
+    "tcp_ms": 74.79899999999999,
+    "tls_ms": 110.22200000000001,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 771.7169999999999,
+    "warm_wait_ms": 270.28200000000004
+   },
+   {
+    "dns_ms": 70.771,
+    "tcp_ms": 93.02,
+    "tls_ms": 122.416,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 924.641,
+    "warm_wait_ms": 263.17499999999995
+   },
+   {
+    "dns_ms": 77.641,
+    "tcp_ms": 84.02300000000001,
+    "tls_ms": 103.811,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 601.323,
+    "warm_wait_ms": 263.685
+   },
+   {
+    "dns_ms": 70.75,
+    "tcp_ms": 87.57299999999998,
+    "tls_ms": 106.89800000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 802.0450000000001,
+    "warm_wait_ms": 243.50199999999998
+   },
+   {
+    "dns_ms": 67.97,
+    "tcp_ms": 91.60900000000001,
+    "tls_ms": 152.663,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 599.6289999999999,
+    "warm_wait_ms": 184.94699999999997
+   }
+  ]
+ }
+}

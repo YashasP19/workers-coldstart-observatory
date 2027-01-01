@@ -1,0 +1,48 @@
+namespace coldstart
+
+shareable extern service Awslc {
+    fn random(mut out: [u8]) -> i32 = "cs_random"
+}
+
+@derive(std.Json)
+struct Report {
+    cold: bool,
+    first_awslc_ns: u64,
+    second_awslc_ns: u64,
+    app_init_ns: u64,
+}
+
+fn timed_random() -> u64 needs { Awslc } {
+    let buf: [u8; 32] = [0u8; 32]
+    let start: u64 = std.perf.now_ns()
+    let status: i32 = Awslc.random(mut buf)
+    let elapsed: u64 = std.perf.now_ns() - start
+    assert status == 0
+    elapsed
+}
+
+pub fn main() fails { http.ClientError } {
+    let started: u64 = std.perf.now_ns()
+    provide { std.sys.Host, http.DnsLookup, tls.Disabled, http.ClientFetch(http.ClientFetchConfig { allow_http: true, allow_private_ips: true }), Awslc } {
+        let first: u64 = timed_random()
+        let second: u64 = timed_random()
+
+        let api: str = std.sys.Env.var("AWS_LAMBDA_RUNTIME_API") ?? "127.0.0.1:9001"
+        let base: str = "http://$api/2018-06-01/runtime/invocation"
+        let app_init: u64 = std.perf.now_ns() - started
+        let cold: bool = true
+
+        while true {
+            // The "next" call blocks until an invocation arrives, so no timeouts.
+            let next = http.ClientRequest.get("$base/next")
+                .with_timeout(http.ClientTimeout { connect_ms: 0, headers_ms: 0, total_ms: 0, idle_ms: 0 })
+            let event = http.Client.execute(next)?.filter_status_ok()?
+            let id: str = event.headers.get("lambda-runtime-aws-request-id") ?? ""
+
+            let report = Report { cold, first_awslc_ns: first, second_awslc_ns: second, app_init_ns: app_init }
+            let reply = http.ClientRequest.post("$base/$id/response").with_json(report)
+            let _ = http.Client.execute(reply)?.filter_status_ok()?
+            cold = false
+        }
+    }
+}

@@ -1,0 +1,5 @@
+[
+  {"title": "Library app: slim import and lazy schemas", "baseline": "app-before", "optimised": "app-lazy"},
+  {"title": "Library app: slim import only", "baseline": "app-before", "optimised": "app-slim-import"},
+  {"title": "Rust setup moved to the first request", "baseline": "rust-eager", "optimised": "rust-lazy"}
+]

@@ -1,0 +1,3621 @@
+{
+ "schema": 2,
+ "kind": "visit",
+ "started": "2027-01-01T10:26:25+00:00",
+ "idle_s": 5,
+ "samples": {
+  "js-baseline": [
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.23,
+     "tcp_ms": 115.01,
+     "tls_ms": 127.34,
+     "wait_ms": 148.02,
+     "visit_ms": 390.36
+    },
+    "second": {
+     "wait_ms": 151.53,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.06,
+     "tcp_ms": 86.3,
+     "tls_ms": 110.18,
+     "wait_ms": 120.73,
+     "visit_ms": 317.21
+    },
+    "second": {
+     "wait_ms": 132.22,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.44,
+     "tcp_ms": 83.94,
+     "tls_ms": 107.41,
+     "wait_ms": 136.01,
+     "visit_ms": 327.35
+    },
+    "second": {
+     "wait_ms": 97.42,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.51,
+     "tcp_ms": 103.45,
+     "tls_ms": 97.24,
+     "wait_ms": 120.88,
+     "visit_ms": 321.57
+    },
+    "second": {
+     "wait_ms": 131.35,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.31,
+     "tcp_ms": 88.68,
+     "tls_ms": 90.07,
+     "wait_ms": 136.47,
+     "visit_ms": 315.21
+    },
+    "second": {
+     "wait_ms": 149.73,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.23,
+     "tcp_ms": 116.08,
+     "tls_ms": 137.1,
+     "wait_ms": 160.8,
+     "visit_ms": 413.98
+    },
+    "second": {
+     "wait_ms": 150.47,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 1.89,
+     "tcp_ms": 107.56,
+     "tls_ms": 100.98,
+     "wait_ms": 122.87,
+     "visit_ms": 331.4
+    },
+    "second": {
+     "wait_ms": 119.76,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.51,
+     "tcp_ms": 84.22,
+     "tls_ms": 115.74,
+     "wait_ms": 150.34,
+     "visit_ms": 350.3
+    },
+    "second": {
+     "wait_ms": 162.8,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.31,
+     "tcp_ms": 102.35,
+     "tls_ms": 98.21,
+     "wait_ms": 112.44,
+     "visit_ms": 313.0
+    },
+    "second": {
+     "wait_ms": 109.93,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.33,
+     "tcp_ms": 70.95,
+     "tls_ms": 110.43,
+     "wait_ms": 120.19,
+     "visit_ms": 301.57
+    },
+    "second": {
+     "wait_ms": 135.66,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.47,
+     "tcp_ms": 92.42,
+     "tls_ms": 109.79,
+     "wait_ms": 117.75,
+     "visit_ms": 319.97
+    },
+    "second": {
+     "wait_ms": 143.6,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.68,
+     "tcp_ms": 82.81,
+     "tls_ms": 94.61,
+     "wait_ms": 123.53,
+     "visit_ms": 300.95
+    },
+    "second": {
+     "wait_ms": 119.95,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.7,
+     "tcp_ms": 123.85,
+     "tls_ms": 119.36,
+     "wait_ms": 150.58,
+     "visit_ms": 393.79
+    },
+    "second": {
+     "wait_ms": 146.4,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.67,
+     "tcp_ms": 95.45,
+     "tls_ms": 103.57,
+     "wait_ms": 116.24,
+     "visit_ms": 315.26
+    },
+    "second": {
+     "wait_ms": 116.1,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.65,
+     "tcp_ms": 81.66,
+     "tls_ms": 104.01,
+     "wait_ms": 110.21,
+     "visit_ms": 295.88
+    },
+    "second": {
+     "wait_ms": 141.34,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.34,
+     "tcp_ms": 110.73,
+     "tls_ms": 123.12,
+     "wait_ms": 107.9,
+     "visit_ms": 341.75
+    },
+    "second": {
+     "wait_ms": 130.85,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.84,
+     "tcp_ms": 73.53,
+     "tls_ms": 141.02,
+     "wait_ms": 112.56,
+     "visit_ms": 327.12
+    },
+    "second": {
+     "wait_ms": 102.19,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.57,
+     "tcp_ms": 97.62,
+     "tls_ms": 86.68,
+     "wait_ms": 121.62,
+     "visit_ms": 305.93
+    },
+    "second": {
+     "wait_ms": 118.92,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.22,
+     "tcp_ms": 108.9,
+     "tls_ms": 129.38,
+     "wait_ms": 144.02,
+     "visit_ms": 382.3
+    },
+    "second": {
+     "wait_ms": 115.86,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.38,
+     "tcp_ms": 84.67,
+     "tls_ms": 117.3,
+     "wait_ms": 151.2,
+     "visit_ms": 353.17
+    },
+    "second": {
+     "wait_ms": 122.97,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.38,
+     "tcp_ms": 93.3,
+     "tls_ms": 88.03,
+     "wait_ms": 102.53,
+     "visit_ms": 283.86
+    },
+    "second": {
+     "wait_ms": 101.78,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 1.81,
+     "tcp_ms": 101.43,
+     "tls_ms": 117.02,
+     "wait_ms": 142.82,
+     "visit_ms": 361.27
+    },
+    "second": {
+     "wait_ms": 141.56,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.45,
+     "tcp_ms": 93.43,
+     "tls_ms": 118.65,
+     "wait_ms": 121.5,
+     "visit_ms": 333.59
+    },
+    "second": {
+     "wait_ms": 99.78,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.07,
+     "tcp_ms": 92.28,
+     "tls_ms": 122.57,
+     "wait_ms": 129.81,
+     "visit_ms": 344.65
+    },
+    "second": {
+     "wait_ms": 119.49,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.9,
+     "tcp_ms": 120.58,
+     "tls_ms": 119.47,
+     "wait_ms": 137.96,
+     "visit_ms": 378.01
+    },
+    "second": {
+     "wait_ms": 160.97,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.68,
+     "tcp_ms": 84.03,
+     "tls_ms": 108.92,
+     "wait_ms": 100.45,
+     "visit_ms": 293.4
+    },
+    "second": {
+     "wait_ms": 86.52,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.06,
+     "tcp_ms": 99.9,
+     "tls_ms": 125.8,
+     "wait_ms": 147.89,
+     "visit_ms": 373.59
+    },
+    "second": {
+     "wait_ms": 137.59,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.73,
+     "tcp_ms": 97.49,
+     "tls_ms": 107.3,
+     "wait_ms": 134.35,
+     "visit_ms": 339.14
+    },
+    "second": {
+     "wait_ms": 126.92,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.73,
+     "tcp_ms": 75.51,
+     "tls_ms": 83.28,
+     "wait_ms": 106.1,
+     "visit_ms": 264.89
+    },
+    "second": {
+     "wait_ms": 121.85,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.54,
+     "tcp_ms": 76.96,
+     "tls_ms": 108.97,
+     "wait_ms": 139.27,
+     "visit_ms": 325.2
+    },
+    "second": {
+     "wait_ms": 136.45,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.54,
+     "tcp_ms": 69.84,
+     "tls_ms": 85.22,
+     "wait_ms": 113.91,
+     "visit_ms": 268.97
+    },
+    "second": {
+     "wait_ms": 79.36,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.3,
+     "tcp_ms": 80.94,
+     "tls_ms": 106.73,
+     "wait_ms": 111.29,
+     "visit_ms": 298.95
+    },
+    "second": {
+     "wait_ms": 97.31,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.64,
+     "tcp_ms": 92.94,
+     "tls_ms": 140.03,
+     "wait_ms": 144.53,
+     "visit_ms": 377.5
+    },
+    "second": {
+     "wait_ms": 139.11,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.99,
+     "tcp_ms": 91.41,
+     "tls_ms": 129.88,
+     "wait_ms": 132.0,
+     "visit_ms": 353.29
+    },
+    "second": {
+     "wait_ms": 132.62,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.69,
+     "tcp_ms": 92.03,
+     "tls_ms": 114.95,
+     "wait_ms": 109.43,
+     "visit_ms": 316.41
+    },
+    "second": {
+     "wait_ms": 104.83,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.8,
+     "tcp_ms": 82.66,
+     "tls_ms": 111.83,
+     "wait_ms": 112.33,
+     "visit_ms": 306.82
+    },
+    "second": {
+     "wait_ms": 99.2,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.24,
+     "tcp_ms": 105.14,
+     "tls_ms": 80.23,
+     "wait_ms": 114.43,
+     "visit_ms": 299.79
+    },
+    "second": {
+     "wait_ms": 106.33,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.31,
+     "tcp_ms": 87.26,
+     "tls_ms": 104.65,
+     "wait_ms": 118.77,
+     "visit_ms": 310.69
+    },
+    "second": {
+     "wait_ms": 109.07,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.03,
+     "tcp_ms": 74.02,
+     "tls_ms": 97.14,
+     "wait_ms": 111.86,
+     "visit_ms": 283.02
+    },
+    "second": {
+     "wait_ms": 129.85,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.83,
+     "tcp_ms": 74.8,
+     "tls_ms": 103.89,
+     "wait_ms": 139.0,
+     "visit_ms": 317.69
+    },
+    "second": {
+     "wait_ms": 132.47,
+     "reused": true
+    }
+   }
+  ],
+  "rust-eager": [
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.95,
+     "tcp_ms": 85.33,
+     "tls_ms": 128.24,
+     "wait_ms": 109.65,
+     "visit_ms": 323.22
+    },
+    "second": {
+     "wait_ms": 109.51,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.13,
+     "tcp_ms": 85.25,
+     "tls_ms": 88.47,
+     "wait_ms": 121.77,
+     "visit_ms": 295.49
+    },
+    "second": {
+     "wait_ms": 120.07,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.9,
+     "tcp_ms": 79.34,
+     "tls_ms": 108.06,
+     "wait_ms": 123.06,
+     "visit_ms": 310.46
+    },
+    "second": {
+     "wait_ms": 108.67,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.36,
+     "tcp_ms": 108.53,
+     "tls_ms": 147.54,
+     "wait_ms": 145.52,
+     "visit_ms": 401.59
+    },
+    "second": {
+     "wait_ms": 157.99,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.28,
+     "tcp_ms": 89.49,
+     "tls_ms": 101.89,
+     "wait_ms": 122.7,
+     "visit_ms": 314.09
+    },
+    "second": {
+     "wait_ms": 157.32,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.78,
+     "tcp_ms": 111.29,
+     "tls_ms": 117.34,
+     "wait_ms": 131.78,
+     "visit_ms": 360.41
+    },
+    "second": {
+     "wait_ms": 133.15,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.38,
+     "tcp_ms": 79.45,
+     "tls_ms": 126.32,
+     "wait_ms": 144.02,
+     "visit_ms": 349.8
+    },
+    "second": {
+     "wait_ms": 110.89,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.37,
+     "tcp_ms": 95.44,
+     "tls_ms": 119.97,
+     "wait_ms": 123.49,
+     "visit_ms": 338.9
+    },
+    "second": {
+     "wait_ms": 118.81,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.05,
+     "tcp_ms": 101.57,
+     "tls_ms": 120.48,
+     "wait_ms": 118.83,
+     "visit_ms": 340.88
+    },
+    "second": {
+     "wait_ms": 134.35,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.56,
+     "tcp_ms": 103.95,
+     "tls_ms": 108.14,
+     "wait_ms": 129.06,
+     "visit_ms": 341.15
+    },
+    "second": {
+     "wait_ms": 141.83,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.54,
+     "tcp_ms": 84.34,
+     "tls_ms": 127.73,
+     "wait_ms": 119.88,
+     "visit_ms": 331.96
+    },
+    "second": {
+     "wait_ms": 128.34,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.36,
+     "tcp_ms": 88.66,
+     "tls_ms": 127.36,
+     "wait_ms": 87.96,
+     "visit_ms": 303.98
+    },
+    "second": {
+     "wait_ms": 118.11,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.41,
+     "tcp_ms": 94.79,
+     "tls_ms": 118.42,
+     "wait_ms": 120.08,
+     "visit_ms": 333.3
+    },
+    "second": {
+     "wait_ms": 110.76,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.76,
+     "tcp_ms": 106.74,
+     "tls_ms": 94.62,
+     "wait_ms": 116.73,
+     "visit_ms": 318.08
+    },
+    "second": {
+     "wait_ms": 117.47,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.62,
+     "tcp_ms": 94.82,
+     "tls_ms": 121.73,
+     "wait_ms": 131.19,
+     "visit_ms": 347.75
+    },
+    "second": {
+     "wait_ms": 136.8,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.63,
+     "tcp_ms": 84.7,
+     "tls_ms": 95.97,
+     "wait_ms": 100.41,
+     "visit_ms": 281.08
+    },
+    "second": {
+     "wait_ms": 108.69,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.4,
+     "tcp_ms": 99.71,
+     "tls_ms": 98.0,
+     "wait_ms": 115.95,
+     "visit_ms": 313.65
+    },
+    "second": {
+     "wait_ms": 120.52,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.59,
+     "tcp_ms": 91.23,
+     "tls_ms": 124.49,
+     "wait_ms": 143.45,
+     "visit_ms": 359.17
+    },
+    "second": {
+     "wait_ms": 146.06,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.61,
+     "tcp_ms": 102.46,
+     "tls_ms": 133.54,
+     "wait_ms": 141.8,
+     "visit_ms": 377.8
+    },
+    "second": {
+     "wait_ms": 103.51,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.07,
+     "tcp_ms": 104.02,
+     "tls_ms": 109.85,
+     "wait_ms": 163.84,
+     "visit_ms": 377.71
+    },
+    "second": {
+     "wait_ms": 123.49,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 1.7,
+     "tcp_ms": 76.01,
+     "tls_ms": 88.63,
+     "wait_ms": 127.57,
+     "visit_ms": 292.2
+    },
+    "second": {
+     "wait_ms": 109.43,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.28,
+     "tcp_ms": 87.35,
+     "tls_ms": 105.43,
+     "wait_ms": 120.38,
+     "visit_ms": 313.16
+    },
+    "second": {
+     "wait_ms": 131.45,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.91,
+     "tcp_ms": 77.08,
+     "tls_ms": 102.61,
+     "wait_ms": 130.21,
+     "visit_ms": 309.91
+    },
+    "second": {
+     "wait_ms": 128.75,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.26,
+     "tcp_ms": 93.54,
+     "tls_ms": 98.82,
+     "wait_ms": 111.08,
+     "visit_ms": 303.45
+    },
+    "second": {
+     "wait_ms": 101.45,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.91,
+     "tcp_ms": 87.33,
+     "tls_ms": 102.4,
+     "wait_ms": 118.1,
+     "visit_ms": 307.83
+    },
+    "second": {
+     "wait_ms": 119.57,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.93,
+     "tcp_ms": 76.33,
+     "tls_ms": 86.1,
+     "wait_ms": 124.22,
+     "visit_ms": 286.66
+    },
+    "second": {
+     "wait_ms": 114.54,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.61,
+     "tcp_ms": 84.49,
+     "tls_ms": 82.58,
+     "wait_ms": 106.73,
+     "visit_ms": 273.79
+    },
+    "second": {
+     "wait_ms": 89.25,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.22,
+     "tcp_ms": 85.78,
+     "tls_ms": 88.54,
+     "wait_ms": 110.33,
+     "visit_ms": 284.65
+    },
+    "second": {
+     "wait_ms": 116.05,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.38,
+     "tcp_ms": 109.28,
+     "tls_ms": 121.84,
+     "wait_ms": 114.75,
+     "visit_ms": 345.87
+    },
+    "second": {
+     "wait_ms": 102.41,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.32,
+     "tcp_ms": 93.64,
+     "tls_ms": 108.86,
+     "wait_ms": 141.66,
+     "visit_ms": 344.16
+    },
+    "second": {
+     "wait_ms": 117.11,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.28,
+     "tcp_ms": 75.26,
+     "tls_ms": 95.34,
+     "wait_ms": 109.95,
+     "visit_ms": 280.55
+    },
+    "second": {
+     "wait_ms": 89.48,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.09,
+     "tcp_ms": 74.22,
+     "tls_ms": 109.17,
+     "wait_ms": 115.29,
+     "visit_ms": 298.68
+    },
+    "second": {
+     "wait_ms": 103.56,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.55,
+     "tcp_ms": 80.58,
+     "tls_ms": 99.23,
+     "wait_ms": 107.01,
+     "visit_ms": 286.82
+    },
+    "second": {
+     "wait_ms": 136.39,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.32,
+     "tcp_ms": 92.34,
+     "tls_ms": 138.96,
+     "wait_ms": 123.94,
+     "visit_ms": 355.24
+    },
+    "second": {
+     "wait_ms": 93.56,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.53,
+     "tcp_ms": 79.55,
+     "tls_ms": 116.75,
+     "wait_ms": 124.12,
+     "visit_ms": 320.42
+    },
+    "second": {
+     "wait_ms": 97.65,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.31,
+     "tcp_ms": 79.63,
+     "tls_ms": 120.3,
+     "wait_ms": 103.87,
+     "visit_ms": 303.8
+    },
+    "second": {
+     "wait_ms": 76.44,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.37,
+     "tcp_ms": 85.14,
+     "tls_ms": 125.38,
+     "wait_ms": 112.99,
+     "visit_ms": 323.51
+    },
+    "second": {
+     "wait_ms": 139.88,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.67,
+     "tcp_ms": 90.27,
+     "tls_ms": 113.93,
+     "wait_ms": 132.78,
+     "visit_ms": 336.98
+    },
+    "second": {
+     "wait_ms": 96.46,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.18,
+     "tcp_ms": 79.24,
+     "tls_ms": 110.84,
+     "wait_ms": 122.94,
+     "visit_ms": 313.03
+    },
+    "second": {
+     "wait_ms": 92.22,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.97,
+     "tcp_ms": 101.7,
+     "tls_ms": 116.96,
+     "wait_ms": 200.81,
+     "visit_ms": 419.47
+    },
+    "second": {
+     "wait_ms": 135.05,
+     "reused": true
+    }
+   }
+  ],
+  "rust-lazy": [
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.75,
+     "tcp_ms": 94.87,
+     "tls_ms": 119.75,
+     "wait_ms": 131.7,
+     "visit_ms": 346.31
+    },
+    "second": {
+     "wait_ms": 139.4,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.86,
+     "tcp_ms": 82.01,
+     "tls_ms": 120.7,
+     "wait_ms": 132.79,
+     "visit_ms": 335.5
+    },
+    "second": {
+     "wait_ms": 138.46,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.5,
+     "tcp_ms": 125.72,
+     "tls_ms": 123.33,
+     "wait_ms": 127.79,
+     "visit_ms": 376.84
+    },
+    "second": {
+     "wait_ms": 149.96,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.22,
+     "tcp_ms": 75.78,
+     "tls_ms": 115.4,
+     "wait_ms": 114.55,
+     "visit_ms": 305.74
+    },
+    "second": {
+     "wait_ms": 136.55,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.85,
+     "tcp_ms": 84.6,
+     "tls_ms": 110.19,
+     "wait_ms": 118.94,
+     "visit_ms": 313.73
+    },
+    "second": {
+     "wait_ms": 119.94,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 1.69,
+     "tcp_ms": 94.62,
+     "tls_ms": 123.97,
+     "wait_ms": 162.5,
+     "visit_ms": 381.09
+    },
+    "second": {
+     "wait_ms": 139.46,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.28,
+     "tcp_ms": 68.16,
+     "tls_ms": 122.6,
+     "wait_ms": 137.62,
+     "visit_ms": 328.38
+    },
+    "second": {
+     "wait_ms": 114.45,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.79,
+     "tcp_ms": 94.89,
+     "tls_ms": 114.55,
+     "wait_ms": 174.61,
+     "visit_ms": 384.05
+    },
+    "second": {
+     "wait_ms": 126.78,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.74,
+     "tcp_ms": 85.87,
+     "tls_ms": 102.22,
+     "wait_ms": 100.32,
+     "visit_ms": 288.41
+    },
+    "second": {
+     "wait_ms": 106.22,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.45,
+     "tcp_ms": 71.67,
+     "tls_ms": 85.28,
+     "wait_ms": 191.75,
+     "visit_ms": 348.69
+    },
+    "second": {
+     "wait_ms": 83.02,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.48,
+     "tcp_ms": 91.81,
+     "tls_ms": 126.21,
+     "wait_ms": 116.95,
+     "visit_ms": 334.97
+    },
+    "second": {
+     "wait_ms": 131.67,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.43,
+     "tcp_ms": 73.56,
+     "tls_ms": 100.67,
+     "wait_ms": 125.8,
+     "visit_ms": 300.02
+    },
+    "second": {
+     "wait_ms": 108.65,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.39,
+     "tcp_ms": 92.73,
+     "tls_ms": 122.88,
+     "wait_ms": 126.39,
+     "visit_ms": 342.01
+    },
+    "second": {
+     "wait_ms": 130.23,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.58,
+     "tcp_ms": 79.59,
+     "tls_ms": 112.18,
+     "wait_ms": 112.04,
+     "visit_ms": 303.81
+    },
+    "second": {
+     "wait_ms": 115.45,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.31,
+     "tcp_ms": 108.44,
+     "tls_ms": 128.96,
+     "wait_ms": 142.04,
+     "visit_ms": 379.44
+    },
+    "second": {
+     "wait_ms": 154.1,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.6,
+     "tcp_ms": 86.0,
+     "tls_ms": 101.51,
+     "wait_ms": 128.71,
+     "visit_ms": 316.21
+    },
+    "second": {
+     "wait_ms": 139.03,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.44,
+     "tcp_ms": 80.51,
+     "tls_ms": 117.4,
+     "wait_ms": 124.7,
+     "visit_ms": 322.61
+    },
+    "second": {
+     "wait_ms": 133.47,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.16,
+     "tcp_ms": 80.79,
+     "tls_ms": 111.72,
+     "wait_ms": 140.53,
+     "visit_ms": 333.03
+    },
+    "second": {
+     "wait_ms": 126.98,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.42,
+     "tcp_ms": 88.9,
+     "tls_ms": 119.3,
+     "wait_ms": 138.23,
+     "visit_ms": 346.43
+    },
+    "second": {
+     "wait_ms": 105.58,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.49,
+     "tcp_ms": 85.11,
+     "tls_ms": 102.49,
+     "wait_ms": 121.69,
+     "visit_ms": 309.29
+    },
+    "second": {
+     "wait_ms": 101.8,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.04,
+     "tcp_ms": 99.0,
+     "tls_ms": 107.31,
+     "wait_ms": 97.42,
+     "visit_ms": 303.73
+    },
+    "second": {
+     "wait_ms": 108.07,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.58,
+     "tcp_ms": 85.32,
+     "tls_ms": 80.13,
+     "wait_ms": 90.76,
+     "visit_ms": 256.21
+    },
+    "second": {
+     "wait_ms": 123.99,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 1.96,
+     "tcp_ms": 85.84,
+     "tls_ms": 83.44,
+     "wait_ms": 155.19,
+     "visit_ms": 324.46
+    },
+    "second": {
+     "wait_ms": 140.14,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.84,
+     "tcp_ms": 79.23,
+     "tls_ms": 91.88,
+     "wait_ms": 118.09,
+     "visit_ms": 289.2
+    },
+    "second": {
+     "wait_ms": 116.15,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.29,
+     "tcp_ms": 71.85,
+     "tls_ms": 104.02,
+     "wait_ms": 115.86,
+     "visit_ms": 291.73
+    },
+    "second": {
+     "wait_ms": 96.55,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.41,
+     "tcp_ms": 75.52,
+     "tls_ms": 99.18,
+     "wait_ms": 149.31,
+     "visit_ms": 324.0
+    },
+    "second": {
+     "wait_ms": 126.59,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.34,
+     "tcp_ms": 80.73,
+     "tls_ms": 104.88,
+     "wait_ms": 109.62,
+     "visit_ms": 295.24
+    },
+    "second": {
+     "wait_ms": 103.31,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.52,
+     "tcp_ms": 96.25,
+     "tls_ms": 123.08,
+     "wait_ms": 117.48,
+     "visit_ms": 336.82
+    },
+    "second": {
+     "wait_ms": 99.65,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.62,
+     "tcp_ms": 84.94,
+     "tls_ms": 88.82,
+     "wait_ms": 133.82,
+     "visit_ms": 307.59
+    },
+    "second": {
+     "wait_ms": 116.77,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.97,
+     "tcp_ms": 92.31,
+     "tls_ms": 113.8,
+     "wait_ms": 144.37,
+     "visit_ms": 350.49
+    },
+    "second": {
+     "wait_ms": 128.58,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.56,
+     "tcp_ms": 79.08,
+     "tls_ms": 90.57,
+     "wait_ms": 126.67,
+     "visit_ms": 296.31
+    },
+    "second": {
+     "wait_ms": 132.45,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.7,
+     "tcp_ms": 86.25,
+     "tls_ms": 123.79,
+     "wait_ms": 140.67,
+     "visit_ms": 350.7
+    },
+    "second": {
+     "wait_ms": 106.64,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.26,
+     "tcp_ms": 103.87,
+     "tls_ms": 121.2,
+     "wait_ms": 149.31,
+     "visit_ms": 374.38
+    },
+    "second": {
+     "wait_ms": 114.32,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.45,
+     "tcp_ms": 98.17,
+     "tls_ms": 132.04,
+     "wait_ms": 129.36,
+     "visit_ms": 359.57
+    },
+    "second": {
+     "wait_ms": 119.98,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.02,
+     "tcp_ms": 95.71,
+     "tls_ms": 117.14,
+     "wait_ms": 286.33,
+     "visit_ms": 499.18
+    },
+    "second": {
+     "wait_ms": 133.45,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.63,
+     "tcp_ms": 94.32,
+     "tls_ms": 107.62,
+     "wait_ms": 150.29,
+     "visit_ms": 352.24
+    },
+    "second": {
+     "wait_ms": 142.08,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.33,
+     "tcp_ms": 99.45,
+     "tls_ms": 109.98,
+     "wait_ms": 120.3,
+     "visit_ms": 329.72
+    },
+    "second": {
+     "wait_ms": 122.82,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.96,
+     "tcp_ms": 73.25,
+     "tls_ms": 90.42,
+     "wait_ms": 115.71,
+     "visit_ms": 279.38
+    },
+    "second": {
+     "wait_ms": 99.66,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.35,
+     "tcp_ms": 109.74,
+     "tls_ms": 122.62,
+     "wait_ms": 129.84,
+     "visit_ms": 362.2
+    },
+    "second": {
+     "wait_ms": 116.47,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.94,
+     "tcp_ms": 77.13,
+     "tls_ms": 106.42,
+     "wait_ms": 99.88,
+     "visit_ms": 283.42
+    },
+    "second": {
+     "wait_ms": 109.89,
+     "reused": true
+    }
+   }
+  ],
+  "app-before": [
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.25,
+     "tcp_ms": 92.6,
+     "tls_ms": 141.43,
+     "wait_ms": 111.65,
+     "visit_ms": 345.67
+    },
+    "second": {
+     "wait_ms": 134.93,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.27,
+     "tcp_ms": 96.34,
+     "tls_ms": 120.5,
+     "wait_ms": 126.06,
+     "visit_ms": 342.9
+    },
+    "second": {
+     "wait_ms": 101.84,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.1,
+     "tcp_ms": 79.46,
+     "tls_ms": 93.62,
+     "wait_ms": 101.92,
+     "visit_ms": 275.0
+    },
+    "second": {
+     "wait_ms": 100.11,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.89,
+     "tcp_ms": 92.62,
+     "tls_ms": 102.96,
+     "wait_ms": 115.8,
+     "visit_ms": 311.37
+    },
+    "second": {
+     "wait_ms": 120.04,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.43,
+     "tcp_ms": 85.87,
+     "tls_ms": 94.64,
+     "wait_ms": 142.26,
+     "visit_ms": 322.77
+    },
+    "second": {
+     "wait_ms": 125.48,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.93,
+     "tcp_ms": 92.5,
+     "tls_ms": 110.6,
+     "wait_ms": 127.55,
+     "visit_ms": 330.65
+    },
+    "second": {
+     "wait_ms": 134.0,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.75,
+     "tcp_ms": 107.25,
+     "tls_ms": 120.46,
+     "wait_ms": 144.47,
+     "visit_ms": 372.17
+    },
+    "second": {
+     "wait_ms": 119.53,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.41,
+     "tcp_ms": 89.01,
+     "tls_ms": 103.54,
+     "wait_ms": 102.37,
+     "visit_ms": 294.92
+    },
+    "second": {
+     "wait_ms": 116.97,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.64,
+     "tcp_ms": 85.0,
+     "tls_ms": 114.62,
+     "wait_ms": 134.02,
+     "visit_ms": 333.64
+    },
+    "second": {
+     "wait_ms": 126.66,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.04,
+     "tcp_ms": 95.81,
+     "tls_ms": 105.23,
+     "wait_ms": 124.91,
+     "visit_ms": 325.95
+    },
+    "second": {
+     "wait_ms": 96.61,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.33,
+     "tcp_ms": 72.37,
+     "tls_ms": 113.55,
+     "wait_ms": 128.55,
+     "visit_ms": 314.47
+    },
+    "second": {
+     "wait_ms": 127.96,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.73,
+     "tcp_ms": 95.28,
+     "tls_ms": 138.0,
+     "wait_ms": 117.06,
+     "visit_ms": 350.34
+    },
+    "second": {
+     "wait_ms": 138.49,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.6,
+     "tcp_ms": 76.29,
+     "tls_ms": 90.32,
+     "wait_ms": 123.05,
+     "visit_ms": 289.65
+    },
+    "second": {
+     "wait_ms": 84.46,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.02,
+     "tcp_ms": 83.26,
+     "tls_ms": 103.58,
+     "wait_ms": 117.41,
+     "visit_ms": 304.24
+    },
+    "second": {
+     "wait_ms": 144.77,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.47,
+     "tcp_ms": 71.25,
+     "tls_ms": 107.73,
+     "wait_ms": 119.64,
+     "visit_ms": 298.62
+    },
+    "second": {
+     "wait_ms": 93.51,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.2,
+     "tcp_ms": 110.82,
+     "tls_ms": 122.88,
+     "wait_ms": 149.28,
+     "visit_ms": 382.98
+    },
+    "second": {
+     "wait_ms": 157.34,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.08,
+     "tcp_ms": 103.61,
+     "tls_ms": 129.02,
+     "wait_ms": 136.86,
+     "visit_ms": 369.49
+    },
+    "second": {
+     "wait_ms": 130.2,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.33,
+     "tcp_ms": 73.66,
+     "tls_ms": 99.48,
+     "wait_ms": 102.67,
+     "visit_ms": 275.81
+    },
+    "second": {
+     "wait_ms": 127.73,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.06,
+     "tcp_ms": 82.51,
+     "tls_ms": 119.98,
+     "wait_ms": 123.03,
+     "visit_ms": 325.53
+    },
+    "second": {
+     "wait_ms": 130.89,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.51,
+     "tcp_ms": 70.23,
+     "tls_ms": 122.89,
+     "wait_ms": 128.95,
+     "visit_ms": 322.08
+    },
+    "second": {
+     "wait_ms": 114.0,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.58,
+     "tcp_ms": 75.97,
+     "tls_ms": 95.0,
+     "wait_ms": 108.62,
+     "visit_ms": 279.6
+    },
+    "second": {
+     "wait_ms": 103.76,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.14,
+     "tcp_ms": 88.12,
+     "tls_ms": 81.51,
+     "wait_ms": 136.79,
+     "visit_ms": 306.42
+    },
+    "second": {
+     "wait_ms": 98.34,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.63,
+     "tcp_ms": 93.72,
+     "tls_ms": 79.73,
+     "wait_ms": 134.61,
+     "visit_ms": 308.06
+    },
+    "second": {
+     "wait_ms": 111.38,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.01,
+     "tcp_ms": 102.26,
+     "tls_ms": 105.94,
+     "wait_ms": 111.0,
+     "visit_ms": 319.19
+    },
+    "second": {
+     "wait_ms": 91.64,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.18,
+     "tcp_ms": 77.72,
+     "tls_ms": 115.32,
+     "wait_ms": 111.88,
+     "visit_ms": 304.93
+    },
+    "second": {
+     "wait_ms": 108.2,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.7,
+     "tcp_ms": 76.64,
+     "tls_ms": 101.37,
+     "wait_ms": 88.33,
+     "visit_ms": 266.33
+    },
+    "second": {
+     "wait_ms": 110.29,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.68,
+     "tcp_ms": 92.31,
+     "tls_ms": 106.08,
+     "wait_ms": 184.24,
+     "visit_ms": 382.64
+    },
+    "second": {
+     "wait_ms": 138.48,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.51,
+     "tcp_ms": 82.93,
+     "tls_ms": 98.35,
+     "wait_ms": 116.78,
+     "visit_ms": 298.07
+    },
+    "second": {
+     "wait_ms": 108.12,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 9.99,
+     "tcp_ms": 91.42,
+     "tls_ms": 124.35,
+     "wait_ms": 133.41,
+     "visit_ms": 349.18
+    },
+    "second": {
+     "wait_ms": 119.94,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.72,
+     "tcp_ms": 91.04,
+     "tls_ms": 104.52,
+     "wait_ms": 152.84,
+     "visit_ms": 348.4
+    },
+    "second": {
+     "wait_ms": 119.49,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.53,
+     "tcp_ms": 86.06,
+     "tls_ms": 101.67,
+     "wait_ms": 131.05,
+     "visit_ms": 318.79
+    },
+    "second": {
+     "wait_ms": 111.44,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.12,
+     "tcp_ms": 85.46,
+     "tls_ms": 125.91,
+     "wait_ms": 113.16,
+     "visit_ms": 324.52
+    },
+    "second": {
+     "wait_ms": 135.77,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.78,
+     "tcp_ms": 80.28,
+     "tls_ms": 89.77,
+     "wait_ms": 111.18,
+     "visit_ms": 281.22
+    },
+    "second": {
+     "wait_ms": 89.66,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.97,
+     "tcp_ms": 102.36,
+     "tls_ms": 132.79,
+     "wait_ms": 110.73,
+     "visit_ms": 345.88
+    },
+    "second": {
+     "wait_ms": 115.4,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.29,
+     "tcp_ms": 81.24,
+     "tls_ms": 104.91,
+     "wait_ms": 126.74,
+     "visit_ms": 312.89
+    },
+    "second": {
+     "wait_ms": 134.9,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.91,
+     "tcp_ms": 85.96,
+     "tls_ms": 86.01,
+     "wait_ms": 137.04,
+     "visit_ms": 309.01
+    },
+    "second": {
+     "wait_ms": 166.41,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.4,
+     "tcp_ms": 67.58,
+     "tls_ms": 109.5,
+     "wait_ms": 109.26,
+     "visit_ms": 286.35
+    },
+    "second": {
+     "wait_ms": 88.97,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.24,
+     "tcp_ms": 71.31,
+     "tls_ms": 104.33,
+     "wait_ms": 126.94,
+     "visit_ms": 302.58
+    },
+    "second": {
+     "wait_ms": 116.5,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.6,
+     "tcp_ms": 85.55,
+     "tls_ms": 107.49,
+     "wait_ms": 122.87,
+     "visit_ms": 315.92
+    },
+    "second": {
+     "wait_ms": 101.58,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.55,
+     "tcp_ms": 69.74,
+     "tls_ms": 108.62,
+     "wait_ms": 107.34,
+     "visit_ms": 285.7
+    },
+    "second": {
+     "wait_ms": 109.43,
+     "reused": true
+    }
+   }
+  ],
+  "app-slim-import": [
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.68,
+     "tcp_ms": 80.18,
+     "tls_ms": 94.9,
+     "wait_ms": 116.83,
+     "visit_ms": 291.91
+    },
+    "second": {
+     "wait_ms": 162.78,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.6,
+     "tcp_ms": 90.69,
+     "tls_ms": 103.72,
+     "wait_ms": 127.42,
+     "visit_ms": 321.83
+    },
+    "second": {
+     "wait_ms": 133.44,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.48,
+     "tcp_ms": 84.39,
+     "tls_ms": 120.7,
+     "wait_ms": 128.81,
+     "visit_ms": 333.91
+    },
+    "second": {
+     "wait_ms": 99.56,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.78,
+     "tcp_ms": 68.65,
+     "tls_ms": 102.52,
+     "wait_ms": 113.31,
+     "visit_ms": 284.49
+    },
+    "second": {
+     "wait_ms": 135.17,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.23,
+     "tcp_ms": 119.25,
+     "tls_ms": 151.02,
+     "wait_ms": 140.47,
+     "visit_ms": 410.74
+    },
+    "second": {
+     "wait_ms": 429.97,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.45,
+     "tcp_ms": 73.93,
+     "tls_ms": 95.09,
+     "wait_ms": 112.48,
+     "visit_ms": 281.5
+    },
+    "second": {
+     "wait_ms": 111.82,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.57,
+     "tcp_ms": 94.09,
+     "tls_ms": 112.8,
+     "wait_ms": 168.16,
+     "visit_ms": 375.06
+    },
+    "second": {
+     "wait_ms": 149.44,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.25,
+     "tcp_ms": 73.26,
+     "tls_ms": 102.81,
+     "wait_ms": 132.02,
+     "visit_ms": 308.08
+    },
+    "second": {
+     "wait_ms": 115.33,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.29,
+     "tcp_ms": 85.3,
+     "tls_ms": 114.51,
+     "wait_ms": 117.01,
+     "visit_ms": 316.82
+    },
+    "second": {
+     "wait_ms": 79.13,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.39,
+     "tcp_ms": 97.46,
+     "tls_ms": 106.73,
+     "wait_ms": 118.56,
+     "visit_ms": 322.75
+    },
+    "second": {
+     "wait_ms": 121.69,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.04,
+     "tcp_ms": 82.69,
+     "tls_ms": 98.69,
+     "wait_ms": 113.04,
+     "visit_ms": 294.43
+    },
+    "second": {
+     "wait_ms": 105.55,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.25,
+     "tcp_ms": 86.51,
+     "tls_ms": 112.74,
+     "wait_ms": 87.64,
+     "visit_ms": 286.89
+    },
+    "second": {
+     "wait_ms": 110.73,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.38,
+     "tcp_ms": 69.02,
+     "tls_ms": 114.71,
+     "wait_ms": 115.98,
+     "visit_ms": 299.71
+    },
+    "second": {
+     "wait_ms": 108.0,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.28,
+     "tcp_ms": 105.88,
+     "tls_ms": 127.69,
+     "wait_ms": 142.5,
+     "visit_ms": 376.07
+    },
+    "second": {
+     "wait_ms": 154.23,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.42,
+     "tcp_ms": 82.52,
+     "tls_ms": 97.5,
+     "wait_ms": 151.38,
+     "visit_ms": 331.4
+    },
+    "second": {
+     "wait_ms": 118.14,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.35,
+     "tcp_ms": 86.75,
+     "tls_ms": 99.26,
+     "wait_ms": 197.35,
+     "visit_ms": 383.36
+    },
+    "second": {
+     "wait_ms": 139.26,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.0,
+     "tcp_ms": 108.3,
+     "tls_ms": 108.1,
+     "wait_ms": 116.97,
+     "visit_ms": 333.37
+    },
+    "second": {
+     "wait_ms": 129.45,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.46,
+     "tcp_ms": 72.49,
+     "tls_ms": 112.58,
+     "wait_ms": 109.11,
+     "visit_ms": 294.19
+    },
+    "second": {
+     "wait_ms": 110.72,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.8,
+     "tcp_ms": 99.23,
+     "tls_ms": 121.74,
+     "wait_ms": 132.16,
+     "visit_ms": 353.12
+    },
+    "second": {
+     "wait_ms": 279.82,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.5,
+     "tcp_ms": 87.58,
+     "tls_ms": 102.18,
+     "wait_ms": 128.6,
+     "visit_ms": 318.36
+    },
+    "second": {
+     "wait_ms": 155.57,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.27,
+     "tcp_ms": 74.59,
+     "tls_ms": 90.54,
+     "wait_ms": 122.56,
+     "visit_ms": 287.7
+    },
+    "second": {
+     "wait_ms": 115.23,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.25,
+     "tcp_ms": 81.5,
+     "tls_ms": 121.66,
+     "wait_ms": 124.23,
+     "visit_ms": 327.4
+    },
+    "second": {
+     "wait_ms": 99.47,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.62,
+     "tcp_ms": 111.03,
+     "tls_ms": 109.89,
+     "wait_ms": 143.11,
+     "visit_ms": 364.03
+    },
+    "second": {
+     "wait_ms": 139.14,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.26,
+     "tcp_ms": 74.44,
+     "tls_ms": 95.24,
+     "wait_ms": 109.21,
+     "visit_ms": 278.89
+    },
+    "second": {
+     "wait_ms": 129.54,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.28,
+     "tcp_ms": 74.92,
+     "tls_ms": 97.22,
+     "wait_ms": 111.24,
+     "visit_ms": 283.39
+    },
+    "second": {
+     "wait_ms": 116.2,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.04,
+     "tcp_ms": 80.18,
+     "tls_ms": 104.37,
+     "wait_ms": 129.62,
+     "visit_ms": 314.17
+    },
+    "second": {
+     "wait_ms": 142.55,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.13,
+     "tcp_ms": 78.35,
+     "tls_ms": 78.56,
+     "wait_ms": 119.24,
+     "visit_ms": 276.16
+    },
+    "second": {
+     "wait_ms": 94.46,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 1.74,
+     "tcp_ms": 91.84,
+     "tls_ms": 113.11,
+     "wait_ms": 124.06,
+     "visit_ms": 329.0
+    },
+    "second": {
+     "wait_ms": 117.87,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.97,
+     "tcp_ms": 77.47,
+     "tls_ms": 127.95,
+     "wait_ms": 162.47,
+     "visit_ms": 367.9
+    },
+    "second": {
+     "wait_ms": 159.09,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.73,
+     "tcp_ms": 76.85,
+     "tls_ms": 115.3,
+     "wait_ms": 132.69,
+     "visit_ms": 324.84
+    },
+    "second": {
+     "wait_ms": 123.04,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.55,
+     "tcp_ms": 82.44,
+     "tls_ms": 108.83,
+     "wait_ms": 124.38,
+     "visit_ms": 315.65
+    },
+    "second": {
+     "wait_ms": 103.67,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.87,
+     "tcp_ms": 81.87,
+     "tls_ms": 85.17,
+     "wait_ms": 110.62,
+     "visit_ms": 277.65
+    },
+    "second": {
+     "wait_ms": 112.52,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.94,
+     "tcp_ms": 70.45,
+     "tls_ms": 97.92,
+     "wait_ms": 114.18,
+     "visit_ms": 282.54
+    },
+    "second": {
+     "wait_ms": 95.57,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.29,
+     "tcp_ms": 84.33,
+     "tls_ms": 113.8,
+     "wait_ms": 126.79,
+     "visit_ms": 324.92
+    },
+    "second": {
+     "wait_ms": 111.66,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.22,
+     "tcp_ms": 97.29,
+     "tls_ms": 102.17,
+     "wait_ms": 118.04,
+     "visit_ms": 317.5
+    },
+    "second": {
+     "wait_ms": 140.65,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.08,
+     "tcp_ms": 90.57,
+     "tls_ms": 109.79,
+     "wait_ms": 163.63,
+     "visit_ms": 363.99
+    },
+    "second": {
+     "wait_ms": 102.0,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.32,
+     "tcp_ms": 88.83,
+     "tls_ms": 101.28,
+     "wait_ms": 99.39,
+     "visit_ms": 289.49
+    },
+    "second": {
+     "wait_ms": 123.22,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.07,
+     "tcp_ms": 66.26,
+     "tls_ms": 105.92,
+     "wait_ms": 127.48,
+     "visit_ms": 299.66
+    },
+    "second": {
+     "wait_ms": 116.41,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.65,
+     "tcp_ms": 73.29,
+     "tls_ms": 108.58,
+     "wait_ms": 112.87,
+     "visit_ms": 294.73
+    },
+    "second": {
+     "wait_ms": 133.9,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.96,
+     "tcp_ms": 83.7,
+     "tls_ms": 106.22,
+     "wait_ms": 131.75,
+     "visit_ms": 321.68
+    },
+    "second": {
+     "wait_ms": 131.77,
+     "reused": true
+    }
+   }
+  ],
+  "app-lazy": [
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.7,
+     "tcp_ms": 75.54,
+     "tls_ms": 127.04,
+     "wait_ms": 123.51,
+     "visit_ms": 326.09
+    },
+    "second": {
+     "wait_ms": 112.4,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.31,
+     "tcp_ms": 109.05,
+     "tls_ms": 150.99,
+     "wait_ms": 171.63,
+     "visit_ms": 431.68
+    },
+    "second": {
+     "wait_ms": 152.99,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.08,
+     "tcp_ms": 78.42,
+     "tls_ms": 88.88,
+     "wait_ms": 122.73,
+     "visit_ms": 290.02
+    },
+    "second": {
+     "wait_ms": 102.65,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.51,
+     "tcp_ms": 103.88,
+     "tls_ms": 103.64,
+     "wait_ms": 130.88,
+     "visit_ms": 338.4
+    },
+    "second": {
+     "wait_ms": 143.15,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.57,
+     "tcp_ms": 90.55,
+     "tls_ms": 103.63,
+     "wait_ms": 153.1,
+     "visit_ms": 347.29
+    },
+    "second": {
+     "wait_ms": 100.88,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.35,
+     "tcp_ms": 115.42,
+     "tls_ms": 127.99,
+     "wait_ms": 140.67,
+     "visit_ms": 384.08
+    },
+    "second": {
+     "wait_ms": 121.37,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.03,
+     "tcp_ms": 95.04,
+     "tls_ms": 134.87,
+     "wait_ms": 137.24,
+     "visit_ms": 367.14
+    },
+    "second": {
+     "wait_ms": 115.65,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.39,
+     "tcp_ms": 100.3,
+     "tls_ms": 118.6,
+     "wait_ms": 134.09,
+     "visit_ms": 352.99
+    },
+    "second": {
+     "wait_ms": 139.21,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.52,
+     "tcp_ms": 83.83,
+     "tls_ms": 116.46,
+     "wait_ms": 120.49,
+     "visit_ms": 320.77
+    },
+    "second": {
+     "wait_ms": 113.53,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.47,
+     "tcp_ms": 106.45,
+     "tls_ms": 87.51,
+     "wait_ms": 126.43,
+     "visit_ms": 320.39
+    },
+    "second": {
+     "wait_ms": 114.83,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.64,
+     "tcp_ms": 77.23,
+     "tls_ms": 118.15,
+     "wait_ms": 111.26,
+     "visit_ms": 306.64
+    },
+    "second": {
+     "wait_ms": 110.74,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.09,
+     "tcp_ms": 75.85,
+     "tls_ms": 101.73,
+     "wait_ms": 112.24,
+     "visit_ms": 289.83
+    },
+    "second": {
+     "wait_ms": 98.73,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.44,
+     "tcp_ms": 91.57,
+     "tls_ms": 114.51,
+     "wait_ms": 131.83,
+     "visit_ms": 337.91
+    },
+    "second": {
+     "wait_ms": 124.77,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.51,
+     "tcp_ms": 90.01,
+     "tls_ms": 121.41,
+     "wait_ms": 115.45,
+     "visit_ms": 326.86
+    },
+    "second": {
+     "wait_ms": 117.63,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.44,
+     "tcp_ms": 76.95,
+     "tls_ms": 96.89,
+     "wait_ms": 112.45,
+     "visit_ms": 286.3
+    },
+    "second": {
+     "wait_ms": 84.23,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.56,
+     "tcp_ms": 85.85,
+     "tls_ms": 115.03,
+     "wait_ms": 119.43,
+     "visit_ms": 320.31
+    },
+    "second": {
+     "wait_ms": 117.63,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.78,
+     "tcp_ms": 83.55,
+     "tls_ms": 98.75,
+     "wait_ms": 123.92,
+     "visit_ms": 306.21
+    },
+    "second": {
+     "wait_ms": 136.0,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.06,
+     "tcp_ms": 101.25,
+     "tls_ms": 131.43,
+     "wait_ms": 119.37,
+     "visit_ms": 352.05
+    },
+    "second": {
+     "wait_ms": 148.81,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.66,
+     "tcp_ms": 97.78,
+     "tls_ms": 102.96,
+     "wait_ms": 148.34,
+     "visit_ms": 349.08
+    },
+    "second": {
+     "wait_ms": 113.77,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.82,
+     "tcp_ms": 84.03,
+     "tls_ms": 118.25,
+     "wait_ms": 122.88,
+     "visit_ms": 325.15
+    },
+    "second": {
+     "wait_ms": 118.45,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.48,
+     "tcp_ms": 68.41,
+     "tls_ms": 117.41,
+     "wait_ms": 129.55,
+     "visit_ms": 315.36
+    },
+    "second": {
+     "wait_ms": 113.22,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.29,
+     "tcp_ms": 112.51,
+     "tls_ms": 129.7,
+     "wait_ms": 156.22,
+     "visit_ms": 398.44
+    },
+    "second": {
+     "wait_ms": 126.7,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.49,
+     "tcp_ms": 96.84,
+     "tls_ms": 146.24,
+     "wait_ms": 164.07,
+     "visit_ms": 407.15
+    },
+    "second": {
+     "wait_ms": 144.75,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 1.91,
+     "tcp_ms": 120.54,
+     "tls_ms": 84.39,
+     "wait_ms": 104.01,
+     "visit_ms": 308.94
+    },
+    "second": {
+     "wait_ms": 117.2,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.58,
+     "tcp_ms": 82.0,
+     "tls_ms": 92.96,
+     "wait_ms": 105.26,
+     "visit_ms": 280.22
+    },
+    "second": {
+     "wait_ms": 81.13,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.51,
+     "tcp_ms": 84.77,
+     "tls_ms": 129.0,
+     "wait_ms": 109.74,
+     "visit_ms": 323.51
+    },
+    "second": {
+     "wait_ms": 138.94,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.47,
+     "tcp_ms": 100.14,
+     "tls_ms": 112.04,
+     "wait_ms": 137.39,
+     "visit_ms": 349.57
+    },
+    "second": {
+     "wait_ms": 431.93,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 1.78,
+     "tcp_ms": 112.23,
+     "tls_ms": 106.31,
+     "wait_ms": 141.98,
+     "visit_ms": 360.53
+    },
+    "second": {
+     "wait_ms": 138.44,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.81,
+     "tcp_ms": 95.66,
+     "tls_ms": 123.03,
+     "wait_ms": 127.08,
+     "visit_ms": 345.78
+    },
+    "second": {
+     "wait_ms": 140.52,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.16,
+     "tcp_ms": 99.21,
+     "tls_ms": 107.66,
+     "wait_ms": 103.72,
+     "visit_ms": 310.6
+    },
+    "second": {
+     "wait_ms": 96.46,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.4,
+     "tcp_ms": 78.98,
+     "tls_ms": 88.37,
+     "wait_ms": 152.28,
+     "visit_ms": 319.63
+    },
+    "second": {
+     "wait_ms": 136.82,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.25,
+     "tcp_ms": 101.64,
+     "tls_ms": 110.79,
+     "wait_ms": 140.91,
+     "visit_ms": 353.34
+    },
+    "second": {
+     "wait_ms": 117.84,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.8,
+     "tcp_ms": 110.83,
+     "tls_ms": 132.49,
+     "wait_ms": 155.79,
+     "visit_ms": 399.12
+    },
+    "second": {
+     "wait_ms": 165.58,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.0,
+     "tcp_ms": 69.02,
+     "tls_ms": 108.68,
+     "wait_ms": 133.13,
+     "visit_ms": 310.82
+    },
+    "second": {
+     "wait_ms": 115.69,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.64,
+     "tcp_ms": 93.1,
+     "tls_ms": 131.21,
+     "wait_ms": 129.74,
+     "visit_ms": 354.05
+    },
+    "second": {
+     "wait_ms": 120.33,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 4.24,
+     "tcp_ms": 102.41,
+     "tls_ms": 109.14,
+     "wait_ms": 150.52,
+     "visit_ms": 362.07
+    },
+    "second": {
+     "wait_ms": 138.47,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.24,
+     "tcp_ms": 98.26,
+     "tls_ms": 103.73,
+     "wait_ms": 131.6,
+     "visit_ms": 333.59
+    },
+    "second": {
+     "wait_ms": 142.61,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 2.34,
+     "tcp_ms": 96.06,
+     "tls_ms": 128.72,
+     "wait_ms": 138.13,
+     "visit_ms": 362.9
+    },
+    "second": {
+     "wait_ms": 155.78,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": true,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.3,
+     "tcp_ms": 75.86,
+     "tls_ms": 105.78,
+     "wait_ms": 162.09,
+     "visit_ms": 343.73
+    },
+    "second": {
+     "wait_ms": 132.56,
+     "reused": true
+    }
+   },
+   {
+    "first_cold": false,
+    "second_cold": false,
+    "first": {
+     "dns_ms": 3.14,
+     "tcp_ms": 113.89,
+     "tls_ms": 106.13,
+     "wait_ms": 132.23,
+     "visit_ms": 352.25
+    },
+    "second": {
+     "wait_ms": 159.34,
+     "reused": true
+    }
+   }
+  ]
+ },
+ "errors": []
+}

@@ -1,0 +1,57 @@
+# ColdStart Observatory
+
+**Did your cold start fix actually change anything?** A measuring tool for Cloudflare Workers that records
+the platform's startup time and the time a first visit takes, and keeps the two apart.
+
+![Dashboard](docs/screenshot-desktop.png)
+
+<details><summary>On a phone</summary><img src="docs/screenshot-mobile.png" width="320" alt="Dashboard on a phone"></details>
+
+Status: early release, not yet user-tested. Measured from one laptop, in one location, on one day, on our own test apps.
+
+## What we have found
+
+| Finding | Evidence |
+|---|---|
+| Slimming one import and building schemas lazily cut our test app's reported startup time from 44 to 25 ms (p50) | 20 uploads each; 95% interval of the change −25 to −12 ms |
+| Moving Rust (WebAssembly) setup to the first request cut reported startup from 8 ms to under 1 ms | 100 uploads each. The work moves to the request; it does not disappear |
+| Brand-new version URLs answered far more slowly (about 705 ms) than rested deployed Workers that also started fresh (126 ms), so we do not treat the former as a cold start wait | 300 and 21 samples from separate runs, wait for first byte only; cause unknown |
+
+On deployed Workers, a new isolate answered in 134 ms (p50, n=45) against 120 ms when warm (n=240), waiting time only. This pools six small apps, and the warm request also reused the connection.\n\nWe have **not** shown that either fix changes what a visitor waits. Details: [WRITEUP.md](WRITEUP.md).
+
+## Install
+
+Needs Python 3.9+, Node.js 22.19+, `curl`, and a free [Cloudflare account](https://dash.cloudflare.com/sign-up).
+Docker is needed only to build the two Rust test Workers. Tested on macOS (Apple silicon).
+
+    cd workers
+    ./build.sh
+    npx wrangler login
+
+## Use
+
+    ./observe.py deploy               # creates public test Workers on your workers.dev subdomain
+    ./observe.py startup -n 20        # platform-reported startup time
+    ./observe.py visit --rounds 10    # first and second visits; rests 4 minutes between rounds
+    ./report.py                       # terminal report
+    ./report.py --site                # also rebuilds the dashboard data in docs/
+    ./observe.py destroy              # removes the test Workers, asking before each one
+    ./why.py app-before               # what fills the bundle (no account needed)
+
+Open `docs/index.html` in a browser to see the dashboard.
+
+### Your own Worker
+
+This has not yet been tried on anyone else's Worker. Add `--project path/to/worker` to `deploy`, `startup` and `visit`. **Use a test copy:** `deploy` replaces
+the deployed Worker of that name. To tell cold from warm, your Worker must return JSON with `cold: true`
+only on an isolate's first request (see [js-baseline](workers/js-baseline/index.js)). For comparisons on
+the dashboard, add the pair to [comparisons.json](workers/comparisons.json).
+
+## Tests
+
+    python3 -m unittest discover -s workers/tests -v
+
+## More
+
+[How it works](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Write-up](WRITEUP.md) ·
+[Earlier AWS Lambda prototype](LAMBDA.md) · [MIT license](LICENSE)

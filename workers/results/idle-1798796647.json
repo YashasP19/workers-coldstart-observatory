@@ -1,0 +1,149 @@
+{
+ "idle_s": 240,
+ "samples": [
+  {
+   "name": "js-baseline",
+   "cold": true,
+   "first_ms": 109.17700000000002,
+   "second_ms": 110.36700000000002
+  },
+  {
+   "name": "rust-eager",
+   "cold": true,
+   "first_ms": 103.51299999999998,
+   "second_ms": 120.47700000000003
+  },
+  {
+   "name": "rust-lazy",
+   "cold": true,
+   "first_ms": 127.86200000000002,
+   "second_ms": 131.03
+  },
+  {
+   "name": "app-before",
+   "cold": true,
+   "first_ms": 114.48299999999998,
+   "second_ms": 144.35
+  },
+  {
+   "name": "app-slim-import",
+   "cold": true,
+   "first_ms": 116.53400000000005,
+   "second_ms": 114.35999999999996
+  },
+  {
+   "name": "app-lazy",
+   "cold": true,
+   "first_ms": 154.58299999999997,
+   "second_ms": 148.46900000000002
+  },
+  {
+   "name": "js-baseline",
+   "cold": true,
+   "first_ms": 151.49700000000007,
+   "second_ms": 141.60100000000003
+  },
+  {
+   "name": "rust-eager",
+   "cold": true,
+   "first_ms": 119.64100000000002,
+   "second_ms": 119.91199999999998
+  },
+  {
+   "name": "rust-lazy",
+   "cold": true,
+   "first_ms": 113.958,
+   "second_ms": 148.114
+  },
+  {
+   "name": "app-before",
+   "cold": true,
+   "first_ms": 128.812,
+   "second_ms": 171.40300000000002
+  },
+  {
+   "name": "app-slim-import",
+   "cold": true,
+   "first_ms": 111.80500000000004,
+   "second_ms": 128.58400000000003
+  },
+  {
+   "name": "app-lazy",
+   "cold": true,
+   "first_ms": 169.97299999999998,
+   "second_ms": 151.96499999999997
+  },
+  {
+   "name": "js-baseline",
+   "cold": true,
+   "first_ms": 152.52100000000007,
+   "second_ms": 213.026
+  },
+  {
+   "name": "rust-eager",
+   "cold": false,
+   "first_ms": 123.61099999999999,
+   "second_ms": 151.64600000000002
+  },
+  {
+   "name": "rust-lazy",
+   "cold": true,
+   "first_ms": 158.92899999999997,
+   "second_ms": 118.56799999999998
+  },
+  {
+   "name": "app-before",
+   "cold": true,
+   "first_ms": 118.589,
+   "second_ms": 134.557
+  },
+  {
+   "name": "app-slim-import",
+   "cold": false,
+   "first_ms": 100.916,
+   "second_ms": 162.104
+  },
+  {
+   "name": "app-lazy",
+   "cold": true,
+   "first_ms": 125.98799999999997,
+   "second_ms": 138.99
+  },
+  {
+   "name": "js-baseline",
+   "cold": true,
+   "first_ms": 117.02699999999996,
+   "second_ms": 120.18199999999999
+  },
+  {
+   "name": "rust-eager",
+   "cold": true,
+   "first_ms": 127.01399999999998,
+   "second_ms": 145.041
+  },
+  {
+   "name": "rust-lazy",
+   "cold": true,
+   "first_ms": 140.84900000000002,
+   "second_ms": 136.015
+  },
+  {
+   "name": "app-before",
+   "cold": true,
+   "first_ms": 113.40300000000002,
+   "second_ms": 118.03
+  },
+  {
+   "name": "app-slim-import",
+   "cold": true,
+   "first_ms": 128.057,
+   "second_ms": 121.26199999999997
+  },
+  {
+   "name": "app-lazy",
+   "cold": false,
+   "first_ms": 134.591,
+   "second_ms": 140.39600000000002
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "started": "2027-01-01T08:35:35+00:00",
+ "samples": {
+  "js-baseline": [
+   {
+    "dns_ms": 92.17,
+    "tcp_ms": 87.086,
+    "tls_ms": 100.89099999999999,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 629.1510000000001,
+    "warm_wait_ms": 196.28799999999998
+   },
+   {
+    "dns_ms": 82.562,
+    "tcp_ms": 126.682,
+    "tls_ms": 102.064,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 637.087,
+    "warm_wait_ms": 163.48199999999997
+   },
+   {
+    "dns_ms": 285.686,
+    "tcp_ms": 334.737,
+    "tls_ms": 403.9430000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 735.0059999999996,
+    "warm_wait_ms": 199.129
+   }
+  ],
+  "rust-eager": [
+   {
+    "dns_ms": 110.104,
+    "tcp_ms": 75.25099999999999,
+    "tls_ms": 111.29700000000005,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 646.4269999999999,
+    "warm_wait_ms": 216.47299999999998
+   },
+   {
+    "dns_ms": 88.88300000000001,
+    "tcp_ms": 111.44,
+    "tls_ms": 116.49699999999999,
+    "startup_ms": 11.0,
+    "cold": true,
+    "cold_wait_ms": 870.1220000000001,
+    "warm_wait_ms": 187.574
+   },
+   {
+    "dns_ms": 106.288,
+    "tcp_ms": 84.925,
+    "tls_ms": 114.98700000000005,
+    "startup_ms": 6.0,
+    "cold": true,
+    "cold_wait_ms": 611.974,
+    "warm_wait_ms": 262.442
+   }
+  ],
+  "rust-lazy": [
+   {
+    "dns_ms": 84.652,
+    "tcp_ms": 102.63100000000001,
+    "tls_ms": 128.78300000000002,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 562.437,
+    "warm_wait_ms": 191.40200000000004
+   },
+   {
+    "dns_ms": 92.512,
+    "tcp_ms": 91.30000000000001,
+    "tls_ms": 92.99899999999997,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 681.4480000000001,
+    "warm_wait_ms": 210.361
+   },
+   {
+    "dns_ms": 73.218,
+    "tcp_ms": 80.58299999999998,
+    "tls_ms": 94.245,
+    "startup_ms": 0.0,
+    "cold": true,
+    "cold_wait_ms": 781.1009999999999,
+    "warm_wait_ms": 189.05100000000002
+   }
+  ]
+ }
+}

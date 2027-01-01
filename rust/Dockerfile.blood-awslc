@@ -1,0 +1,13 @@
+# Rust linked against the same AWS-LC archive that Blood uses (arm64, jitter off).
+FROM public.ecr.aws/amazonlinux/amazonlinux:2023
+RUN dnf -q -y install gcc tar gzip findutils
+RUN curl -sSf https://sh.rustup.rs | sh -s -- -y -q --profile minimal
+ENV PATH=/root/.cargo/bin:$PATH
+RUN curl -sSfL -o /tmp/awslc.tgz https://anoma.ly/release/awslc/files/8d3902b923943a9a4cf76be7bf098371cb8715a414f749769859d94f01a56699/awslc-5.19.0-1-linux-arm64.tar.gz && \
+    echo "8d3902b923943a9a4cf76be7bf098371cb8715a414f749769859d94f01a56699  /tmp/awslc.tgz" | sha256sum -c - && \
+    mkdir /opt/awslc && tar -xzf /tmp/awslc.tgz -C /opt/awslc
+WORKDIR /src
+COPY . .
+RUN export BLOOD_AWSLC_DIR="$(dirname "$(find /opt/awslc -name libanomaly_awslc_crypto.a)")" && \
+    cargo build -q --release --no-default-features --features blood-awslc && \
+    mkdir /out && cp target/release/bootstrap /out/ && strip /out/bootstrap

@@ -1,0 +1,8 @@
+dist/
+target/
+node_modules/
+.wrangler/
+*.wasm
+__pycache__/
+.DS_Store
+.urls.json

@@ -1,0 +1,38 @@
+{
+ "schema": 2,
+ "kind": "startup",
+ "started": "2027-01-01T11:49:24+00:00",
+ "samples": {
+  "js-baseline": [
+   {
+    "startup_ms": 0.0
+   }
+  ],
+  "rust-eager": [
+   {
+    "startup_ms": 7.0
+   }
+  ],
+  "rust-lazy": [
+   {
+    "startup_ms": 0.0
+   }
+  ],
+  "app-before": [
+   {
+    "startup_ms": 33.0
+   }
+  ],
+  "app-slim-import": [
+   {
+    "startup_ms": 58.0
+   }
+  ],
+  "app-lazy": [
+   {
+    "startup_ms": 22.0
+   }
+  ]
+ },
+ "errors": []
+}

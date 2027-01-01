@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ColdStart Observatory · Cold start measurements for Cloudflare Workers</title>
+<meta name="description" content="Measure whether a cold start fix changes anything, with the method and its limits shown.">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--line:#e3e6ec;--ink:#10131a;--dim:#555d6e;--a:#2a78d6;--b:#eb6834;--code:#f0f2f6}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0d12;--card:#12151c;--line:#252a36;--ink:#eef1f6;--dim:#9aa3b5;--a:#3987e5;--b:#d95926;--code:#0e1117}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+nav .wrap{display:flex;gap:20px;align-items:center;height:54px;overflow-x:auto;white-space:nowrap}
+nav strong{margin-right:auto;letter-spacing:-.01em}nav a{color:var(--dim);text-decoration:none;font-size:14px}nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,5.4vw,48px);line-height:1.1;letter-spacing:-.03em;margin:64px 0 14px;max-width:760px}
+h2{font-size:22px;letter-spacing:-.015em;margin:64px 0 6px}h3{font-size:15px;margin:0 0 4px}
+p{margin:0 0 12px}.lead{font-size:18px;color:var(--dim);max-width:660px}.sub{color:var(--dim);max-width:720px}
+.mono,code,pre,.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin-top:16px}
+.tile .num{font-size:30px;font-weight:600;display:block;line-height:1.2}.tile span:last-child{color:var(--dim);font-size:13px}
+.phases{display:flex;margin:16px 0 6px;font-size:13px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.phases div{padding:10px 12px;border-right:1px solid var(--line);background:var(--card);flex:1}
+.phases div:first-child{color:var(--dim);border-right-style:dashed}.phases div:last-child{border:0;flex:2}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{font:inherit;font-size:13px;background:var(--card);color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{color:var(--ink);border-color:var(--a);box-shadow:inset 0 -2px 0 var(--a)}
+.verdict{font-size:18px;font-weight:600;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;margin:7px 0;font-size:13px;color:var(--dim)}
+.bar div{display:flex;align-items:center;gap:8px}.bar i{height:14px;border-radius:0 4px 4px 0;min-width:1px}.bar b{color:var(--ink);font-weight:500;white-space:nowrap}
+.note{font-size:13px;color:var(--dim);margin:8px 0 0}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--dim);margin:14px 0 4px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--dim);font-size:11px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-weight:500}
+details summary{cursor:pointer;color:var(--dim);font-size:13px;margin-top:12px}
+ul{padding-left:18px;margin:8px 0}
+@media(max-width:620px){nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;gap:4px 16px}nav strong{flex-basis:100%}nav{position:static}.phases{display:grid;grid-template-columns:1fr 1fr}.phases div{border-bottom:1px solid var(--line)}}li{margin:5px 0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-size:13px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:5px 9px;border-radius:6px;display:none;z-index:5}
+footer{border-top:1px solid var(--line);margin-top:72px;padding:24px 0 40px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><strong>ColdStart Observatory</strong><a href="#compare">Comparisons</a><a href="#latency">Latency</a><a href="#method">Method</a><a href="#limits">Limits</a><a href="#run">Run it</a></div></nav>
+<main class="wrap">
+<h1>Did your cold start fix actually change anything?</h1>
+<p class="lead">A measuring tool for Cloudflare Workers. It records the startup time the platform reports and the time a first visit takes, and keeps the two apart.</p>
+<div class="grid" id="tiles"></div>
+
+<h2>What is measured</h2>
+<p class="sub">A first visit uses a new connection and is timed from the end of the DNS lookup to the first byte of the response.</p>
+<div class="phases"><div>DNS lookup<br>left out</div><div>TCP connect<br>counted</div><div>TLS handshake<br>counted</div><div>Wait for first byte<br>counted</div></div>
+<p class="note">TLS is counted because Cloudflare documents that it can start loading a Worker during the handshake. DNS is left out because it depends on the local resolver and its cache. <b>Startup time</b> is a separate number: what Wrangler reports when a version is uploaded.</p>
+
+<h2 id="compare">Baseline against optimised</h2>
+<p class="sub">Both sides of a comparison come from the same run. The range is a 95% bootstrap interval of the change in the median.</p>
+<div class="tabs" id="tabs"></div><div class="card" id="comparison"></div>
+
+<h2 id="latency">Cold against warm</h2>
+<p class="sub" id="latencyText"></p>
+<div class="legend"><span><i style="background:var(--a)"></i>First visit, new isolate (cold)</span><span><i style="background:var(--b)"></i>Next request on the same connection (warm)</span></div>
+<div class="card"><div id="strip"></div><details><summary>Show as a table</summary><div class="scroll" id="stripTable"></div></details></div>
+
+<div id="pitfallSection">
+<h2>A mistake worth avoiding</h2>
+<p class="sub">Our first method called brand-new version URLs and read the long wait as a cold start. Rested, deployed Workers that also started a new isolate did not show it. The two were measured in separate runs, and the cause is not known. This compares time waiting for the first byte only, because the older runs did not record connection time.</p>
+<div class="card" id="pitfall"></div>
+</div>
+
+<h2 id="method">Method</h2>
+<div class="grid">
+<div class="card"><h3>Startup time</h3><p>Upload a new version and read <code>startup_time_ms</code>. No traffic is sent and the live deployment is not changed.</p></div>
+<div class="card"><h3>Visits</h3><p>Call each deployed Worker, then again on the same connection. A first call counts as cold only if the Worker reports a new isolate. A second counts as warm only if it reports the same one.</p></div>
+<div class="card"><h3>Fairness</h3><p>Variants are interleaved, and in the current tool their order rotates each round; the startup runs shown here came from an earlier version with a fixed order. No verdict is given below 10 samples a side. A visit change counts only if its whole range is beyond 10 ms.</p></div>
+</div>
+
+<h2 id="limits">What is a fact here, and what is not</h2>
+<div class="grid">
+<div class="card"><h3>Measured</h3><ul><li>The numbers and charts on this page, from the result files listed below.</li><li>Which Workers reported a new isolate.</li></ul></div>
+<div class="card"><h3>Assumed</h3><ul><li>A Worker's own "first request" flag marks a cold isolate.</li><li>Our small apps resemble real ones only loosely.</li><li>Why new version URLs are slower is not known.</li></ul></div>
+<div class="card"><h3>Limits</h3><ul><li>One laptop, one location, one day.</li><li>The cold against warm chart pools six small apps, and warm requests also reuse the connection.</li><li>Test apps written by us, not production traffic.</li><li>The startup figure does not say which code is slow.</li><li>Nothing here describes AWS Lambda.</li></ul></div>
+</div>
+
+<h2 id="run">Run it</h2>
+<pre>cd workers
+./build.sh                        # npm packages; Docker only for the Rust variants
+npx wrangler login                # free Cloudflare account
+./observe.py deploy               # public test Workers; do not use production ones
+./observe.py startup -n 20
+./observe.py visit --rounds 10    # rests 4 minutes between rounds
+./report.py --site                # rebuilds this page's data</pre>
+
+<footer><p>Data files used for this page:</p><div class="scroll" id="files"></div></footer>
+</main>
+<div id="tip"></div>
+<script src="data.js"></script>
+<script>
+const D=window.DATA,$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ms=v=>Math.round(v)+' ms';
+function table(head,rows){return '<table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>'}
+function bars(items){const top=Math.max(...items.map(i=>i[1]))||1;return items.map(([l,v,c,t])=>`<div class="bar" title="${esc(t||'')}"><span>${l}</span><div><i style="width:${75*v/top}%;background:var(${c})"></i><b>${ms(v)}</b></div></div>`).join('')}
+
+function panel(title,m,none){
+ if(!m)return `<div><h3>${title}</h3><p class="note">${none}</p></div>`;
+ const note=m.result==='insufficient'?`Too few samples for a verdict (${m.n_baseline} and ${m.n_optimised}).`
+  :`Change ${m.delta_ms>0?'+':''}${Math.round(m.delta_ms)} ms, likely between ${Math.round(m.low_ms)} and ${Math.round(m.high_ms)} ms. n = ${m.n_baseline} and ${m.n_optimised}.`;
+ return `<div><h3>${title}</h3>${bars([['baseline',m.baseline.p50,'--a','p95 '+ms(m.baseline.p95)],['optimised',m.optimised.p50,'--b','p95 '+ms(m.optimised.p95)]])}<p class="note">${note}</p></div>`}
+function showComparison(i){const c=D.comparisons[i];
+ [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('comparison').innerHTML=`<div class="verdict">${esc(c.verdict)}</div><div class="grid">${panel('Startup time (p50)',c.startup,'No startup data.')}${panel('First visit (p50)',c.visit,'Not yet measured with the current method.')}</div><p class="note mono">${esc(c.baseline)} → ${esc(c.optimised)}</p>`}
+D.comparisons.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.title;b.onclick=()=>showComparison(i);$('tabs').appendChild(b)});
+showComparison(0);
+
+const T=D.cold_vs_warm;
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+function hideTip(){$('tip').style.display='none'}
+function hover(node,text){const tip=$('tip'),show=e=>{tip.textContent=text;tip.style.display='block';tip.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,e.clientY-34)+'px'};
+ node.addEventListener('pointermove',show);node.addEventListener('pointerdown',e=>{e.stopPropagation();show(e)});node.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hideTip()})}
+addEventListener('pointerdown',hideTip);addEventListener('scroll',hideTip,{passive:true});
+function strip(){
+ const host=$('strip');host.innerHTML='';if(!T||!T.rows.length){host.textContent='No deployed-Worker data yet.';return}
+ const W=host.clientWidth,left=W<520?96:130,right=12,rowH=54,H=T.rows.length*rowH+26;
+ const top=Math.max(...T.rows.flatMap(r=>[...r.cold,...r.warm])),want=W<520?4:8;
+ const step=[10,25,50,100,250,500,1000,2500].find(s=>top/s<=want)||5000,max=Math.ceil(top/step)*step;
+ const x=v=>left+(W-left-right)*v/max,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Latency of cold and warm requests per variant'},host);
+ for(let i=0;i*step<=max;i++){const v=i*step;el('line',{x1:x(v),x2:x(v),y1:0,y2:H-22,stroke:'var(--line)'},svg);el('text',{x:x(v),y:H-6,'text-anchor':'middle'},svg).textContent=Math.round(v)+(i?'':' ms')}
+ T.rows.forEach((r,i)=>{const y=i*rowH;el('text',{x:0,y:y+rowH/2+4},svg).textContent=r.variant;
+  [['cold','--a',y+17],['warm','--b',y+37]].forEach(([kind,c,cy])=>{
+   r[kind].forEach((v,j)=>{const dot=el('circle',{cx:x(v),cy:cy+(j%3-1)*3,r:4,fill:`var(${c})`,'fill-opacity':.65,stroke:'var(--card)','stroke-width':1},svg);hover(dot,`${r.variant}, ${kind}: ${ms(v)}`)});
+   const mid=r[kind+'_stats'].p50,line=el('rect',{x:x(mid)-1.5,y:cy-10,width:3,height:20,rx:1.5,fill:`var(${c})`},svg);hover(line,`${r.variant}, ${kind} median: ${ms(mid)} (n=${r[kind].length})`)})})}
+if(T&&T.rows.length){
+ $('latencyText').textContent=`Each dot is one request to a deployed Worker; the tick is the median. Rounds were ${T.idle_s} seconds apart, so cold here means a new isolate, not a long-idle Worker. Both sides show the wait for the first byte, without connection setup.`;
+ $('stripTable').innerHTML=table(['Variant','Cold n','Cold p50','Cold p95','Warm n','Warm p50','Warm p95'],T.rows.map(r=>[esc(r.variant),r.cold_stats.n,ms(r.cold_stats.p50),ms(r.cold_stats.p95),r.warm_stats.n,ms(r.warm_stats.p50),ms(r.warm_stats.p95)]))}
+strip();let width=innerWidth;addEventListener('resize',()=>{if(innerWidth!==width){width=innerWidth;strip()}});
+
+const P=D.pitfall;
+if(P)$('pitfall').innerHTML='<div class="grid">'+[['New version URL',P.fresh],['Rested deployed Worker',P.rested]].map(([t,s])=>`<div><h3>${t}</h3>${bars([['first',s.p50,'--a']])}<p class="note">Median wait, n = ${s.n}.</p></div>`).join('')+'</div>';else $('pitfallSection').remove();
+
+const startupRuns=D.comparisons.map(c=>c.startup).filter(Boolean);
+const tiles=[[D.runs.reduce((s,r)=>s+r.samples,0),'samples saved, including early runs with a flawed method']];
+const first=D.comparisons[0];if(first.startup&&first.startup.delta_ms!==undefined)tiles.push([ms(first.startup.baseline.p50)+' → '+ms(first.startup.optimised.p50),'median reported startup, our test app, '+first.startup.n_baseline+' uploads each']);
+if(P)tiles.push([ms(P.fresh.p50)+' vs '+ms(P.rested.p50),'median first-byte wait, new version URL (n='+P.fresh.n+') vs rested Worker (n='+P.rested.n+'), from separate runs']);
+$('tiles').innerHTML=tiles.map(([v,l])=>`<div class="card tile"><span class="num">${v}</span><span>${l}</span></div>`).join('');
+$('files').innerHTML=table(['File','Kind','Samples','Errors'],D.runs.map(r=>[esc(r.file),r.kind,r.samples,r.errors]));
+</script>
+</body>
+</html>
