@@ -50,10 +50,13 @@ def visits(samples, which, key="visit_ms"):
 
 
 def latest(runs, kinds, names, has):
-    """The run with the most samples (then newest) that holds usable data for every name."""
+    """The newest run with enough usable samples for a verdict, else the newest with any.
+
+    Newest rather than largest, so that your own runs replace the published ones.
+    """
     usable = [r for r in runs if r["kind"] in kinds and all(has(r["samples"].get(n, [])) for n in names)]
-    return max(usable, key=lambda r: (min(len(r["samples"][n]) for n in names), r["started"] or "", r["file"]),
-               default=None)
+    return max(usable, key=lambda r: (min(len(has(r["samples"][n])) for n in names) >= stats.MIN_SAMPLES,
+                                      r["started"] or "", r["file"]), default=None)
 
 
 def comparison(runs, pair):
@@ -88,10 +91,13 @@ def cold_vs_warm(run):
 
 
 def pitfall(runs):
-    """The same wait on brand-new version URLs and on rested deployed Workers."""
+    """The same wait on brand-new version URLs and on rested deployed Workers.
+
+    A record of our own first experiments, so only the run kinds they produced are used.
+    """
     upload = max((r for r in runs if r["kind"] == "upload"),
                  key=lambda r: sum(map(len, r["samples"].values())), default=None)
-    rested = max((r for r in runs if r["kind"] in ("visit", "idle-wait") and (r.get("idle_s") or 0) >= 240),
+    rested = max((r for r in runs if r["kind"] == "idle-wait" and (r.get("idle_s") or 0) >= 240),
                  key=lambda r: sum(map(len, r["samples"].values())), default=None)
     if not (upload and rested):
         return None
@@ -104,10 +110,10 @@ def pitfall(runs):
 
 
 def build(runs, pairs):
-    def warm_confirmed(r):
-        return sum(len(visits(s, "second", "wait_ms")) for s in r["samples"].values())
-    best = max((r for r in runs if r["kind"] == "visit" and warm_confirmed(r)),
-               key=lambda r: (warm_confirmed(r), r["file"]), default=None)
+    def has_both(r):
+        return any(visits(s, "first", "wait_ms") and visits(s, "second", "wait_ms") for s in r["samples"].values())
+    best = max((r for r in runs if r["kind"] == "visit" and has_both(r)),
+               key=lambda r: (r["started"] or "", r["file"]), default=None)
     return {"comparisons": [comparison(runs, p) for p in pairs],
             "cold_vs_warm": cold_vs_warm(best) if best else None, "pitfall": pitfall(runs),
             "runs": [{"file": r["file"], "kind": r["kind"], "errors": r["errors"],

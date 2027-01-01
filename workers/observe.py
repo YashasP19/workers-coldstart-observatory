@@ -22,10 +22,15 @@ class MeasureError(Exception):
     pass
 
 
+def built(project):
+    """False if the Worker imports setup.wasm and build.sh has not produced it."""
+    entry = pathlib.Path(project, "index.js")
+    return not (entry.is_file() and "./setup.wasm" in entry.read_text() and not entry.with_name("setup.wasm").is_file())
+
+
 def wrangler(project, *args, show=False):
     """Run Wrangler in a project. show=True leaves the terminal attached so that it can ask questions."""
-    entry = pathlib.Path(project, "index.js")
-    if entry.is_file() and "./setup.wasm" in entry.read_text() and not entry.with_name("setup.wasm").is_file():
+    if args[:1] != ("delete",) and not built(project):  # deleting needs no build
         raise MeasureError(f"{pathlib.Path(project).name} is not built: start Docker and run ./build.sh")
     command = shlex.split(os.environ.get("WRANGLER", "npx --no-install wrangler"))
     try:
@@ -180,15 +185,22 @@ def destroy(by_name):
     """
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise MeasureError("destroy asks before each deletion; run it yourself in an interactive terminal")
-    urls = saved_urls()
+    urls, failed = saved_urls(), []
     for name, project in by_name.items():
         worker = worker_name(project)
         if input(f"Delete the Worker {worker} from your Cloudflare account? Type yes: ").strip() != "yes":
             print("kept", worker)
             continue
-        wrangler(project, "delete", show=True)
+        try:
+            wrangler(project, "delete", show=True)
+        except MeasureError as error:  # one that was never deployed must not block the rest
+            print(error, file=sys.stderr)
+            failed.append(worker)
+            continue
         urls.pop(name, None)
         URLS.write_text(json.dumps(urls, indent=1))
+    if failed:
+        raise MeasureError(f"could not delete: {', '.join(failed)}")
 
 
 def run(args):
@@ -199,22 +211,33 @@ def run(args):
     by_name = {p.name: p for p in projects}
     if len(by_name) != len(projects):
         raise MeasureError("project folder names must be different")
+    if not args.project and args.command in ("deploy", "startup"):
+        # The built-in Rust variants need Docker; the others must work without it.
+        for name in [n for n, p in by_name.items() if not built(p)]:
+            print(f"skipping {name}: not built (start Docker and run ./build.sh)", file=sys.stderr)
+            del by_name[name]
     if args.command == "deploy":
         urls = saved_urls()
         for name, project in by_name.items():
             url = parse_deploy_url(wrangler(project, "deploy"))
             if url:
                 urls[name] = url
+                URLS.write_text(json.dumps(urls, indent=1))  # kept even if a later deploy fails
             print("deployed", name, url or "(no workers.dev address found)")
-        URLS.write_text(json.dumps(urls, indent=1))
     elif args.command == "destroy":
         destroy(by_name)
     elif args.command == "startup":
         path, data = new_run("startup", by_name)
         collect(path, data, by_name, args.n, startup_sample)
     else:
+        if any("=" not in u for u in args.url or []):
+            raise MeasureError("--url takes NAME=URL")
         urls = {**saved_urls(), **dict(u.split("=", 1) for u in args.url or [])}
         names = list(by_name) if args.project or not args.url else [u.split("=", 1)[0] for u in args.url]
+        if not args.project and not args.url and any(n in urls for n in names):
+            for name in [n for n in names if n not in urls]:
+                print(f"skipping {name}: not deployed", file=sys.stderr)
+            names = [n for n in names if n in urls]
         unknown = [n for n in names if n not in urls]
         if unknown:
             raise MeasureError(f"no address for {', '.join(unknown)}. Run ./observe.py deploy, or pass --url")
@@ -232,12 +255,19 @@ def positive(text):
     return value
 
 
+def seconds(text):
+    value = int(text)
+    if value < 0:
+        raise argparse.ArgumentTypeError("cannot be negative")
+    return value
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["deploy", "startup", "visit", "destroy"])
     parser.add_argument("-n", type=positive, default=20, help="uploads per variant (startup)")
     parser.add_argument("--rounds", type=positive, default=10, help="visits per variant (visit)")
-    parser.add_argument("--idle", type=int, default=240, help="seconds to rest before each round (visit)")
+    parser.add_argument("--idle", type=seconds, default=240, help="seconds to rest before each round (visit)")
     parser.add_argument("--project", action="append")
     parser.add_argument("--url", action="append", metavar="NAME=URL")
     try:

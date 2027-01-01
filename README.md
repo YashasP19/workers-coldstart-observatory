@@ -13,7 +13,7 @@ Status: early release, not yet user-tested. Measured from one laptop, in one loc
 
 | Finding | Evidence |
 |---|---|
-| Slimming one import and building schemas lazily cut our test app's reported startup time from 44 to 25 ms (p50) | 20 uploads each; 95% interval of the change −25 to −12 ms |
+| Slimming one import and building schemas lazily cut our test app's reported startup time from 44 to 25 ms (p50) | 20 uploads each; 95% interval of the change −25 to −12 ms. The app uses only 1 of its 200 schemas, the best case for building them lazily |
 | Moving Rust (WebAssembly) setup to the first request cut reported startup from 8 ms to under 1 ms | 100 uploads each. The work moves to the request; it does not disappear |
 | Brand-new version URLs answered far more slowly (about 705 ms) than rested deployed Workers that also started fresh (126 ms), so we do not treat the former as a cold start wait | 300 and 21 samples from separate runs, wait for first byte only; cause unknown |
 
@@ -34,11 +34,16 @@ Docker is needed only to build the two Rust test Workers. Tested on macOS (Apple
 
     ./observe.py deploy               # creates public test Workers on your workers.dev subdomain
     ./observe.py startup -n 20        # platform-reported startup time
-    ./observe.py visit --rounds 10    # first and second visits; rests 4 minutes between rounds
+    ./observe.py visit --rounds 10    # first and second visits; rests 4 minutes per round, over 40 minutes in all
     ./report.py                       # terminal report
     ./report.py --site                # also rebuilds the dashboard data in docs/
     ./observe.py destroy              # removes the test Workers, asking before each one
     ./why.py app-before               # what fills the bundle (no account needed)
+
+A visitor verdict needs 10 cold first visits per variant. Not every rested visit is cold, so 10 rounds may not be enough.
+
+The repository includes our results in `workers/results`. Reports use the newest run that has enough samples, otherwise the
+newest run, and name the file behind each number. Without Docker, the two Rust Workers are skipped.
 
 Open `docs/index.html` in a browser to see the dashboard.
 

@@ -9,7 +9,7 @@ Run the commands below from this `lambda/` folder.
 
     ./build.sh    # writes dist/blood/bootstrap (arm64, provided.al2023)
 
-    ./build-rust.sh   # writes dist/rust-jitter-{on,off}/bootstrap
+    ./build-rust.sh   # writes dist/rust-jitter-{on,off}/ and dist/rust-blood-awslc/
 
 ## Measure on AWS (not yet tried against a real account)
 

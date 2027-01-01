@@ -221,6 +221,77 @@ class Destroy(unittest.TestCase):
         self.assertEqual(self.attempt(True, ["yes"]).call_count, 1)
 
 
+class MissingBuild(unittest.TestCase):
+    """Without Docker there is no setup.wasm. The other Workers must still work."""
+
+    def layout(self, tmp):
+        for name, code in (("rusty", 'import wasm from "./setup.wasm";'), ("plain", "export default {};")):
+            folder = pathlib.Path(tmp, name)
+            folder.mkdir()
+            folder.joinpath("index.js").write_text(code)
+
+    def test_deploy_skips_the_unbuilt_worker_and_saves_the_rest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.layout(tmp)
+            done = mock.Mock(returncode=0, stdout="https://plain.x.workers.dev\n", stderr="")
+            with mock.patch.object(observe, "ROOT", pathlib.Path(tmp)), \
+                    mock.patch.object(observe, "URLS", pathlib.Path(tmp, "urls.json")), \
+                    mock.patch.object(observe, "DEFAULTS", ["rusty", "plain"]), \
+                    mock.patch("subprocess.run", return_value=done) as run, \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                observe.main(["deploy"])
+                saved = observe.saved_urls()
+        self.assertEqual(run.call_count, 1)
+        self.assertEqual(saved, {"plain": "https://plain.x.workers.dev"})
+
+    def test_an_unbuilt_worker_can_still_be_deleted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.layout(tmp)
+            with mock.patch("subprocess.run", return_value=mock.Mock(returncode=0)) as run:
+                observe.wrangler(pathlib.Path(tmp, "rusty"), "delete", show=True)
+        self.assertEqual(run.call_count, 1)
+
+
+class FailedDelete(unittest.TestCase):
+    def test_one_failure_does_not_stop_the_others(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            projects = {}
+            for name in ("a", "b"):
+                projects[name] = pathlib.Path(tmp, name)
+                projects[name].mkdir()
+                projects[name].joinpath("wrangler.jsonc").write_text('{\n  "name": "w-%s",\n}' % name)
+            with mock.patch.object(sys.stdin, "isatty", return_value=True), \
+                    mock.patch.object(sys.stdout, "isatty", return_value=True, create=True), \
+                    mock.patch.object(observe, "URLS", pathlib.Path(tmp, "urls.json")), \
+                    mock.patch("builtins.input", return_value="yes"), mock.patch("builtins.print"), \
+                    mock.patch.object(observe, "wrangler", side_effect=[observe.MeasureError("gone"), ""]) as wrangler:
+                with self.assertRaisesRegex(observe.MeasureError, "w-a"):
+                    observe.destroy(projects)
+        self.assertEqual(wrangler.call_count, 2)
+
+
+class NewestRun(unittest.TestCase):
+    def run_file(self, name, started, count, ms):
+        return report.normalise({"schema": 2, "kind": "visit", "started": started, "idle_s": 240,
+                                 "samples": {n: [visit(ms, ms)] * count for n in ("before", "after")}}, name)
+
+    def test_a_newer_smaller_run_replaces_an_older_larger_one(self):
+        runs = [self.run_file("old", "2027-01-01", 40, 100), self.run_file("new", "2027-02-01", 10, 200)]
+        data = report.build(runs, [{"title": "t", "baseline": "before", "optimised": "after"}])
+        self.assertEqual(data["comparisons"][0]["visit"]["file"], "new")
+        self.assertEqual(data["cold_vs_warm"]["file"], "new")
+
+    def test_a_newer_run_too_small_for_a_verdict_does_not(self):
+        runs = [self.run_file("old", "2027-01-01", 40, 100), self.run_file("new", "2027-02-01", 1, 200)]
+        pair = {"title": "t", "baseline": "before", "optimised": "after"}
+        self.assertEqual(report.comparison(runs, pair)["visit"]["file"], "old")
+
+    def test_new_visit_runs_do_not_change_the_recorded_pitfall(self):
+        published = report.load(report.ROOT / "results")
+        mine = self.run_file("new", "2027-02-01", 100, 999)
+        self.assertEqual(report.pitfall(published + [mine]), report.pitfall(published))
+
+
 class Bundle(unittest.TestCase):
     def test_package_names(self):
         self.assertEqual(why.package_of("node_modules/zod/v4/x.js"), "zod")

@@ -3,7 +3,9 @@
 Measurements from Cloudflare Workers' free plan, 2027-01-01, one laptop in one location.
 
 ## Findings
-1. The fixes lowered the startup time Cloudflare reports.
+1. Two fixes together (a slim import and lazy schemas) lowered the startup time Cloudflare reports for our test app from 44 to
+   25 ms, and moving Rust setup to the first request lowered it from 8 ms to under 1 ms. The slim import alone showed no clear
+   change (44 to 38 ms, 95% interval −13 to +15 ms).
 2. Our first "first request wait", taken on brand-new version URLs, was far longer than on rested deployed Workers, so we no longer treat it as a cold start wait. Deployed
    Workers left idle 4 minutes answered a first request on a new isolate in 126 ms (p50, n=21, wait for first
    byte only), against about 705 ms on new version URLs (n=300).
@@ -53,12 +55,14 @@ Startup time fell by 19 ms (about 43%).
 ## Limits
 - One location, network and day. Network noise is larger than most differences above.
 - The 20 and 10 run samples are early signals, not final numbers.
-- Both apps are ours, not a real user's.
+- All the test Workers are ours, not a real user's.
+- The app builds 200 schemas but only ever uses one, so lazy building skips the other 199 altogether. An app that needs them all
+  would pay for them later, in requests.
 - The first-request numbers in the tables below come from new version URLs; do not read them as visitor waits.
 - What exactly makes a new version URL slow is not known.
 
 ## Reproduce
-See `README.md`. `workers/report.py` reads every saved run.
+See [README.md](README.md). `workers/report.py` reads every saved run.
 
 ## Local Lambda emulator (separate, not AWS)
 Jitter entropy in AWS-LC added about 23 ms to Rust's startup. See [lambda/README.md](lambda/README.md).
