@@ -170,12 +170,36 @@ def saved_urls():
 
 
 def worker_name(project):
-    for file in ("wrangler.jsonc", "wrangler.json", "wrangler.toml"):
+    """The top-level name in the config file Wrangler would read, not that of a binding or environment."""
+    for file in ("wrangler.json", "wrangler.jsonc", "wrangler.toml"):  # Wrangler's order of preference
         path = pathlib.Path(project, file)
-        match = path.is_file() and re.search(r'^\s*"?name"?\s*[:=]\s*"([^"]+)"', path.read_text(), re.M)
-        if match:
-            return match[1]
+        if not path.is_file():
+            continue
+        text = path.read_text()
+        if file.endswith(".toml"):
+            top = re.split(r"^\s*\[", text, maxsplit=1, flags=re.M)[0]
+            match = re.search(r"""^\s*name\s*=\s*["']([^"']+)["']""", top, re.M)
+            name = match and match[1]
+        else:  # JSON that may hold comments and trailing commas
+            string = r'("(?:\\.|[^"\\])*")'
+            text = re.sub(string + r"|//[^\n]*|/\*.*?\*/", lambda m: m[1] or "", text, flags=re.S)
+            text = re.sub(string + r"|,(?=\s*[}\]])", lambda m: m[1] or "", text)
+            try:
+                name = json.loads(text).get("name")
+            except (ValueError, AttributeError):
+                name = None
+        if name:
+            return name
+        break
     raise MeasureError(f"no Worker name found in {project}")
+
+
+def confirmed(question):
+    return input(f"{question} Type yes: ").strip() == "yes"
+
+
+def interactive():
+    return sys.stdin.isatty() and sys.stdout.isatty()
 
 
 def destroy(by_name):
@@ -183,12 +207,12 @@ def destroy(by_name):
 
     Wrangler answers its own question with "yes" when it has no terminal, so ask here first.
     """
-    if not (sys.stdin.isatty() and sys.stdout.isatty()):
+    if not interactive():
         raise MeasureError("destroy asks before each deletion; run it yourself in an interactive terminal")
     urls, failed = saved_urls(), []
     for name, project in by_name.items():
         worker = worker_name(project)
-        if input(f"Delete the Worker {worker} from your Cloudflare account? Type yes: ").strip() != "yes":
+        if not confirmed(f"Delete the Worker {worker} from your Cloudflare account?"):
             print("kept", worker)
             continue
         try:
@@ -217,9 +241,19 @@ def run(args):
             print(f"skipping {name}: not built (start Docker and run ./build.sh)", file=sys.stderr)
             del by_name[name]
     if args.command == "deploy":
+        # Your own projects may already be live, so each needs a yes. The built-in test Workers do not.
+        if args.project and not interactive():
+            raise MeasureError("deploy --project asks before replacing a Worker; run it yourself in an interactive terminal")
+        workers = {name: worker_name(project) for name, project in by_name.items()} if args.project else {}
         urls = saved_urls()
         for name, project in by_name.items():
-            url = parse_deploy_url(wrangler(project, "deploy"))
+            worker = workers.get(name)
+            if worker and not confirmed(f"Deploy the Worker {worker} to your Cloudflare account? "
+                                        "An existing Worker with that name will be replaced."):
+                print("not deployed", worker)
+                continue
+            # --name makes Wrangler deploy exactly the Worker that was confirmed.
+            url = parse_deploy_url(wrangler(project, "deploy", *(["--name", worker] if worker else [])))
             if url:
                 urls[name] = url
                 URLS.write_text(json.dumps(urls, indent=1))  # kept even if a later deploy fails

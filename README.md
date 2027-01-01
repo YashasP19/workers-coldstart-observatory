@@ -50,7 +50,8 @@ Open `docs/index.html` in a browser to see the dashboard.
 ### Your own Worker
 
 This has not yet been tried on anyone else's Worker. Add `--project path/to/worker` to `deploy`, `startup` and `visit`. **Use a test copy:** `deploy` replaces
-the deployed Worker of that name. To tell cold from warm, your Worker must return JSON with `cold: true`
+the deployed Worker of that name. With `--project` it names the Worker and asks you to type `yes` first, and it refuses to run
+without an interactive terminal. To tell cold from warm, your Worker must return JSON with `cold: true`
 only on an isolate's first request (see [js-baseline](workers/js-baseline/index.js)). For comparisons on
 the dashboard, add the pair to [comparisons.json](workers/comparisons.json).
 

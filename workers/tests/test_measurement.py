@@ -221,6 +221,69 @@ class Destroy(unittest.TestCase):
         self.assertEqual(self.attempt(True, ["yes"]).call_count, 1)
 
 
+class DeployOwnProject(unittest.TestCase):
+    def attempt(self, terminal=True, answer="yes"):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = pathlib.Path(tmp, "mine")
+            project.mkdir()
+            project.joinpath("wrangler.jsonc").write_text('{\n  "name": "my-live-worker",\n}')
+            done = mock.Mock(returncode=0, stdout="https://my-live-worker.x.workers.dev\n", stderr="")
+            with mock.patch.object(sys.stdin, "isatty", return_value=terminal), \
+                    mock.patch.object(sys.stdout, "isatty", return_value=terminal, create=True), \
+                    mock.patch.object(observe, "URLS", pathlib.Path(tmp, "urls.json")), \
+                    mock.patch("builtins.input", return_value=answer) as ask, mock.patch("builtins.print"), \
+                    mock.patch("subprocess.run", return_value=done) as run:
+                try:
+                    observe.main(["deploy", "--project", str(project)])
+                    error = None
+                except SystemExit as stop:
+                    error = str(stop)
+                saved = observe.saved_urls()
+        return ask, run, saved, error
+
+    def test_yes_deploys_the_named_worker(self):
+        ask, run, saved, error = self.attempt()
+        self.assertIsNone(error)
+        question = ask.call_args.args[0]
+        self.assertIn("my-live-worker", question)
+        self.assertIn("will be replaced", question)
+        self.assertEqual(run.call_args.args[0][-3:], ["deploy", "--name", "my-live-worker"])
+        self.assertIn("mine", saved)
+
+    def test_anything_but_yes_deploys_nothing(self):
+        for answer in ("no", "y", ""):
+            ask, run, saved, error = self.attempt(answer=answer)
+            self.assertEqual((ask.call_count, run.call_count, saved), (1, 0, {}))
+
+    def test_refuses_without_a_terminal(self):
+        ask, run, saved, error = self.attempt(terminal=False)
+        self.assertIn("interactive terminal", error)
+        self.assertEqual((ask.call_count, run.call_count), (0, 0))
+
+
+class WorkerName(unittest.TestCase):
+    def name_in(self, file, text):
+        with tempfile.TemporaryDirectory() as tmp:
+            pathlib.Path(tmp, file).write_text(text)
+            return observe.worker_name(tmp)
+
+    def test_nested_and_commented_names_are_ignored(self):
+        text = """{
+  // "name": "commented",
+  "durable_objects": { "bindings": [
+    { "name": "BINDING", "class_name": "A" }
+  ] },
+  "vars": { "site": "https://example.com" },
+  "name": "real", /* trailing comma follows */
+}"""
+        self.assertEqual(self.name_in("wrangler.jsonc", text), "real")
+
+    def test_toml_name_comes_from_the_top_level(self):
+        self.assertEqual(self.name_in("wrangler.toml", "name = 'real'\n[env.x]\nname = 'other'\n"), "real")
+        with self.assertRaises(observe.MeasureError):
+            self.name_in("wrangler.toml", "[env.x]\nname = 'other'\n")
+
+
 class MissingBuild(unittest.TestCase):
     """Without Docker there is no setup.wasm. The other Workers must still work."""
 
