@@ -18,6 +18,8 @@ All samples are kept: discarded round, warm visits and errors.
 - `heavy`: positive control with synthetic startup work (`heavy/index.js`). Not a typical app.
 - A/A check: odd-numbered against even-numbered `before` copies.
 
+The 240 s rest above applies to the pilot. For the main run see the change below.
+
 ## Pilot (5 copies of each, 3 measured rounds)
 
 Tests the method only. `before` is not compared with `lazy`, and pilot data never enters the main result.
@@ -56,6 +58,25 @@ Checks, reported beside the result:
   the main question is not evidence that the fix cannot help.
 
 One laptop, one location, one day. Fresh copies of a tiny app may not behave like a busy real one.
+
+## Change before the main run (2027-01-01, no main-run data yet)
+
+**Rest 120 s instead of 240 s, on a rolling schedule.** Each round still visits every copy once in a seeded
+shuffled order. Visits now run concurrently, at most 15 at a time, and a batch starts only when every Worker in
+it has rested at least 120 s since its last request. 12 measured rounds after one discarded round, as before.
+
+Reasons:
+- Time limit: the project owner limits this run to 55 minutes. With 240 s rests it would take about 85.
+- Calibration (`data/calibrate-*.json`): 120 s gave 27 of 30 cold (90%), but the evidence is weak. The likely
+  range is about 74 to 97%; 90 s gave 83%, 60 s 60% and 15 s 73%, so chance variation is large.
+
+Not tested by the pilot, which ran at 240 s with one visit at a time. A lower cold share means fewer samples.
+
+**Unchanged:** the primary measure (`visit_ms`), the analysis, the outcomes, the checks and the 12 rounds.
+
+This is the only main run. It is not extended or repeated, whatever the result. A larger run later would be a
+separate experiment, and both results would be reported. If the result is inconclusive or a check fails (the
+A/A check, or `heavy` not coming out slower), no visitor claim is published.
 
 ## Rust and slim-import comparisons
 
