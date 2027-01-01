@@ -11,6 +11,7 @@ Install and usage are in the [main README](../README.md).
 | `delay.py` | One-off experiment: does pausing after upload remove the version URL delay? |
 | `comparisons.json` | Which variants are compared |
 | `results/` | Raw measurements |
+| `pilot/` | The visitor experiment: plan, scripts, raw data and result |
 
 | Test Worker | What it is |
 |---|---|

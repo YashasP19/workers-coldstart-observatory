@@ -9,7 +9,9 @@ Measurements from Cloudflare Workers' free plan, 2027-01-01, one laptop in one l
 2. Our first "first request wait", taken on brand-new version URLs, was far longer than on rested deployed Workers, so we no longer treat it as a cold start wait. Deployed
    Workers left idle 4 minutes answered a first request on a new isolate in 126 ms (p50, n=21, wait for first
    byte only), against about 705 ms on new version URLs (n=300).
-3. We have not shown that either fix changes what a visitor waits.
+3. For the slim import plus lazy schemas app, a later experiment with 315 cold first visits per version found lazy minus before
+   at −8 ms (95% range −19 to +9 ms): no clear difference was established, and any gain is likely under about 20 ms.
+   See [the result](workers/pilot/RESULT.md). The other comparisons have no visitor result.
 
 An earlier version of this page also said rested cold requests were close to second requests. That was wrong:
 those second requests opened new connections and were usually cold too.
@@ -27,7 +29,7 @@ startup rows should be used.
 | same isolate (warm) | 120 | 157 | 240 |
 
 Cold minus warm: 15 ms at the median (95% bootstrap interval 6 to 26 ms). Pooled across variants, so this is not a comparison between them. Only 45 of 240 first requests were cold at this
-spacing, too few per variant for a before/after visitor verdict. "New isolate" also does not mean long idle:
+spacing, too few per variant for a before/after visitor verdict (the later experiment in finding 3 was built for that). "New isolate" also does not mean long idle:
 the code may still have been on the machine.
 
 ## Artificial setup work (100 runs each, p50 ms)

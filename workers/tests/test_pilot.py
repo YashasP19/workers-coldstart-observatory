@@ -1,5 +1,5 @@
 """Safety guards and analysis rules of the first-visit experiment. No network."""
-import json, pathlib, sys, tempfile, threading, time, unittest
+import json, math, pathlib, sys, tempfile, threading, time, unittest
 from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "pilot"))
@@ -85,6 +85,25 @@ class MainSchedule(unittest.TestCase):
         self.assertGreaterEqual(min(b - a for v in visits.values() for a, b in zip(v, v[1:])), 120)
         self.assertLessEqual(most, 15)
         self.assertEqual((len(data["samples"]), data["idle_s"]), (70 * 13, 120))
+
+
+class PublishedNumbers(unittest.TestCase):
+    def test_site_and_readme_match_the_raw_data(self):
+        root = pilot.HERE.parents[1]
+        data = json.loads((pilot.DATA / "main-20270101T144914Z.json").read_text())
+        result = pilot.analyse(data)
+        main, aa, control = result["main"], result["aa"], result["control"]
+        self.assertEqual((main["outcome"], main["n"], result["faulty"]), ("inconclusive", (315, 315), False))
+        half_up = lambda v: math.floor(v + 0.5)  # 216.5 reads as 217
+        minus = lambda v: f"{half_up(v):+d}".replace("-", "\u2212")
+        share = len(pilot.cold(data)) / sum(1 for s in data["samples"] if s["round"])
+        for file in ("docs/index.html", "README.md"):
+            text = (root / file).read_text().replace("&nbsp;", " ").replace("\n", " ")
+            for expected in (f"{minus(main['delta'])} ms", f"{minus(main['low'])} to {minus(main['high'])} ms",
+                             f"{minus(aa['delta'])} ms (range {minus(aa['low'])} to {minus(aa['high'])})",
+                             f"{half_up(control['delta'])} ms slower (range {half_up(control['low'])} to {half_up(control['high'])})",
+                             f"{share:.0%} of visits were cold"):
+                self.assertIn(expected, text, file)
 
 
 class Analysis(unittest.TestCase):

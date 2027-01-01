@@ -27,7 +27,7 @@ p{margin:0 0 12px}.lead{font-size:18px;color:var(--dim);max-width:660px}.sub{col
 button{font:inherit;font-size:13px;background:var(--card);color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
 button[aria-pressed=true]{color:var(--ink);border-color:var(--a);box-shadow:inset 0 -2px 0 var(--a)}
 .verdict{font-size:18px;font-weight:600;margin-bottom:16px}
-.startup{max-width:520px}.visit{border-top:1px solid var(--line);margin:18px 0 12px;padding-top:6px;max-width:520px}
+.startup{max-width:520px;margin-bottom:12px}#visitor-card p{max-width:720px}#visitor-card a{color:var(--a)}
 .bar{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;margin:7px 0;font-size:13px;color:var(--dim)}
 .bar div{display:flex;align-items:center;gap:8px}.bar i{height:14px;border-radius:0 4px 4px 0;min-width:1px}.bar b{color:var(--ink);font-weight:500;white-space:nowrap}
 .note{font-size:13px;color:var(--dim);margin:8px 0 0}
@@ -58,8 +58,17 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:24px 0 40px;colo
 
 <h2 id="compare">Baseline against optimised</h2>
 <p class="sub">Both sides of a comparison come from the same run. The range is a 95% bootstrap interval of the change in the median.</p>
-<p class="sub" id="explain"><b>Startup time</b> is how long Cloudflare reports your code takes to get ready, read when a version is uploaded. <b>First-visit time</b> is how long a first request to a freshly started copy of the Worker takes from our laptop, network included.</p>
+<p class="sub" id="explain"><b>Startup time</b> is how long Cloudflare reports your code takes to get ready, read when a version is uploaded. <b>First-visit time</b> is how long a first request to a freshly started copy of the Worker takes from our laptop, network included. The tabs show startup time. Visitor time was tested in <a href="#visitor" style="color:var(--a)">one experiment</a>, on the first app only.</p>
 <div class="tabs" id="tabs"></div><div class="card" id="comparison"></div>
+
+<h2 id="visitor">Do visitors notice? Slim import plus lazy schemas</h2>
+<div class="card" id="visitor-card">
+<div class="verdict">No clear difference was established</div>
+<p>We ran a visitor experiment on this app only, with 315 cold first visits per version. Lazy minus before was −8&nbsp;ms in median first-visit time, 95% range −19 to +9&nbsp;ms. Any gain is likely under about 20&nbsp;ms.</p>
+<p class="note"><b>How it was measured:</b> 30 identically built copies of each version, 12 rounds, each copy left alone for at least 120&nbsp;s before a visit. One laptop, one location, one day. The plan was written before the data.</p>
+<p class="note"><b>Checks:</b> two halves of the unchanged app differed by −9&nbsp;ms (range −34 to +9), which passes the plan's rule and shows how noisy visits are. An app with heavy extra startup work came out 193&nbsp;ms slower (range 171 to 217), as it should. 87% of visits were cold, with no errors.</p>
+<p class="note"><a href="https://github.com/YashasP19/workers-coldstart-observatory/tree/main/workers/pilot">Plan, scripts and raw data</a></p>
+</div>
 
 <h2 id="latency">Cold against warm</h2>
 <p class="sub" id="latencyText"></p>
@@ -81,7 +90,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:24px 0 40px;colo
 
 <h2 id="limits">What is a fact here, and what is not</h2>
 <div class="grid">
-<div class="card"><h3>Measured</h3><ul><li>The numbers and charts on this page, from the result files listed below.</li><li>Which Workers reported a new isolate.</li></ul></div>
+<div class="card"><h3>Measured</h3><ul><li>The numbers and charts on this page, from the result files listed below and, for the visitor experiment, from workers/pilot.</li><li>Which Workers reported a new isolate.</li></ul></div>
 <div class="card"><h3>Assumed</h3><ul><li>A Worker's own "first request" flag marks a cold isolate.</li><li>Our small apps resemble real ones only loosely.</li><li>Why new version URLs are slower is not known.</li></ul></div>
 <div class="card"><h3>Limits</h3><ul><li>One laptop, one location, one day.</li><li>The cold against warm chart pools six small apps, and warm requests also reuse the connection.</li><li>Test apps written by us, not production traffic.</li><li>The startup figure does not say which code is slow.</li><li>Nothing here describes AWS Lambda.</li></ul></div>
 </div>
@@ -117,18 +126,9 @@ function startupPanel(m){
   :`Change ${m.delta_ms>0?'+':''}${Math.round(m.delta_ms)} ms, likely between ${Math.round(m.low_ms)} and ${Math.round(m.high_ms)} ms.${m.result==='unclear'&&m.low_ms<0&&m.high_ms>0?' That range allows for faster or slower.':''} n\u00a0=\u00a0${m.n_baseline} and ${m.n_optimised}.`;
  return `<div class="verdict">${head}</div><div class="startup"><h3>Startup time (p50)</h3>${pair(m)}<p class="note">${note}</p></div>`}
 
-function visitPanel(m){
- if(!m)return '<div class="visit"><p class="note">Visitor impact: not measured.</p></div>';
- const n=`${m.n_baseline} and ${m.n_optimised} samples`;
- const label={faster:`the first visit got faster (${n})`,slower:`the first visit got slower (${n})`,unclear:`no clear change either way (${n})`}[m.result]
-  ||`not measured well enough to say (${n}; at least ${NEEDED} each needed)`;
- return `<div class="visit"><p class="note">Visitor impact: ${label}.</p><details><summary>Show the first-visit numbers</summary><h3>First visit (p50)</h3>${pair(m)}${m.result==='insufficient'?'<p class="note">Too few samples to compare these two medians.</p>':''}</details></div>`}
-
 function showComparison(i){const c=D.comparisons[i];
  [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- $('comparison').innerHTML=startupPanel(c.startup)+visitPanel(c.visit)+`<p class="note mono">${esc(c.baseline)} → ${esc(c.optimised)}</p>`}
-if(D.comparisons.every(c=>c.startup&&c.startup.result!=='insufficient'&&(!c.visit||c.visit.result==='insufficient')))
- $('explain').append(' We only draw conclusions about startup time: it has enough samples, while too few of our first visits reached a freshly started copy.');
+ $('comparison').innerHTML=startupPanel(c.startup)+`<p class="note mono">${esc(c.baseline)} → ${esc(c.optimised)}</p>`}
 D.comparisons.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.title;b.onclick=()=>showComparison(i);$('tabs').appendChild(b)});
 showComparison(0);
 

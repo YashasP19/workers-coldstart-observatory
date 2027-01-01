@@ -3,7 +3,7 @@
 **Did your cold start fix actually change anything?** A measuring tool for Cloudflare Workers that records
 the platform's startup time and the time a first visit takes, and keeps the two apart.
 
-![Dashboard comparing a test app before and after two fixes: reported startup fell from 44 to 25 ms, and visitor impact was not measured well enough to say](docs/screenshot-desktop.png)
+![Dashboard comparing a test app before and after two fixes: reported startup fell from 44 to 25 ms, with startup time shown for each comparison](docs/screenshot-desktop.png)
 
 Excerpt from the [live dashboard](https://yashasp19.github.io/workers-coldstart-observatory/).
 
@@ -19,7 +19,21 @@ Status: early release, not yet user-tested. Measured from one laptop, in one loc
 
 On deployed Workers, a new isolate answered in 134 ms (p50, n=45) against 120 ms when warm (n=240), waiting time only. This pools six small apps, and the warm request also reused the connection.
 
-We have **not** shown that either fix changes what a visitor waits. Details: [WRITEUP.md](WRITEUP.md).
+Details: [WRITEUP.md](WRITEUP.md).
+
+## Do visitors notice?
+
+We ran a visitor experiment on the slim import plus lazy schemas app only: 315 cold first visits per version. Lazy minus before
+was −8 ms in median first-visit time, 95% range −19 to +9 ms, so **no clear difference was established**. Any gain is likely
+under about 20 ms.
+
+Measured with 30 identically built copies of each version over 12 rounds, each copy left alone for at least 120 s, from one
+laptop in one location on one day. Checks: two halves of the unchanged app differed by −9 ms (range −34 to +9), which passes
+the plan's rule; an app with heavy extra startup work came out 193 ms slower (range 171 to 217), as expected; 87% of visits
+were cold, with no errors. [Plan](workers/pilot/PLAN.md) · [Result](workers/pilot/RESULT.md) · [Raw data](workers/pilot/data).
+To recompute it (no account needed):
+
+    ./workers/pilot/pilot.py analyse workers/pilot/data/main-20270101T144914Z.json
 
 ## Install
 
