@@ -3,9 +3,9 @@
 **Did your cold start fix actually change anything?** A measuring tool for Cloudflare Workers that records
 the platform's startup time and the time a first visit takes, and keeps the two apart.
 
-![Dashboard](docs/screenshot-desktop.png)
+![Dashboard comparing a test app before and after two fixes: reported startup fell from 44 to 25 ms, and an effect on visitors has not been shown](docs/screenshot-desktop.png)
 
-<details><summary>On a phone</summary><img src="docs/screenshot-mobile.png" width="320" alt="Dashboard on a phone"></details>
+Excerpt from the [live dashboard](https://yashasp19.github.io/workers-coldstart-observatory/).
 
 Status: early release, not yet user-tested. Measured from one laptop, in one location, on one day, on our own test apps.
 
