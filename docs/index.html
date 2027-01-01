@@ -52,6 +52,29 @@ ul{padding-left:18px;margin:8px 0}li{margin:5px 0}
 pre{background:var(--code);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px;overflow-x:auto;font-size:12.5px}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font:12px var(--mono);padding:5px 9px;display:none;z-index:5}
 footer{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 40px;color:var(--dim);font-size:13px}
+/* Editorial details: numbered sections, rules and marks. Decoration only; no content depends on it. */
+::selection{background:#eadca8;color:var(--ink)}
+nav{border-bottom:3px double var(--line)}nav strong::before{content:"";display:inline-block;width:9px;height:9px;background:var(--accent);margin-right:9px}
+h1{position:relative;padding-top:26px}h1::before{content:"";position:absolute;top:0;left:0;width:64px;height:4px;background:var(--accent)}
+.lead{font-family:var(--serif);font-size:21px;line-height:1.55;text-wrap:balance}
+main{counter-reset:sec}h2{counter-increment:sec;border-top:1px solid var(--ink);margin-top:64px;padding-top:18px}
+h2::before{content:counter(sec,decimal-leading-zero);display:block;font:700 12px var(--mono);letter-spacing:.14em;color:var(--dim);margin-bottom:6px}
+#tiles{gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:36px}
+#tiles .card{border:0;border-left:1px solid var(--line);padding:22px 22px 20px}#tiles .card:first-child{border-left:0;padding-left:0}
+.tile .num{font-size:34px;letter-spacing:-.02em}
+.phases div{border-top:3px solid var(--accent);margin-top:-1px}.phases div:first-child{border-top:3px dashed var(--line)}
+button[aria-pressed=false]:hover{border-bottom-color:var(--line)}
+.badge{border-radius:2px}.badge::before{margin-right:6px}.badge:not(.faster):not(.slower)::before{content:"—"}.badge.faster::before{content:"▼"}.badge.slower::before{content:"▲"}
+.verdict{font-size:27px;letter-spacing:-.01em}
+#visitor-card{border-left:3px solid var(--line);padding-left:24px}#visitor-card .verdict+p{font:18px/1.6 var(--serif)}
+#visitor-card .note{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}#visitor-card .note:last-child{border-top:0;padding-top:0}
+.bar div{background:linear-gradient(var(--line),var(--line)) left center/100% 1px no-repeat}.bar i{height:16px}.bar b{background:var(--paper);padding-right:6px}
+.grid .card h3{display:flex;align-items:center;gap:10px}.grid .card h3::after{content:"";flex:1;border-top:1px solid var(--line)}
+li{list-style:none;position:relative}li::before{content:"";position:absolute;left:-15px;top:.68em;width:6px;height:6px;background:var(--accent)}
+tbody tr:hover td{background:var(--code)}
+pre{border-left:3px solid var(--accent);border-top:0;border-bottom:0}
+footer{border-top:3px double var(--line)}
+@media(max-width:620px){#tiles .card,#tiles .card:first-child{border-left:0;border-top:1px solid var(--line);padding:18px 0}#tiles .card:first-child{border-top:0}.tile .num{font-size:32px}.lead{font-size:19px}.verdict{font-size:23px}#visitor-card{padding-left:16px}}
 </style>
 </head>
 <body>
