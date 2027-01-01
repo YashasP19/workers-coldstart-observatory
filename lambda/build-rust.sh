@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds dist/rust-jitter-{on,off}/ and dist/rust-blood-awslc/. Needs Docker.
+# Builds lambda/dist/rust-jitter-{on,off}/ and lambda/dist/rust-blood-awslc/. Needs Docker.
 set -eu
 cd "$(dirname "$0")"
 for jitter in on off; do

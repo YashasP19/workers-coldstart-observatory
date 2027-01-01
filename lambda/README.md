@@ -1,6 +1,9 @@
 # AWS Lambda prototype (earlier work)
 
-Kept for reference. Measured only in the local Lambda emulator; never run on AWS.
+Kept for reference and separate from the [Cloudflare Workers tool](../README.md). Measured only in the local
+Lambda emulator; never run on AWS.
+
+Run the commands below from this `lambda/` folder.
 
 ## Build
 
@@ -51,11 +54,11 @@ Blood is early pre-alpha, and its cryptography and TLS wrappers are unaudited. D
 
 Rows 2 against 1 compare Rust and Blood on the same AWS-LC; their HTTP clients and startup code still differ.
 Rows 4 against 3 show the cost of jitter entropy. These are not Lambda's cold start times.
-Raw data and the chart page are in `results/`.
+Raw data is in `results/`; the second command above rebuilds the chart page.
 
 ## Clean up
 
-    ./clean.sh    # removes this project's Docker images and returns the space to macOS
+    ../clean.sh   # removes this project's Docker images and returns the space to macOS
 
 It keeps your source and `dist/`. The next `./build.sh` downloads the tools again.
 

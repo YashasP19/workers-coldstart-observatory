@@ -1,6 +1,7 @@
 #!/bin/sh
 # Frees the disk space used by this project's Docker images.
-# Keeps your source, results and dist/. Does not touch AWS resources.
+# Covers both the Workers build and the prototype in lambda/. Keeps your source, results and built files.
+# Does not touch AWS resources.
 set -eu
 
 if ! docker info >/dev/null 2>&1; then

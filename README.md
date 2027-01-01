@@ -17,7 +17,9 @@ Status: early release, not yet user-tested. Measured from one laptop, in one loc
 | Moving Rust (WebAssembly) setup to the first request cut reported startup from 8 ms to under 1 ms | 100 uploads each. The work moves to the request; it does not disappear |
 | Brand-new version URLs answered far more slowly (about 705 ms) than rested deployed Workers that also started fresh (126 ms), so we do not treat the former as a cold start wait | 300 and 21 samples from separate runs, wait for first byte only; cause unknown |
 
-On deployed Workers, a new isolate answered in 134 ms (p50, n=45) against 120 ms when warm (n=240), waiting time only. This pools six small apps, and the warm request also reused the connection.\n\nWe have **not** shown that either fix changes what a visitor waits. Details: [WRITEUP.md](WRITEUP.md).
+On deployed Workers, a new isolate answered in 134 ms (p50, n=45) against 120 ms when warm (n=240), waiting time only. This pools six small apps, and the warm request also reused the connection.
+
+We have **not** shown that either fix changes what a visitor waits. Details: [WRITEUP.md](WRITEUP.md).
 
 ## Install
 
@@ -54,4 +56,4 @@ the dashboard, add the pair to [comparisons.json](workers/comparisons.json).
 ## More
 
 [How it works](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Write-up](WRITEUP.md) ·
-[Earlier AWS Lambda prototype](LAMBDA.md) · [MIT license](LICENSE)
+[Earlier AWS Lambda prototype](lambda/README.md) · [MIT license](LICENSE)

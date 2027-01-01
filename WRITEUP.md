@@ -61,4 +61,4 @@ Startup time fell by 19 ms (about 43%).
 See `README.md`. `workers/report.py` reads every saved run.
 
 ## Local Lambda emulator (separate, not AWS)
-Jitter entropy in AWS-LC added about 23 ms to Rust's startup. See `LAMBDA.md`.
+Jitter entropy in AWS-LC added about 23 ms to Rust's startup. See [lambda/README.md](lambda/README.md).
