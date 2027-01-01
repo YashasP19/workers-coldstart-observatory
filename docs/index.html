@@ -9,136 +9,170 @@
 :root{color-scheme:light;--paper:#faf8f3;--card:#faf8f3;--line:#dcd8cf;--ink:#262421;--dim:#5d5a53;--a:#2f2d2a;--b:#b28a14;--accent:#b28a14;--bad:#8f3340;--code:#f3f0e8;
  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+::selection{background:#eadca8;color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
 nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
-nav .wrap{display:flex;gap:22px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
-nav strong{margin-right:auto;font:600 17px var(--serif)}
-nav a{color:var(--dim);text-decoration:none;font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase}nav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent)}
-h1,h2,h3,.verdict,.tile .num{font-family:var(--serif)}
-h1{font-size:clamp(32px,5.6vw,52px);font-weight:600;line-height:1.1;letter-spacing:-.015em;margin:64px 0 16px;max-width:780px}
-h2{font-size:26px;font-weight:600;line-height:1.25;border-top:1px solid var(--line);margin:56px 0 10px;padding-top:32px}
-h3{font-size:17px;font-weight:600;margin:0 0 6px}
-p{margin:0 0 12px}.lead{font-size:19px;color:var(--dim);max-width:660px}.sub{color:var(--dim);max-width:720px}
+nav .wrap{display:flex;gap:22px;align-items:center;min-height:58px;white-space:nowrap}
+nav strong{margin-right:auto;font:600 18px var(--serif)}nav strong::before{content:"";display:inline-block;width:9px;height:9px;background:var(--accent);margin-right:9px}
+nav a{color:var(--dim);text-decoration:none;font-size:14px}nav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent)}
+[id]{scroll-margin-top:76px}
+h1,h2,h3,.verdict,.big{font-family:var(--serif)}
+h1{font-size:clamp(34px,6.4vw,58px);font-weight:600;line-height:1.08;letter-spacing:-.018em;margin:0 0 20px;text-wrap:balance}
+h1::before{content:"";display:block;width:64px;height:4px;background:var(--accent);margin-bottom:26px}
+header{padding:84px 0 8px}
+main{counter-reset:sec}section{margin-top:104px}section#findings{margin-top:64px}
+h2{counter-increment:sec;font-size:32px;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+h2::before{content:counter(sec,decimal-leading-zero);display:block;font:700 13px var(--mono);letter-spacing:.14em;color:var(--dim);border-top:1px solid var(--ink);padding-top:14px;margin-bottom:10px}
+h3{font-size:19px;font-weight:600;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 14px}.lead{font:21px/1.55 var(--serif);color:var(--dim);text-wrap:balance}.sub{color:var(--dim)}
 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
-.mono,code,pre{font-family:var(--mono)}
-.card{border-bottom:1px solid var(--line);padding:22px 0;min-width:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:0 32px;margin-top:16px}
-.grid .card{border-top:1px solid var(--line);border-bottom:0;padding:18px 0}
-.tile .num{font-size:32px;font-weight:600;display:block;line-height:1.25}.tile span:last-child{display:block;color:var(--dim);font:12px/1.6 var(--mono);margin-top:4px}
-.phases{display:flex;margin:18px 0 8px;font:12px var(--mono);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.phases div{padding:12px;border-right:1px solid var(--line);flex:1}
-.phases div:first-child{color:var(--dim);border-right-style:dashed;padding-left:0}.phases div:last-child{border-right:0;flex:2}
-.tabs{display:flex;flex-wrap:wrap;gap:0 22px;margin:20px 0 0;border-bottom:1px solid var(--line)}
-button{font:12px var(--mono);text-align:left;background:none;color:var(--dim);border:0;border-bottom:3px solid transparent;padding:10px 0 9px;cursor:pointer}
-button:hover{color:var(--ink)}button[aria-pressed=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}
+code,pre{font-family:var(--mono)}code{font-size:.92em;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.button{display:inline-block;border:1px solid var(--ink);border-radius:3px;padding:11px 22px;font-weight:600;text-decoration:none}
+.button.primary{background:var(--ink);color:var(--paper)}.button:hover{box-shadow:0 3px 0 var(--accent)}
+.card{border:1px solid var(--line);border-radius:4px;padding:32px;min-width:0}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.finding{display:flex;flex-direction:column;padding:24px 22px;text-decoration:none;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px}
+.finding:hover{background:var(--code)}
+.finding .label{font:700 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.finding .big{font-size:30px;font-weight:600;line-height:1.2;margin:12px 0 10px}
+.finding .text{color:var(--dim);font-size:15px;line-height:1.55}
+.pick{font-weight:600;margin:28px 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.35;text-align:left;background:none;color:var(--dim);border:1px solid #bdb8ac;border-radius:3px;padding:13px 16px;cursor:pointer}
+button:hover{color:var(--ink);border-color:var(--ink);background:var(--code)}
+button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:var(--code);box-shadow:inset 0 -4px 0 var(--accent)}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.badge{display:inline-block;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--line);background:var(--code);color:#55524c;margin-bottom:10px}
+.badge{display:inline-block;font:700 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--line);border-radius:2px;background:var(--code);color:#55524c;margin-bottom:16px}
 .badge.faster{border-color:var(--ink);background:none;color:var(--ink)}
 .badge.slower{border-color:#d9bcc0;background:#f4e8e8;color:var(--bad)}
-.verdict{font-size:23px;font-weight:600;line-height:1.3;margin-bottom:18px}
-.startup{max-width:520px;margin-bottom:12px}#visitor-card p{max-width:720px}
-.bar{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;margin:8px 0;font:12px var(--mono);color:var(--dim)}
-.bar div{display:flex;align-items:center;gap:8px}.bar i{height:14px;min-width:1px}.bar b{color:var(--ink);font-weight:600;white-space:nowrap}
-.note{font-size:13px;color:var(--dim);margin:10px 0 0}.startup .note,.mono.note,.grid .bar+.note{font:12px/1.65 var(--mono)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font:12px var(--mono);color:var(--dim);margin:14px 0 4px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--a)}.legend i.warm{background:none;border:2px solid var(--b)}
-svg{display:block;width:100%;overflow:visible}svg text{fill:var(--dim);font:11px var(--mono)}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font:12px var(--mono)}
-th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}th{color:var(--dim);font-weight:600}
-details summary{cursor:pointer;color:var(--dim);font:12px var(--mono);margin-top:12px}
-ul{padding-left:18px;margin:8px 0}li{margin:5px 0}
-@media(max-width:620px){nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:6px 18px}nav strong{flex-basis:100%}nav{position:static}.phases{display:grid;grid-template-columns:1fr 1fr}.phases div,.phases div:first-child{border-bottom:1px solid var(--line);padding:10px 8px}}
-pre{background:var(--code);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px;overflow-x:auto;font-size:12.5px}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font:12px var(--mono);padding:5px 9px;display:none;z-index:5}
-footer{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 40px;color:var(--dim);font-size:13px}
-/* Editorial details: numbered sections, rules and marks. Decoration only; no content depends on it. */
-::selection{background:#eadca8;color:var(--ink)}
-nav{border-bottom:3px double var(--line)}nav strong::before{content:"";display:inline-block;width:9px;height:9px;background:var(--accent);margin-right:9px}
-h1{position:relative;padding-top:26px}h1::before{content:"";position:absolute;top:0;left:0;width:64px;height:4px;background:var(--accent)}
-.lead{font-family:var(--serif);font-size:21px;line-height:1.55;text-wrap:balance}
-main{counter-reset:sec}h2{counter-increment:sec;border-top:1px solid var(--ink);margin-top:64px;padding-top:18px}
-h2::before{content:counter(sec,decimal-leading-zero);display:block;font:700 12px var(--mono);letter-spacing:.14em;color:var(--dim);margin-bottom:6px}
-#tiles{gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:36px}
-#tiles .card{border:0;border-left:1px solid var(--line);padding:22px 22px 20px}#tiles .card:first-child{border-left:0;padding-left:0}
-.tile .num{font-size:34px;letter-spacing:-.02em}
-.phases div{border-top:3px solid var(--accent);margin-top:-1px}.phases div:first-child{border-top:3px dashed var(--line)}
-button[aria-pressed=false]:hover{border-bottom-color:var(--line)}
-.badge{border-radius:2px}.badge::before{margin-right:6px}.badge:not(.faster):not(.slower)::before{content:"—"}.badge.faster::before{content:"▼"}.badge.slower::before{content:"▲"}
-.verdict{font-size:27px;letter-spacing:-.01em}
-#visitor-card{border-left:3px solid var(--line);padding-left:24px}#visitor-card .verdict+p{font:18px/1.6 var(--serif)}
-#visitor-card .note{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}#visitor-card .note:last-child{border-top:0;padding-top:0}
-.bar div{background:linear-gradient(var(--line),var(--line)) left center/100% 1px no-repeat}.bar i{height:16px}.bar b{background:var(--paper);padding-right:6px}
-.grid .card h3{display:flex;align-items:center;gap:10px}.grid .card h3::after{content:"";flex:1;border-top:1px solid var(--line)}
-li{list-style:none;position:relative}li::before{content:"";position:absolute;left:-15px;top:.68em;width:6px;height:6px;background:var(--accent)}
+.badge::before{content:"—";margin-right:7px}.badge.faster::before{content:"▼"}.badge.slower::before{content:"▲"}
+.verdict{font-size:24px;font-weight:600;line-height:1.3}
+.big{display:block;font-size:clamp(40px,8vw,64px);font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:6px 0 20px}
+.bar{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:14px;margin:12px 0;font:14px var(--mono);color:var(--dim)}
+.bar div{display:grid;grid-template-columns:1fr 66px;align-items:center;gap:10px}.bar i{display:block;height:26px;min-width:2px;border-radius:0 3px 3px 0}.bar b{color:var(--ink);font-weight:600;text-align:right;white-space:nowrap}
+.bars.long .bar{grid-template-columns:1fr;gap:4px;margin:18px 0}
+.data{font:14px var(--mono);color:var(--dim);margin:14px 0 0}
+.caveat{border-top:1px solid var(--line);margin:20px 0 0;padding-top:16px;color:var(--dim);font-size:15px}
+.facts{margin:22px 0 0;border-top:1px solid var(--line);padding-top:6px}.facts dt{font-weight:600;margin-top:14px}.facts dd{margin:2px 0 0;color:var(--dim)}
+#visitor-card .lede{font:19px/1.6 var(--serif);margin:16px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--dim);margin:0 0 18px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--a)}
+.legend i.box{width:20px;border-radius:2px;background:#eadca8;border:1.5px solid var(--b)}.legend i.out{background:none;border:2px solid var(--b)}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--dim);font:13px var(--mono)}
+table{border-collapse:collapse;width:100%;font:14px var(--mono)}
+th,td{text-align:right;padding:8px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere}th{color:var(--dim);font-weight:600}
 tbody tr:hover td{background:var(--code)}
-pre{border-left:3px solid var(--accent);border-top:0;border-bottom:0}
-footer{border-top:3px double var(--line)}
-@media(max-width:620px){#tiles .card,#tiles .card:first-child{border-left:0;border-top:1px solid var(--line);padding:18px 0}#tiles .card:first-child{border-top:0}.tile .num{font-size:32px}.lead{font-size:19px}.verdict{font-size:23px}#visitor-card{padding-left:16px}}
+details summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:15px;padding:8px 0;margin-top:18px}
+.phases{display:grid;grid-template-columns:1fr 1fr 1fr 2fr;gap:4px;margin:18px 0 14px;font:14px var(--mono)}
+.phases div{padding:12px 10px;border-top:4px solid var(--accent);background:var(--code)}
+.phases div:first-child{border-top:4px dashed var(--line);background:none;color:var(--dim)}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+.columns p,.columns li{font-size:15px}
+h3.part{font-size:23px;margin:56px 0 0}
+ul{padding-left:16px;margin:8px 0}li{list-style:none;position:relative;margin:7px 0}li::before{content:"";position:absolute;left:-15px;top:.66em;width:6px;height:6px;background:var(--accent)}
+pre{background:var(--code);border-left:3px solid var(--accent);padding:20px;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+pre span{color:var(--dim)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font:13px var(--mono);padding:6px 10px;display:none;z-index:5;max-width:calc(100vw - 16px)}
+footer{border-top:1px solid var(--line);margin-top:96px;padding:12px 0 48px}
+@media(max-width:700px){
+ .wrap{padding:0 18px}nav{position:static}nav .wrap{flex-wrap:wrap;gap:4px 18px;padding-top:12px;padding-bottom:12px}nav strong{flex-basis:100%}
+ header{padding-top:44px}section{margin-top:72px}section#findings{margin-top:44px}h2{font-size:27px}.lead{font-size:19px}
+ .actions .button{flex:1;text-align:center}
+ .findings,.tabs,.columns{grid-template-columns:1fr}.columns{gap:24px}
+ .card{padding:22px 18px}.phases{grid-template-columns:1fr 1fr}
+ .bar{grid-template-columns:1fr;gap:4px}
+ thead,tr.head{display:none}table,tbody,tr,td{display:block}tr{border-bottom:1px solid var(--line);padding:10px 0}
+ td{border:0;padding:1px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}td::before{content:attr(data-label);color:var(--dim)}
+ td:first-child{display:block;text-align:left;font-weight:600}td:first-child::before{content:none}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><strong>ColdStart Observatory</strong><a href="#compare">Comparisons</a><a href="#latency">Latency</a><a href="#method">Method</a><a href="#limits">Limits</a><a href="#run">Run it</a></div></nav>
+<nav><div class="wrap"><strong>ColdStart Observatory</strong><a href="#compare">Comparisons</a><a href="#visitor">Visitors</a><a href="#latency">Latency</a><a href="#method">Method</a><a href="#run">Run it</a></div></nav>
 <main class="wrap">
+<header>
 <h1>Did your cold start fix actually change anything?</h1>
 <p class="lead">A measuring tool for Cloudflare Workers. It records the startup time the platform reports and the time a first visit takes, and keeps the two apart.</p>
-<div class="grid" id="tiles"></div>
+<div class="actions"><a class="button primary" href="https://github.com/YashasP19/workers-coldstart-observatory">View on GitHub</a><a class="button" href="#run">Run it</a></div>
+</header>
 
-<h2>What is measured</h2>
-<p class="sub">A first visit uses a new connection and is timed from the end of the DNS lookup to the first byte of the response.</p>
-<div class="phases"><div>DNS lookup<br>left out</div><div>TCP connect<br>counted</div><div>TLS handshake<br>counted</div><div>Wait for first byte<br>counted</div></div>
-<p class="note">TLS is counted because Cloudflare documents that it can start loading a Worker during the handshake. DNS is left out because it depends on the local resolver and its cache.</p>
+<section id="findings">
+<h2>Key findings</h2>
+<div class="findings" id="tiles"></div>
+</section>
 
-<h2 id="compare">Baseline against optimised</h2>
-<p class="sub">Both sides of a comparison come from the same run. The range is a 95% bootstrap interval of the change in the median.</p>
-<p class="sub" id="explain"><b>Startup time</b> is how long Cloudflare reports your code takes to get ready, read when a version is uploaded. <b>First-visit time</b> is how long a first request to a freshly started copy of the Worker takes from our laptop, network included. The tabs show startup time. Visitor time was tested in <a href="#visitor">one experiment</a>, on the first app only.</p>
+<section id="compare">
+<h2>Baseline against optimised</h2>
+<p class="sub" id="explain"><b>Startup time</b> is what Cloudflare reports your code takes to get ready, read when a version is uploaded. <b>First-visit time</b> is a first request to a freshly started copy of the Worker, timed from our laptop, network included.</p>
+<p class="pick">Choose a fix to see its startup result:</p>
 <div class="tabs" id="tabs"></div><div class="card" id="comparison"></div>
+</section>
 
-<h2 id="visitor">Do visitors notice? Slim import plus lazy schemas</h2>
+<section id="visitor">
+<h2>Do visitors notice? Slim import plus lazy schemas</h2>
 <div class="card" id="visitor-card">
 <span class="badge">No clear difference</span>
 <div class="verdict">No clear difference was established</div>
-<p>We ran a visitor experiment on this app only, with 315 cold first visits per version. Lazy minus before was −8&nbsp;ms in median first-visit time, 95% range −19 to +9&nbsp;ms. Any gain is likely under about 20&nbsp;ms.</p>
-<p class="note"><b>How it was measured:</b> 30 identically built copies of each version, 12 rounds, each copy left alone for at least 120&nbsp;s before a visit. One laptop, one location, one day. The plan was written before the data.</p>
-<p class="note"><b>Checks:</b> two halves of the unchanged app differed by −9&nbsp;ms (range −34 to +9), which passes the plan's rule and shows how noisy visits are. An app with heavy extra startup work came out 193&nbsp;ms slower (range 171 to 217), as it should. 87% of visits were cold, with no errors.</p>
-<p class="note"><a href="https://github.com/YashasP19/workers-coldstart-observatory/tree/main/workers/pilot">Plan, scripts and raw data</a></p>
+<p class="lede">We ran a visitor experiment on this app only, with 315 cold first visits per version. Lazy minus before was −8&nbsp;ms in median first-visit time, 95% range −19 to +9&nbsp;ms. Any gain is likely under about 20&nbsp;ms.</p>
+<dl class="facts">
+<dt>How it was measured</dt><dd>30 identically built copies of each version, 12 rounds, each copy left alone for at least 120&nbsp;s before a visit. One laptop, one location, one day. The plan was written before the data.</dd>
+<dt>Checks</dt><dd>Two halves of the unchanged app differed by −9&nbsp;ms (range −34 to +9), which passes the plan's rule and shows how noisy visits are. An app with heavy extra startup work came out 193&nbsp;ms slower (range 171 to 217), as it should. 87% of visits were cold, with no errors.</dd>
+</dl>
+<p class="caveat"><a href="https://github.com/YashasP19/workers-coldstart-observatory/tree/main/workers/pilot">Plan, scripts and raw data</a></p>
 </div>
+</section>
 
-<h2 id="latency">Cold against warm</h2>
+<section id="latency">
+<h2>Cold against warm</h2>
 <p class="sub" id="latencyText"></p>
-<div class="legend"><span><i></i>First visit, new isolate (cold): filled dot, upper row</span><span><i class="warm"></i>Next request on the same connection (warm): ring, lower row</span></div>
-<div class="card"><div id="strip"></div><details><summary>Show as a table</summary><div class="scroll" id="stripTable"></div></details></div>
+<div class="legend"><span><i></i>Cold: every first visit to a new isolate (upper row)</span><span><i class="box"></i>Warm: middle half of requests, with whiskers (lower row)</span><span><i class="out"></i>Warm outlier</span></div>
+<div id="strip"></div><details><summary>Show as a table</summary><div id="stripTable"></div></details>
+</section>
 
-<div id="pitfallSection">
+<section id="pitfallSection">
 <h2>A mistake worth avoiding</h2>
-<p class="sub">Our first method called brand-new version URLs and read the long wait as a cold start. Rested, deployed Workers that also started a new isolate did not show it. The two were measured in separate runs, and the cause is not known. This compares time waiting for the first byte only, because the first test of rested Workers did not record connection time.</p>
+<p class="sub">Our first method called brand-new version URLs and read the long wait as a cold start. Rested, deployed Workers that also started a new isolate did not show it.</p>
 <div class="card" id="pitfall"></div>
-</div>
+</section>
 
-<h2 id="method">Method</h2>
-<div class="grid">
-<div class="card"><h3>Startup time</h3><p>Upload a new version and read <code>startup_time_ms</code>. No traffic is sent and the live deployment is not changed.</p></div>
-<div class="card"><h3>Visits</h3><p>Call each deployed Worker, then again on the same connection. A first call counts as cold only if the Worker reports a new isolate. A second counts as warm only if it reports the same one.</p></div>
-<div class="card"><h3>Fairness</h3><p>Variants are interleaved, and in the current tool their order rotates each round; the startup runs shown here came from an earlier version with a fixed order. No verdict is given below 10 samples a side. A visit change counts only if its whole range is beyond 10 ms.</p></div>
+<section id="method">
+<h2>Method and limits</h2>
+<h3>What is measured</h3>
+<p class="sub">A first visit uses a new connection and is timed from the end of the DNS lookup to the first byte of the response.</p>
+<div class="phases"><div>DNS lookup<br>left out</div><div>TCP connect<br>counted</div><div>TLS handshake<br>counted</div><div>Wait for first byte<br>counted</div></div>
+<p class="sub">TLS is counted because Cloudflare documents that it can start loading a Worker during the handshake. DNS is left out because it depends on the local resolver and its cache.</p>
+<div class="columns">
+<div><h3>Startup time</h3><p>Upload a new version and read <code>startup_time_ms</code>. No traffic is sent and the live deployment is not changed.</p></div>
+<div><h3>Visits</h3><p>Call each deployed Worker, then again on the same connection. A first call counts as cold only if the Worker reports a new isolate. A second counts as warm only if it reports the same one.</p></div>
+<div><h3>Fairness</h3><p>Variants are interleaved, and the current tool rotates their order each round; the startup runs shown here used an earlier, fixed order. No verdict is given below 10 samples a side. A visit change counts only if its whole range is beyond 10&nbsp;ms.</p></div>
 </div>
-
-<h2 id="limits">What is a fact here, and what is not</h2>
-<div class="grid">
-<div class="card"><h3>Measured</h3><ul><li>The numbers and charts on this page, from the result files listed below and, for the visitor experiment, from workers/pilot.</li><li>Which Workers reported a new isolate.</li></ul></div>
-<div class="card"><h3>Assumed</h3><ul><li>A Worker's own "first request" flag marks a cold isolate.</li><li>Our small apps resemble real ones only loosely.</li><li>Why new version URLs are slower is not known.</li></ul></div>
-<div class="card"><h3>Limits</h3><ul><li>One laptop, one location, one day.</li><li>The cold against warm chart pools six small apps, and warm requests also reuse the connection.</li><li>Test apps written by us, not production traffic.</li><li>The startup figure does not say which code is slow.</li><li>Nothing here describes AWS Lambda.</li></ul></div>
+<h3 class="part" id="limits">What is a fact here, and what is not</h3>
+<div class="columns">
+<div><h3>Measured</h3><ul><li>The numbers and charts on this page, from the result files listed below and, for the visitor experiment, from workers/pilot.</li><li>Which Workers reported a new isolate.</li></ul></div>
+<div><h3>Assumed</h3><ul><li>A Worker's own "first request" flag marks a cold isolate.</li><li>Our small apps resemble real ones only loosely.</li><li>Why new version URLs are slower is not known.</li></ul></div>
+<div><h3>Limits</h3><ul><li>One laptop, one location, one day.</li><li>The cold against warm chart pools six small apps, and warm requests also reuse the connection.</li><li>Test apps written by us, not production traffic.</li><li>The startup figure does not say which code is slow.</li><li>Nothing here describes AWS Lambda.</li></ul></div>
 </div>
+</section>
 
-<h2 id="run">Run it</h2>
+<section id="run">
+<h2>Run it</h2>
 <pre>cd workers
-./build.sh                        # npm packages; Docker only for the Rust variants
-npx wrangler login                # free Cloudflare account
-./observe.py deploy               # public test Workers; do not use production ones
+<span># npm packages; Docker only for the Rust variants</span>
+./build.sh
+<span># free Cloudflare account</span>
+npx wrangler login
+<span># public test Workers; do not use production ones</span>
+./observe.py deploy
 ./observe.py startup -n 20
-./observe.py visit --rounds 10    # rests 4 minutes between rounds
-./report.py --site                # rebuilds this page's data</pre>
+<span># rests 4 minutes between rounds</span>
+./observe.py visit --rounds 10
+<span># rebuilds this page's data</span>
+./report.py --site</pre>
+</section>
 
-<footer><p>Data files used for this page:</p><div class="scroll" id="files"></div></footer>
+<footer><details><summary id="filesLabel">Data files used for this page</summary><div id="files"></div></details></footer>
 </main>
 <div id="tip"></div>
 <script src="data.js"></script>
@@ -146,57 +180,73 @@ npx wrangler login                # free Cloudflare account
 const D=window.DATA,$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ms=v=>Math.round(v)+' ms';
-function table(head,rows){return '<table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>'}
-function bars(items){const top=Math.max(...items.map(i=>i[1]))||1;return items.map(([l,v,c,t])=>`<div class="bar" title="${esc(t||'')}"><span>${l}</span><div><i style="width:${75*v/top}%;background:var(${c})"></i><b>${ms(v)}</b></div></div>`).join('')}
+function table(head,rows){return '<table><tr class="head">'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+head[i]+'">'+c+'</td>').join('')+'</tr>').join('')+'</table>'}
+// Every bar in one call shares one scale.
+function bars(items){const top=Math.max(...items.map(i=>i[1]))||1;return items.map(([l,v,c,t])=>`<div class="bar" title="${esc(t||'')}"><span>${l}</span><div><span><i style="width:${100*v/top}%;background:var(${c})"></i></span><b>${ms(v)}</b></div></div>`).join('')}
 
 const NEEDED=10;
 const pair=m=>bars([['baseline',m.baseline.p50,'--a','p95 '+ms(m.baseline.p95)],['optimised',m.optimised.p50,'--b','p95 '+ms(m.optimised.p95)]]);
 
-function startupPanel(m){
+function startupPanel(m,i){
  if(!m)return '<div class="verdict">Startup time: no data.</div>';
  const change=`${Math.round(m.baseline.p50)}\u00a0→\u00a0${Math.round(m.optimised.p50)}\u00a0ms`;
- const head={faster:'Startup got faster: '+change,slower:'Startup got slower: '+change,unclear:'No clear change in startup time: '+change}[m.result]||'Startup time: too few samples to say';
+ const head={faster:'Startup got faster',slower:'Startup got slower',unclear:'No clear change in startup time'}[m.result]||'Startup time: too few samples to say';
  const note=m.result==='insufficient'?`${m.n_baseline} and ${m.n_optimised} samples; at least ${NEEDED} each needed.`
   :`Change ${m.delta_ms>0?'+':''}${Math.round(m.delta_ms)} ms, likely between ${Math.round(m.low_ms)} and ${Math.round(m.high_ms)} ms.${m.result==='unclear'&&m.low_ms<0&&m.high_ms>0?' That range allows for faster or slower.':''} n\u00a0=\u00a0${m.n_baseline} and ${m.n_optimised}.`;
  const badge={faster:'Faster',slower:'Slower',unclear:'No clear change'}[m.result]||'Too few samples';
- return `<span class="badge ${m.result}">${badge}</span><div class="verdict">${head}</div><div class="startup"><h3>Startup time (p50)</h3>${pair(m)}<p class="note">${note}</p></div>`}
+ const caveat=i===0?'Reported startup time only. The <a href="#visitor">visitor experiment</a> on this app found no clear difference.':'Reported startup time only. The visitor experiment did not cover this fix.';
+ return `<span class="badge ${m.result}">${badge}</span><div class="verdict">${head}</div>`+(m.result==='insufficient'?'':`<span class="big">${change}</span>`)+`${pair(m)}<p class="data">Median (p50). ${note}</p>`+
+  `<p class="caveat">${caveat} Range: 95% bootstrap interval of the change in the median, both sides from the same run.</p>`}
 
 function showComparison(i){const c=D.comparisons[i];
  [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- $('comparison').innerHTML=startupPanel(c.startup)+`<p class="note mono">${esc(c.baseline)} → ${esc(c.optimised)}</p>`}
+ $('comparison').innerHTML=startupPanel(c.startup,i)+`<p class="data">${esc(c.baseline)} → ${esc(c.optimised)}</p>`}
 D.comparisons.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.title;b.onclick=()=>showComparison(i);$('tabs').appendChild(b)});
 showComparison(0);
 
 const T=D.cold_vs_warm;
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
 function hideTip(){$('tip').style.display='none'}
-function hover(node,text){const tip=$('tip'),show=e=>{tip.textContent=text;tip.style.display='block';tip.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,e.clientY-34)+'px'};
+function hover(node,text){node.setAttribute('data-hover','');const tip=$('tip'),show=e=>{tip.textContent=text;tip.style.display='block';tip.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,e.clientY-34)+'px'};
  node.addEventListener('pointermove',show);node.addEventListener('pointerdown',e=>{e.stopPropagation();show(e)});node.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hideTip()})}
 addEventListener('pointerdown',hideTip);addEventListener('scroll',hideTip,{passive:true});
+function quantile(v,q){const i=(v.length-1)*q,l=Math.floor(i),h=Math.ceil(i);return v[l]+(v[h]-v[l])*(i-l)}
 function strip(){
  const host=$('strip');host.innerHTML='';if(!T||!T.rows.length){host.textContent='No deployed-Worker data yet.';return}
- const W=host.clientWidth,left=W<520?110:130,right=12,rowH=54,H=T.rows.length*rowH+26;
- const top=Math.max(...T.rows.flatMap(r=>[...r.cold,...r.warm])),want=W<520?4:8;
+ const W=host.clientWidth,narrow=W<560,left=narrow?6:150,right=14,rowH=narrow?86:72,H=T.rows.length*rowH+28;
+ const top=Math.max(...T.rows.flatMap(r=>[...r.cold,...r.warm])),want=narrow?4:8;
  const step=[10,25,50,100,250,500,1000,2500].find(s=>top/s<=want)||5000,max=Math.ceil(top/step)*step;
  const x=v=>left+(W-left-right)*v/max,svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Latency of cold and warm requests per variant'},host);
- for(let i=0;i*step<=max;i++){const v=i*step;el('line',{x1:x(v),x2:x(v),y1:0,y2:H-22,stroke:'var(--line)'},svg);el('text',{x:x(v),y:H-6,'text-anchor':'middle'},svg).textContent=Math.round(v)+(i?'':' ms')}
- T.rows.forEach((r,i)=>{const y=i*rowH;el('text',{x:0,y:y+rowH/2+4},svg).textContent=r.variant;
-  [['cold','--a',y+17],['warm','--b',y+37]].forEach(([kind,c,cy])=>{
-   r[kind].forEach((v,j)=>{const ring=kind==='warm',dot=el('circle',{cx:x(v),cy:cy+(j%3-1)*3,r:ring?3.5:4,fill:ring?'var(--paper)':`var(${c})`,'fill-opacity':ring?.5:.6,stroke:ring?`var(${c})`:'var(--paper)','stroke-width':ring?1.5:1},svg);hover(dot,`${r.variant}, ${kind}: ${ms(v)}`)});
-   const mid=r[kind+'_stats'].p50,line=el('rect',{x:x(mid)-1.5,y:cy-10,width:3,height:20,rx:1.5,fill:`var(${c})`},svg);hover(line,`${r.variant}, ${kind} median: ${ms(mid)} (n=${r[kind].length})`)})})}
+ for(let i=0;i*step<=max;i++){const v=i*step;el('line',{x1:x(v),x2:x(v),y1:0,y2:H-24,stroke:'var(--line)','stroke-opacity':.6},svg);el('text',{x:x(v),y:H-6,'text-anchor':!i&&narrow?'start':'middle'},svg).textContent=Math.round(v)+(i?'':' ms')}
+ T.rows.forEach((r,i)=>{const y=i*rowH,off=narrow?18:0,cold=y+off+22,warm=y+off+48;
+  el('text',{x:0,y:narrow?y+14:y+off+39,style:'fill:var(--ink)'},svg).textContent=r.variant;
+  const dot=(v,cy,ring,text)=>hover(el('circle',{cx:x(v),cy:cy,r:ring?3.5:4,fill:ring?'var(--paper)':'var(--a)','fill-opacity':ring?1:.5,stroke:ring?'var(--b)':'var(--paper)','stroke-width':ring?1.5:1},svg),text);
+  r.cold.forEach((v,j)=>dot(v,cold+(j%3-1)*4,false,`${r.variant}, cold: ${ms(v)}`));
+  const s=[...r.warm].sort((a,b)=>a-b);
+  if(s.length){const q1=quantile(s,.25),q3=quantile(s,.75),reach=1.5*(q3-q1),inside=s.filter(v=>v>=q1-reach&&v<=q3+reach),lo=inside[0],hi=inside[inside.length-1];
+   const label=`${r.variant}, warm: middle half ${ms(q1)} to ${ms(q3)}, whiskers ${ms(lo)} to ${ms(hi)} (n=${s.length})`;
+   hover(el('line',{x1:x(lo),x2:x(hi),y1:warm,y2:warm,stroke:'var(--b)','stroke-width':1.5},svg),label);
+   [lo,hi].forEach(v=>el('line',{x1:x(v),x2:x(v),y1:warm-5,y2:warm+5,stroke:'var(--b)','stroke-width':1.5},svg));
+   hover(el('rect',{class:'box',x:x(q1),y:warm-8,width:Math.max(2,x(q3)-x(q1)),height:16,rx:2,fill:'#eadca8',stroke:'var(--b)','stroke-width':1.5},svg),label);
+   s.filter(v=>v<q1-reach||v>q3+reach).forEach(v=>dot(v,warm,true,`${r.variant}, warm outlier: ${ms(v)}`))}
+  [['cold','--a',cold],['warm','--a',warm]].forEach(([kind,c,cy])=>{const mid=r[kind+'_stats'].p50;
+   hover(el('rect',{class:'median',x:x(mid)-1.5,y:cy-11,width:3,height:22,rx:1.5,fill:`var(${c})`},svg),`${r.variant}, ${kind} median: ${ms(mid)} (n=${r[kind].length})`)})})}
 if(T&&T.rows.length){
- $('latencyText').textContent=`Each dot is one request to a deployed Worker; the tick is the median. Rounds were ${T.idle_s} seconds apart, so cold here means a new isolate, not a long-idle Worker. Both sides show the wait for the first byte, without connection setup.`;
+ $('latencyText').textContent=`Wait for the first byte from deployed Workers, without connection setup. The dark tick is the median. Rounds were ${T.idle_s} seconds apart, so cold here means a new isolate, not a long-idle Worker.`;
  $('stripTable').innerHTML=table(['Variant','Cold n','Cold p50','Cold p95','Warm n','Warm p50','Warm p95'],T.rows.map(r=>[esc(r.variant),r.cold_stats.n,ms(r.cold_stats.p50),ms(r.cold_stats.p95),r.warm_stats.n,ms(r.warm_stats.p50),ms(r.warm_stats.p95)]))}
 strip();let width=innerWidth;addEventListener('resize',()=>{if(innerWidth!==width){width=innerWidth;strip()}});
 
 const P=D.pitfall;
-if(P)$('pitfall').innerHTML='<div class="grid">'+[['New version URL',P.fresh],['Rested deployed Worker',P.rested]].map(([t,s])=>`<div><h3>${t}</h3>${bars([['first',s.p50,'--a']])}<p class="note">Median wait, n = ${s.n}.</p></div>`).join('')+'</div>';else $('pitfallSection').remove();
+if(P)$('pitfall').innerHTML='<h3>Median wait for the first byte</h3><div class="bars long">'+bars([[`New version URL (n = ${P.fresh.n})`,P.fresh.p50,'--a'],[`Rested deployed Worker (n = ${P.rested.n})`,P.rested.p50,'--a']])+'</div>'+
+ '<p class="caveat">The two were measured in separate runs, and the cause is not known. This compares the first-byte wait only, because the first test of rested Workers did not record connection time.</p>';else $('pitfallSection').remove();
 
-const startupRuns=D.comparisons.map(c=>c.startup).filter(Boolean);
-const tiles=[[D.runs.reduce((s,r)=>s+r.samples,0),'samples saved, including early runs with a flawed method']];
-const first=D.comparisons[0];if(first.startup&&first.startup.delta_ms!==undefined)tiles.push([ms(first.startup.baseline.p50)+' → '+ms(first.startup.optimised.p50),'median reported startup, our test app, '+first.startup.n_baseline+' uploads each']);
-if(P)tiles.push([ms(P.fresh.p50)+' vs '+ms(P.rested.p50),'median first-byte wait, new version URL (n='+P.fresh.n+') vs rested Worker (n='+P.rested.n+'), from separate runs']);
-$('tiles').innerHTML=tiles.map(([v,l])=>`<div class="card tile"><span class="num">${v}</span><span>${l}</span></div>`).join('');
+const finding=(href,label,big,text)=>`<a class="finding" href="${href}"><span class="label">${label}</span><span class="big">${big}</span><span class="text">${text}</span></a>`;
+const first=D.comparisons[0].startup,found=[];
+if(first&&first.delta_ms!==undefined)found.push(finding('#compare','Startup time',ms(first.baseline.p50).replace(' ms','')+' → '+ms(first.optimised.p50),`Median reported startup on our test app, ${first.n_baseline} uploads each.`));
+found.push(finding('#visitor','Visitor time','No clear difference','Same app, 315 cold visits per version.'));
+if(P)found.push(finding('#pitfallSection','First method was misleading',Math.round(P.fresh.p50)+' vs '+ms(P.rested.p50),'First-byte wait, new version URL against rested Worker. Separate runs, cause unknown.'));
+$('tiles').innerHTML=found.join('');
+$('filesLabel').textContent+=` (${D.runs.length})`;
 $('files').innerHTML=table(['File','Kind','Samples','Errors'],D.runs.map(r=>[esc(r.file),r.kind,r.samples,r.errors]));
 </script>
 </body>
