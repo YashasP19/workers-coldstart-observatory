@@ -7,7 +7,7 @@
     ./pilot.py analyse FILE          # main-run result
     ./pilot.py delete                # only Workers this experiment created; asks first
 """
-import datetime, json, pathlib, random, shutil, statistics, sys, time
+import concurrent.futures, datetime, json, pathlib, random, shutil, statistics, sys, time
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -19,7 +19,9 @@ COPIES = {"pilot": {"before": 5, "lazy": 5, "heavy": 5}, "main": {"before": 30, 
 ROUNDS = {"pilot": 3, "main": 12}
 BUILD, DATA = HERE / "build", HERE / "data"
 MANIFEST = BUILD / "manifest.json"  # holds workers.dev addresses, so it is not committed
-SETTLE_S, IDLE_S, MARGIN = 600, 240, 10
+SETTLE_S, MARGIN = 600, 10
+REST_S = {"pilot": 240, "main": 120}  # least time a Worker is left alone; see PLAN.md
+BATCH = {"pilot": 1, "main": 15}  # visits running at once
 
 
 def names(stage):
@@ -86,25 +88,40 @@ def measure(stage):
     if missing:
         raise observe.MeasureError(f"not deployed: {', '.join(missing)}")
     DATA.mkdir(exist_ok=True)
+    if stage == "main" and list(DATA.glob("main-*.json")):
+        raise observe.MeasureError("the one main run already has data; PLAN.md does not allow another")
     now = datetime.datetime.now(datetime.timezone.utc)
     path = DATA / f"{stage}-{now:%Y%m%dT%H%M%SZ}.json"
-    data = {"kind": stage, "started": now.isoformat(timespec="seconds"), "idle_s": IDLE_S, "settle_s": SETTLE_S,
-            "startup_ms": {n: done[n]["startup_ms"] for n in wanted}, "samples": [], "errors": []}
+    rest, batch = REST_S[stage], BATCH[stage]
+    data = {"kind": stage, "started": now.isoformat(timespec="seconds"), "idle_s": rest, "batch": batch,
+            "settle_s": SETTLE_S, "startup_ms": {n: done[n]["startup_ms"] for n in wanted}, "samples": [], "errors": []}
     time.sleep(max(0, max(done[n]["at"] for n in wanted) + SETTLE_S - time.time()))
-    for round_ in range(ROUNDS[stage] + 1):  # round 0 is discarded, but kept
-        if round_:
-            time.sleep(IDLE_S)
-        order = list(wanted)
-        random.Random(round_).shuffle(order)
-        for position, name in enumerate(order):
-            arm, copy = wanted[name]
-            where = {"round": round_, "position": position, "arm": arm, "copy": copy}
-            try:
-                data["samples"].append({**where, **observe.visit_sample(done[name]["url"])})
-            except observe.MeasureError as error:
-                data["errors"].append({**where, "error": str(error)[:500]})
-            path.write_text(json.dumps(data, indent=1))
-        print(f"round {round_}/{ROUNDS[stage]} done, {len(data['errors'])} errors so far", flush=True)
+    last_end = {}
+
+    def visit(job):
+        round_, position, name = job
+        arm, copy = wanted[name]
+        where = {"round": round_, "position": position, "arm": arm, "copy": copy,
+                 "rested_s": round(time.time() - last_end[name], 2) if name in last_end else None}
+        try:
+            return "samples", {**where, **observe.visit_sample(done[name]["url"])}
+        except Exception as error:  # every failure is kept, and none may end the only run
+            return "errors", {**where, "error": str(error)[:500]}
+        finally:
+            last_end[name] = time.time()
+
+    with concurrent.futures.ThreadPoolExecutor(batch) as pool:
+        for round_ in range(ROUNDS[stage] + 1):  # round 0 is discarded, but kept
+            order = list(wanted)
+            random.Random(round_).shuffle(order)
+            for start in range(0, len(order), batch):
+                group = order[start:start + batch]
+                due = max((last_end[n] + rest for n in group if n in last_end), default=0)
+                time.sleep(max(0, due - time.time()))
+                for kind, record in pool.map(visit, [(round_, start + i, n) for i, n in enumerate(group)]):
+                    data[kind].append(record)
+                path.write_text(json.dumps(data, indent=1))
+            print(f"round {round_}/{ROUNDS[stage]} done, {len(data['errors'])} errors so far", flush=True)
     print("saved", path)
 
 
