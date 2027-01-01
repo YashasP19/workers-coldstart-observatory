@@ -7,3 +7,4 @@ __pycache__/
 .DS_Store
 .urls.json
 lambda/results/report.html
+workers/pilot/build/
